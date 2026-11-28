@@ -63,6 +63,30 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-ironwood', name: '鉄木', category: '採取素材', source: '樹木群生地' },
 ]
 
+type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string }
+
+// モンスター図鑑のデータ。出典: BlueStacks のモンスターガイド、
+// 推し活手帳のモンスター図鑑、mhoutlandersbuild のモンスターリスト。
+// 種族・弱点・フィールド・素材は公開ガイドで確認したものだけを載せている。2026-11-28 確認。
+const catalogMonsters: CatalogMonster[] = [
+  { id: 'catalog-mon-pukei', name: 'プケプケ', species: '鳥竜種', weakness: '雷', field: '—', radiant: true, materials: ['毒妖鳥の鱗Ⅰ', '毒妖鳥の甲殻Ⅰ', '毒妖鳥の羽根Ⅰ', '毒妖鳥の喉袋Ⅰ', '毒妖鳥の尻尾Ⅰ'], note: '第1章で討伐。討伐後は巣穴の狩猟で再戦できる' },
+  { id: 'catalog-mon-jagras', name: 'ドスジャグラス', species: '牙竜種', weakness: '火', field: '—', radiant: true, materials: ['賊竜の鱗', '賊竜の皮', '賊竜の爪', '賊竜のたてがみ'], note: '部位破壊：頭→たてがみ、胴→皮、前脚→爪' },
+  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-kushala', name: 'クシャルダオラ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: [], note: '古龍種' },
+  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター' },
+  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
+]
+
 function readStorage<T>(key: string, fallback: T) {
   try {
     const saved = window.localStorage.getItem(key)
@@ -91,6 +115,8 @@ function App() {
   const [catalogFilter, setCatalogFilter] = useState<'all' | '頭' | '胴' | '腕' | '腰' | '脚'>('all')
   const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
+  const [monsterCatalogQuery, setMonsterCatalogQuery] = useState('')
+  const [monsterCatalogFilter, setMonsterCatalogFilter] = useState<'all' | '鳥竜種' | '牙竜種' | '獣竜種' | '飛竜種' | '魚竜種' | '古龍種'>('all')
   const backupInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
@@ -103,6 +129,7 @@ function App() {
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
   const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => catalogFilter === 'all' || item.type.endsWith(catalogFilter))
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
+  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter)
 
   function addEquipment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -355,7 +382,7 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
       <p className="nav-label">MENU</p>
-      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
+      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#monster-catalog">🐉 <span>モンスター図鑑</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
       <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main" id="home">
@@ -568,6 +595,26 @@ function App() {
             )
           })}
           {visibleMaterialCatalog.length === 0 && <p className="empty-state">該当する素材はありません。</p>}
+        </div>
+      </section>
+      <section className="panel catalog-panel" id="monster-catalog">
+        <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。</p>
+        <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
+        <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種</button></div>
+        <div className="catalog-list">
+          {visibleMonsterCatalog.map((item) => (
+            <article className="catalog-row" key={item.id}>
+              <div className="catalog-info">
+                <strong>{item.name}{item.radiant ? '（融光種あり）' : ''}</strong>
+                <small>{item.species} ・ 弱点属性: {item.weakness}</small>
+                <small>主なフィールド: {item.field}</small>
+                {item.materials.length > 0 && <small>落とす素材: {item.materials.join('、')}</small>}
+                <small>{item.note}</small>
+              </div>
+            </article>
+          ))}
+          {visibleMonsterCatalog.length === 0 && <p className="empty-state">該当するモンスターはありません。</p>}
         </div>
       </section>
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
