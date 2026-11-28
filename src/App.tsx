@@ -40,6 +40,8 @@ function App() {
   const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
   const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const [editingEquipment, setEditingEquipment] = useState<{ id: string; name: string; type: string } | null>(null)
+  const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
   const backupInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
@@ -86,6 +88,30 @@ function App() {
   function removeEquipment(id: string) { setEquipment((items) => items.filter((item) => item.id !== id)) }
   function removeMaterial(id: string) { setMaterials((items) => items.filter((item) => item.id !== id)) }
   function getMaterial(id: string) { return materials.find((material) => material.id === id) }
+
+  function saveEquipmentEdit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!editingEquipment) return
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('editEquipmentName') ?? '').trim()
+    const type = String(form.get('editEquipmentType') ?? '').trim()
+    if (!name || !type) return
+    setEquipment((items) => items.map((item) => item.id === editingEquipment.id ? { ...item, name, type } : item))
+    setEditingEquipment(null)
+    setActionMessage('装備を更新しました。')
+  }
+
+  function saveMaterialEdit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!editingMaterial) return
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('editMaterialName') ?? '').trim()
+    const required = Number(form.get('editMaterialRequired'))
+    if (!name || !required || Number.isNaN(required)) return
+    setMaterials((items) => items.map((item) => item.id === editingMaterial.id ? { ...item, name, required: Math.max(required, 1) } : item))
+    setEditingMaterial(null)
+    setActionMessage('素材を更新しました。')
+  }
 
   function addRequirement(event: FormEvent<HTMLFormElement>, equipmentId: string) {
     event.preventDefault()
@@ -302,8 +328,19 @@ function App() {
               <article className="equipment-row" key={item.id}>
                 <div className="equipment-icon">{item.icon}</div>
                 <div className="equipment-info">
-                  <strong>{item.name}</strong>
-                  <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}</small>
+                  {editingEquipment?.id === item.id ? (
+                    <form className="edit-form" onSubmit={saveEquipmentEdit}>
+                      <input name="editEquipmentName" defaultValue={editingEquipment.name} placeholder="装備名" required />
+                      <input name="editEquipmentType" defaultValue={editingEquipment.type} placeholder="武器種・防具種" required />
+                      <button type="submit">保存</button>
+                      <button type="button" onClick={() => setEditingEquipment(null)}>キャンセル</button>
+                    </form>
+                  ) : (
+                    <>
+                      <strong>{item.name}</strong>
+                      <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}</small>
+                    </>
+                  )}
                   <div className="requirements">
                     必要素材:
                     {item.requirements.length === 0 ? (
@@ -363,6 +400,7 @@ function App() {
                     {cancellingEquipment === item.id ? '処理中...' : '× 取り消し'}
                   </button>
                 )}
+                <button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingEquipment({ id: item.id, name: item.name, type: item.type })}>✎ 編集</button>
                 <button type="button" className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeEquipment(item.id)}>×</button>
               </article>
 
@@ -370,7 +408,16 @@ function App() {
             {visibleEquipment.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
           </div>
         </section>
-        <section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了</button></div><div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>
+        <section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了</button></div><div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}>{editingMaterial?.id === item.id ? (
+                  <form className="edit-form" onSubmit={saveMaterialEdit}>
+                    <input name="editMaterialName" defaultValue={editingMaterial.name} placeholder="素材名" required />
+                    <label>必要数 <input name="editMaterialRequired" type="number" min="1" defaultValue={editingMaterial.required} required /></label>
+                    <button type="submit">保存</button>
+                    <button type="button" onClick={() => setEditingMaterial(null)}>キャンセル</button>
+                  </form>
+                ) : (
+                  <><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
+                )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>
       </div>
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
     </main>

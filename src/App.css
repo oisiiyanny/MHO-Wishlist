@@ -110,6 +110,94 @@
   gap: 4px;
 }
 
+/* 編集フォーム */
+.edit-button {
+  color: #f4c362;
+  background: rgba(202, 144, 48, 0.13);
+  border: 1px solid #755126;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.edit-button:hover {
+  background: rgba(202, 144, 48, 0.25);
+  border-color: #9b7132;
+}
+
+.edit-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 10px;
+  background: #252119;
+  border: 1px solid #423827;
+  border-radius: 6px;
+}
+
+.edit-form input {
+  min-width: 0;
+  width: 100%;
+  color: #eee5d5;
+  background: #171510;
+  border: 1px solid #4b4233;
+  border-radius: 4px;
+  padding: 7px 8px;
+  outline: none;
+  font-size: 12px;
+}
+
+.edit-form input:focus {
+  border-color: #d19a40;
+}
+
+.edit-form label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #8e8474;
+  font-size: 11px;
+}
+
+.edit-form label input {
+  width: 56px;
+}
+
+.edit-form button {
+  color: #f4c362;
+  background: rgba(202, 144, 48, 0.13);
+  border: 1px solid #755126;
+  border-radius: 4px;
+  padding: 6px 9px;
+  cursor: pointer;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.edit-form button:hover {
+  background: rgba(202, 144, 48, 0.25);
+}
+
+.edit-form button[type="button"] {
+  color: #c9c0af;
+  background: transparent;
+  border-color: #4a4030;
+}
+
+@media (max-width: 700px) {
+  .edit-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .edit-form button {
+    grid-column: span 1;
+  }
+}
+
 /* 確認ダイアログ */
 .dialog-overlay {
   position: fixed;
