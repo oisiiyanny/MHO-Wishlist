@@ -133,6 +133,7 @@ function App() {
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
   const [monsterCatalogQuery, setMonsterCatalogQuery] = useState('')
   const [monsterCatalogFilter, setMonsterCatalogFilter] = useState<'all' | '鳥竜種' | '牙竜種' | '獣竜種' | '飛竜種' | '魚竜種' | '古龍種'>('all')
+  const [monsterFormFilter, setMonsterFormFilter] = useState<'all' | 'normal' | 'radiant'>('all')
   const [weaponCatalogQuery, setWeaponCatalogQuery] = useState('')
   const [weaponCatalogFilter, setWeaponCatalogFilter] = useState<'all' | '大剣' | '太刀' | '双剣' | 'ハンマー' | 'ランス' | 'チャージアックス' | 'ヘビィボウガン' | '弓'>('all')
   const backupInputRef = useRef<HTMLInputElement>(null)
@@ -147,7 +148,7 @@ function App() {
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
   const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => catalogFilter === 'all' || item.type.endsWith(catalogFilter))
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
-  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter)
+  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name }))
   const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter)
 
   function addEquipment(event: FormEvent<HTMLFormElement>) {
@@ -628,14 +629,15 @@ function App() {
       </section>
       <section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
+        <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種</button><button className={monsterFormFilter === 'radiant' ? 'selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種</button></div>
         <div className="catalog-list">
           {visibleMonsterCatalog.map((item) => (
             <article className="catalog-row" key={item.id}>
               <div className="catalog-info">
-                <strong>{item.name}{item.radiant ? '（融光種あり）' : ''}</strong>
+                <strong>{item.displayName}{monsterFormFilter !== 'radiant' && item.radiant ? '（融光種あり）' : ''}</strong>
                 <small>{item.species} ・ 弱点属性: {item.weakness}</small>
                 <small>主なフィールド: {item.field}</small>
                 {item.materials.length > 0 && <small>落とす素材: {item.materials.join('、')}</small>}
