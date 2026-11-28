@@ -18,6 +18,21 @@ const sampleMaterials: Material[] = [
   { id: 'sample-bug', name: '雷光虫', owned: 8, required: 10 },
 ]
 
+type CatalogMaterial = { name: string; required: number }
+type CatalogEquipment = { id: string; name: string; type: string; skill: string; source: string; materials: CatalogMaterial[] }
+
+// 装備図鑑のデータ。出典: ゲームウィズ「プケプケ装備の性能と見た目」
+// （https://gamewith.jp/mhoutlanders/584297）と BlueStacks の生産ガイド。
+// 文章のコピーではなく、生産に必要な素材の一覧を自分でまとめたもの。2026-11-28 確認。
+const catalogEquipment: CatalogEquipment[] = [
+  { id: 'catalog-pukei-helm', name: 'プケプケヘルムⅠ', type: '防具・頭', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
+  { id: 'catalog-pukei-mail', name: 'プケプケメイルⅠ', type: '防具・胴', skill: '溜めパワーショット Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
+  { id: 'catalog-pukei-arm', name: 'プケプケアームⅠ', type: '防具・腕', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の羽根Ⅰ', required: 1 }] },
+  { id: 'catalog-pukei-coil', name: 'プケプケコイルⅠ', type: '防具・腰', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }, { name: '毒妖鳥の尻尾Ⅰ', required: 1 }] },
+  { id: 'catalog-pukei-greaves', name: 'プケプケグリーヴⅠ', type: '防具・脚', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
+  { id: 'catalog-ingot-mail', name: 'インゴットメイルⅡ', type: '防具・胴', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }, { name: '大地の結晶', required: 2 }] },
+]
+
 function readStorage<T>(key: string, fallback: T) {
   try {
     const saved = window.localStorage.getItem(key)
@@ -42,6 +57,8 @@ function App() {
   const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [editingEquipment, setEditingEquipment] = useState<{ id: string; name: string; type: string } | null>(null)
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
+  const [catalogQuery, setCatalogQuery] = useState('')
+  const [catalogFilter, setCatalogFilter] = useState<'all' | '頭' | '胴' | '腕' | '腰' | '脚'>('all')
   const backupInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
@@ -52,6 +69,7 @@ function App() {
   const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
   const visibleEquipment = equipment.filter((item) => `${item.name} ${item.type}`.toLowerCase().includes(equipmentQuery.toLowerCase().trim())).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100))
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
+  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => catalogFilter === 'all' || item.type.endsWith(catalogFilter))
 
   function addEquipment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -111,6 +129,27 @@ function App() {
     setMaterials((items) => items.map((item) => item.id === editingMaterial.id ? { ...item, name, required: Math.max(required, 1) } : item))
     setEditingMaterial(null)
     setActionMessage('素材を更新しました。')
+  }
+
+  function addCatalogToWishlist(catalogId: string) {
+    const catalog = catalogEquipment.find((item) => item.id === catalogId)
+    if (!catalog) return
+    if (equipment.some((item) => item.name === catalog.name)) {
+      setActionMessage('すでにウィッシュリストにあります。')
+      return
+    }
+    // 図鑑の必要素材を、素材管理になければ所持数 0 で追加する
+    const nextMaterials = [...materials]
+    const requirements: Requirement[] = catalog.materials.map((catalogMaterial) => {
+      const existing = nextMaterials.find((material) => material.name === catalogMaterial.name)
+      if (existing) return { materialId: existing.id, required: catalogMaterial.required }
+      const newMaterial: Material = { id: crypto.randomUUID(), name: catalogMaterial.name, owned: 0, required: catalogMaterial.required }
+      nextMaterials.push(newMaterial)
+      return { materialId: newMaterial.id, required: catalogMaterial.required }
+    })
+    setMaterials(nextMaterials)
+    setEquipment((items) => [...items, { id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements }])
+    setActionMessage(`「${catalog.name}」をウィッシュリストに追加しました。`)
   }
 
   function addRequirement(event: FormEvent<HTMLFormElement>, equipmentId: string) {
@@ -270,7 +309,7 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
       <p className="nav-label">MENU</p>
-      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
+      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
       <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main" id="home">
@@ -419,6 +458,41 @@ function App() {
                   <><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>
       </div>
+      <section className="panel catalog-panel" id="catalog">
+        <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
+        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると必要素材も素材管理に登録されます。</p>
+        <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・部位・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
+        <div className="filter-buttons"><button className={catalogFilter === 'all' ? 'selected' : ''} onClick={() => setCatalogFilter('all')}>すべて</button><button className={catalogFilter === '頭' ? 'selected' : ''} onClick={() => setCatalogFilter('頭')}>頭</button><button className={catalogFilter === '胴' ? 'selected' : ''} onClick={() => setCatalogFilter('胴')}>胴</button><button className={catalogFilter === '腕' ? 'selected' : ''} onClick={() => setCatalogFilter('腕')}>腕</button><button className={catalogFilter === '腰' ? 'selected' : ''} onClick={() => setCatalogFilter('腰')}>腰</button><button className={catalogFilter === '脚' ? 'selected' : ''} onClick={() => setCatalogFilter('脚')}>脚</button></div>
+        <div className="catalog-list">
+          {visibleCatalog.map((item) => {
+            const alreadyAdded = equipment.some((equip) => equip.name === item.name)
+            return (
+              <article className="catalog-row" key={item.id}>
+                <div className="catalog-info">
+                  <strong>{item.name}</strong>
+                  <small>{item.type} ・ スキル: {item.skill}</small>
+                  <small>入手先: {item.source}</small>
+                  <div className="requirements">
+                    必要素材:
+                    {item.materials.map((material) => (
+                      <span className="requirement" key={material.name}>{material.name} {material.required}</span>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="catalog-add-button"
+                  onClick={() => addCatalogToWishlist(item.id)}
+                  disabled={alreadyAdded}
+                >
+                  {alreadyAdded ? '追加済み' : '+ ウィッシュリストに追加'}
+                </button>
+              </article>
+            )
+          })}
+          {visibleCatalog.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
+        </div>
+      </section>
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
     </main>
     <nav className="mobile-nav"><a className="active" href="#home"><span>⌂</span>ホーム</a><a href="#equipment"><span>⚔</span>装備</a><a href="#equipment"><span>☆</span>ウィッシュ</a><a href="#materials"><span>◈</span>素材</a></nav>

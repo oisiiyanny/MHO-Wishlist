@@ -110,6 +110,96 @@
   gap: 4px;
 }
 
+/* 装備図鑑 */
+.catalog-panel {
+  margin-top: 18px;
+}
+
+.catalog-count {
+  color: #9f927c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.catalog-note {
+  margin: 14px 0 0;
+  color: #aa9e89;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.catalog-list {
+  display: grid;
+}
+
+.catalog-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #302c24;
+}
+
+.catalog-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.catalog-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-info strong {
+  display: block;
+  color: #e9e1d2;
+  font-size: 14px;
+}
+
+.catalog-info small {
+  display: block;
+  color: #8e8474;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.catalog-add-button {
+  color: #f4c362;
+  background: rgba(202, 144, 48, 0.13);
+  border: 1px solid #755126;
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.catalog-add-button:hover:not(:disabled) {
+  background: rgba(202, 144, 48, 0.25);
+  border-color: #9b7132;
+}
+
+.catalog-add-button:disabled {
+  color: #766e61;
+  background: rgba(202, 144, 48, 0.05);
+  border-color: #4a4030;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .catalog-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .catalog-add-button {
+    width: 100%;
+    padding: 10px;
+  }
+}
+
 /* 編集フォーム */
 .edit-button {
   color: #f4c362;
