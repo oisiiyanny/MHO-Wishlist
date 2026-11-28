@@ -390,3 +390,6 @@
     gap: 8px;
   }
 }
+
+.set-pick-list { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+.set-pick-item { display: flex; align-items: center; gap: 6px; color: #eee5d5; background: #171510; border: 1px solid #4b4233; border-radius: 4px; padding: 6px 8px; font-size: 12px; cursor: pointer; }

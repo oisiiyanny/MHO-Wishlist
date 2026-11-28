@@ -5,6 +5,7 @@ import './App.css'
 type Requirement = { materialId: string; required: number }
 type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number }
 type Material = { id: string; name: string; owned: number; required: number }
+type EquipmentSet = { id: string; name: string; equipmentIds: string[] }
 
 const sampleEquipment: Equipment[] = [
   { id: 'sample-fire', name: '火属性・双剣', type: '双剣', progress: 85, icon: '🔥', requirements: [{ materialId: 'sample-scale', required: 20 }] },
@@ -113,6 +114,10 @@ function readStorage<T>(key: string, fallback: T) {
 function App() {
   const [equipment, setEquipment] = useState<Equipment[]>(() => readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] })))
   const [materials, setMaterials] = useState<Material[]>(() => readStorage('mho-materials', sampleMaterials))
+  const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
+  const [showSetForm, setShowSetForm] = useState(false)
+  const [newSetName, setNewSetName] = useState('')
+  const [newSetSelected, setNewSetSelected] = useState<string[]>([])
   const [showEquipmentForm, setShowEquipmentForm] = useState(false)
   const [showMaterialForm, setShowMaterialForm] = useState(false)
   const [equipmentQuery, setEquipmentQuery] = useState('')
@@ -140,6 +145,7 @@ function App() {
 
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
   useEffect(() => { window.localStorage.setItem('mho-materials', JSON.stringify(materials)) }, [materials])
+  useEffect(() => { window.localStorage.setItem('mho-equipment-sets', JSON.stringify(equipmentSets)) }, [equipmentSets])
 
   const completedCount = equipment.filter((item) => item.progress === 100).length
   const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
@@ -186,6 +192,50 @@ function App() {
   function removeEquipment(id: string) { setEquipment((items) => items.filter((item) => item.id !== id)) }
   function removeMaterial(id: string) { setMaterials((items) => items.filter((item) => item.id !== id)) }
   function getMaterial(id: string) { return materials.find((material) => material.id === id) }
+
+  function createEquipmentSet(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const name = newSetName.trim()
+    if (!name || newSetSelected.length === 0) return
+    setEquipmentSets((items) => [...items, { id: crypto.randomUUID(), name, equipmentIds: newSetSelected }])
+    setNewSetName('')
+    setNewSetSelected([])
+    setShowSetForm(false)
+    setActionMessage(`装備セット「${name}」を作りました。`)
+  }
+
+  function deleteEquipmentSet(setId: string) {
+    setEquipmentSets((items) => items.filter((item) => item.id !== setId))
+  }
+
+  function removeEquipmentFromSet(setId: string, equipmentId: string) {
+    setEquipmentSets((items) => items.map((item) => item.id === setId ? { ...item, equipmentIds: item.equipmentIds.filter((id) => id !== equipmentId) } : item))
+  }
+
+  function addEquipmentToSet(setId: string, equipmentId: string) {
+    if (!equipmentId) return
+    setEquipmentSets((items) => items.map((item) => item.id === setId && !item.equipmentIds.includes(equipmentId) ? { ...item, equipmentIds: [...item.equipmentIds, equipmentId] } : item))
+  }
+
+  function setMembers(set: EquipmentSet) {
+    return set.equipmentIds.map((id) => equipment.find((item) => item.id === id)).filter((item): item is Equipment => item !== undefined)
+  }
+
+  function setProgress(set: EquipmentSet) {
+    const members = setMembers(set)
+    if (members.length === 0) return 0
+    return Math.round(members.reduce((total, item) => total + item.progress, 0) / members.length)
+  }
+
+  // セット全体の必要素材を合計し、所持数と比べた不足分を返す
+  function setMissingMaterials(set: EquipmentSet) {
+    const totals = new Map<string, number>()
+    setMembers(set).forEach((item) => item.requirements.forEach((requirement) => totals.set(requirement.materialId, (totals.get(requirement.materialId) ?? 0) + requirement.required)))
+    return [...totals.entries()].map(([materialId, required]) => {
+      const material = getMaterial(materialId)
+      return { name: material?.name ?? '削除された素材', required, owned: material?.owned ?? 0, missing: Math.max(required - (material?.owned ?? 0), 0) }
+    }).filter((entry) => entry.missing > 0)
+  }
 
   function saveEquipmentEdit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -382,7 +432,7 @@ function App() {
   }
 
   function downloadBackup() {
-    const backup = JSON.stringify({ version: 1, equipment, materials }, null, 2)
+    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
@@ -396,10 +446,11 @@ function App() {
     const file = event.target.files?.[0]
     if (!file) return
     try {
-      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[] }
+      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[] }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
       setEquipment(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })))
       setMaterials(backup.materials)
+      if (Array.isArray(backup.sets)) setEquipmentSets(backup.sets)
       setBackupMessage('バックアップを復元しました。')
     } catch {
       setBackupMessage('復元できませんでした。MHO Wishlistのバックアップファイルを選択してください。')
@@ -412,7 +463,7 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
       <p className="nav-label">MENU</p>
-      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#monster-catalog">🐉 <span>モンスター図鑑</span></a><a className="nav-item" href="#weapon-catalog">🗡 <span>武器図鑑</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
+      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#monster-catalog">🐉 <span>モンスター図鑑</span></a><a className="nav-item" href="#weapon-catalog">🗡 <span>武器図鑑</span></a><a className="nav-item" href="#equipment-sets">▤ <span>装備セット</span></a></nav>
       <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main" id="home">
@@ -561,6 +612,76 @@ function App() {
                   <><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>
       </div>
+      <section className="panel catalog-panel" id="equipment-sets">
+        <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
+        <p className="catalog-note">武器と防具を1セットにまとめると、セット全体の進捗と、足りない素材の合計がわかります。</p>
+        {showSetForm && (
+          <form className="add-form" onSubmit={createEquipmentSet}>
+            <input aria-label="セット名" value={newSetName} onChange={(event) => setNewSetName(event.target.value)} placeholder="セット名（例: プケプケ一式）" required />
+            <div className="set-pick-list">
+              {equipment.map((item) => (
+                <label key={item.id} className="set-pick-item">
+                  <input
+                    type="checkbox"
+                    checked={newSetSelected.includes(item.id)}
+                    onChange={(event) => setNewSetSelected((ids) => event.target.checked ? [...ids, item.id] : ids.filter((id) => id !== item.id))}
+                  />
+                  {item.name}（{item.type}・{item.progress}%）
+                </label>
+              ))}
+            </div>
+            {equipment.length === 0 && <p className="empty-state">先に装備一覧に装備を追加してください。</p>}
+            <button type="submit" disabled={newSetSelected.length === 0}>セットを作る</button>
+          </form>
+        )}
+        <div className="catalog-list">
+          {equipmentSets.map((set) => {
+            const members = setMembers(set)
+            const missing = setMissingMaterials(set)
+            const availableToAdd = equipment.filter((item) => !set.equipmentIds.includes(item.id))
+            return (
+              <article className="catalog-row" key={set.id}>
+                <div className="catalog-info">
+                  <strong>{set.name}</strong>
+                  <small>セット進捗: {setProgress(set)}%（{members.filter((item) => item.progress === 100).length}/{members.length} 完成）</small>
+                  <div className="requirements">
+                    {members.length === 0 ? (
+                      <span className="requirement-empty">装備がありません</span>
+                    ) : (
+                      members.map((item) => (
+                        <span className="requirement" key={item.id}>{item.name} {item.progress}% <button type="button" className="remove-button" aria-label={`${item.name}をセットから外す`} onClick={() => removeEquipmentFromSet(set.id, item.id)}>×</button></span>
+                      ))
+                    )}
+                  </div>
+                  <div className="requirements">
+                    不足素材:
+                    {missing.length === 0 ? (
+                      <span className="requirement-empty">なし</span>
+                    ) : (
+                      missing.map((entry) => (
+                        <span className="requirement" key={entry.name}>{entry.name} あと {entry.missing} 個（所持 {entry.owned} / 必要 {entry.required}）</span>
+                      ))
+                    )}
+                  </div>
+                  {availableToAdd.length > 0 && (
+                    <form className="requirement-form" onSubmit={(event) => { event.preventDefault(); const form = event.currentTarget; const select = form.elements.namedItem('addEquipmentId') as HTMLSelectElement; addEquipmentToSet(set.id, select.value); form.reset() }}>
+                      <select name="addEquipmentId" defaultValue="" required>
+                        <option value="" disabled>装備をセットに追加</option>
+                        {availableToAdd.map((item) => (
+                          <option key={item.id} value={item.id}>{item.name}</option>
+                        ))}
+                      </select>
+                      <button type="submit">追加</button>
+                    </form>
+                  )}
+                </div>
+                <button type="button" className="catalog-add-button" onClick={() => deleteEquipmentSet(set.id)}>セットを削除</button>
+              </article>
+            )
+          })}
+          {equipmentSets.length === 0 && <p className="empty-state">装備セットはまだありません。「+ セットを作る」から作れます。</p>}
+        </div>
+      </section>
       <section className="panel catalog-panel" id="catalog">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
         <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると必要素材も素材管理に登録されます。</p>
