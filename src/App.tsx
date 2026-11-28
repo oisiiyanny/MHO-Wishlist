@@ -615,11 +615,15 @@ function App() {
       setActionMessage('すでにウィッシュリストにあります。')
       return
     }
-    // 図鑑の必要素材を、素材管理になければ所持数 0 で追加する
+    // 図鑑の必要素材を、素材管理になければ所持数 0 で追加する。
+    // すでにある素材は、今回の装備に必要な分だけ必要数を増やす（同じ素材を使う装備を複数追加したときに合計が合うように）。
     const nextMaterials = [...materials]
     const requirements: Requirement[] = catalogMaterials.map((catalogMaterial) => {
-      const existing = nextMaterials.find((material) => material.name === catalogMaterial.name)
-      if (existing) return { materialId: existing.id, required: catalogMaterial.required }
+      const index = nextMaterials.findIndex((material) => material.name === catalogMaterial.name)
+      if (index >= 0) {
+        nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + catalogMaterial.required }
+        return { materialId: nextMaterials[index].id, required: catalogMaterial.required }
+      }
       const newMaterial: Material = { id: crypto.randomUUID(), name: catalogMaterial.name, owned: 0, required: catalogMaterial.required }
       nextMaterials.push(newMaterial)
       return { materialId: newMaterial.id, required: catalogMaterial.required }
@@ -1051,7 +1055,7 @@ function App() {
       </section>
       <section className="panel catalog-panel" id="catalog">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
-        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると必要素材も素材管理に登録されます。</p>
+        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると必要素材も素材管理に登録されます。同じ素材を使う装備を追加すると、必要数が合算されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・部位・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={catalogFilter === 'all' ? 'selected' : ''} onClick={() => setCatalogFilter('all')}>すべて</button><button className={catalogFilter === '頭' ? 'selected' : ''} onClick={() => setCatalogFilter('頭')}>頭</button><button className={catalogFilter === '胴' ? 'selected' : ''} onClick={() => setCatalogFilter('胴')}>胴</button><button className={catalogFilter === '腕' ? 'selected' : ''} onClick={() => setCatalogFilter('腕')}>腕</button><button className={catalogFilter === '腰' ? 'selected' : ''} onClick={() => setCatalogFilter('腰')}>腰</button><button className={catalogFilter === '脚' ? 'selected' : ''} onClick={() => setCatalogFilter('脚')}>脚</button></div>
         <div className="catalog-list">
