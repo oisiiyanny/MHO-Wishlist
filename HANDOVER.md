@@ -154,5 +154,5 @@ type Material = { id: string; name: string; owned: number; required: number }
 
 ### 未完了・今後の候補
 - 図鑑の拡充: 武器の強化素材・レアリティ別の性能など。装備図鑑の序盤防具は 2026-11-28 に 20 件追加済み
-- Supabase の手続きは完了（2026-11-28、クラウド保存を確認済み）。残るは Vercel へのデプロイ（未対応）
+- Supabase の手続きは完了（2026-11-28、クラウド保存を確認済み）。Vercel へのデプロイも完了（2026-11-28、https://mho-wishlist.vercel.app）。GitHub main に push すると自動で再デプロイされる
 - 方向性: GameWith のように作る。ただし強みはウィッシュリストがあること
