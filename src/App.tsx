@@ -30,6 +30,36 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-pukei-coil', name: 'プケプケコイルⅠ', type: '防具・腰', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }, { name: '毒妖鳥の尻尾Ⅰ', required: 1 }] },
   { id: 'catalog-pukei-greaves', name: 'プケプケグリーヴⅠ', type: '防具・脚', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
   { id: 'catalog-ingot-mail', name: 'インゴットメイルⅡ', type: '防具・胴', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }, { name: '大地の結晶', required: 2 }] },
+  // --- アンジャナフ装備（出典: gamewith.ai の各防具ページ。生産時の素材のみ） ---
+  { id: 'catalog-anja-helm', name: 'アンジャヘルムⅠ', type: '防具・頭', skill: '—', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの逆鱗Ⅰ', required: 1 }] },
+  { id: 'catalog-anja-mail', name: 'アンジャメイルⅠ', type: '防具・胴', skill: '火耐性 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }] },
+  { id: 'catalog-anja-arm', name: 'アンジャアームⅠ', type: '防具・腕', skill: '—', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }] },
+  { id: 'catalog-anja-coil', name: 'アンジャコイルⅠ', type: '防具・腰', skill: '火属性攻撃強化 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの尻尾Ⅰ', required: 1 }] },
+  { id: 'catalog-anja-greaves', name: 'アンジャグリーヴⅠ', type: '防具・脚', skill: '火属性攻撃強化 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }] },
+  // --- クルルヤック装備 ---
+  { id: 'catalog-kulu-head', name: 'クルルヘッドピースⅠ', type: '防具・頭', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの嘴Ⅰ', required: 1 }] },
+  { id: 'catalog-kulu-mail', name: 'クルルメイルⅠ', type: '防具・胴', skill: '弱点特効 Lv1', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }] },
+  { id: 'catalog-kulu-greaves', name: 'クルルグリーヴⅠ', type: '防具・脚', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }] },
+  // --- ドスジャグラス装備 ---
+  { id: 'catalog-jagras-arm', name: 'ジャグラスアームⅠ', type: '防具・腕', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗Ⅰ', required: 1 }, { name: '賊竜の爪Ⅰ', required: 1 }] },
+  { id: 'catalog-jagras-coil', name: 'ジャグラスコイルⅠ', type: '防具・腰', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮Ⅰ', required: 1 }] },
+  // --- ボルボロス装備 ---
+  { id: 'catalog-barroth-helm', name: 'バロスヘルムⅠ', type: '防具・頭', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
+  { id: 'catalog-barroth-mail', name: 'バロスメイルⅠ', type: '防具・胴', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
+  { id: 'catalog-barroth-greaves', name: 'バロスグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }] },
+  // --- ジュラトドス装備 ---
+  { id: 'catalog-jyura-helm', name: 'ジュラヘルムⅠ', type: '防具・頭', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスの牙Ⅰ', required: 1 }] },
+  { id: 'catalog-jyura-greaves', name: 'ジュラグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスのヒレⅠ', required: 1 }] },
+  // --- チェーン装備 ---
+  { id: 'catalog-chainmail-gloves', name: 'チェーンメイルグローブⅠ', type: '防具・腕', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
+  { id: 'catalog-chainmail-belt', name: 'チェーンベルトⅠ', type: '防具・腰', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  { id: 'catalog-chainmail-trousers', name: 'チェーントラウザーⅠ', type: '防具・脚', skill: '威嚇 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  // --- ギロス装備 ---
+  { id: 'catalog-girros-coil', name: 'ギロスコイルⅠ', type: '防具・腰', skill: '—', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }, { name: '大ギロスの頭巾Ⅰ', required: 1 }, { name: '大ギロスの尻尾Ⅰ', required: 1 }] },
+  // --- ボーン装備 ---
+  { id: 'catalog-bone-helm', name: 'ボーンヘルムⅠ', type: '防具・頭', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
+  // --- プケプケ装備（弓用） ---
+  { id: 'catalog-pukei-hood', name: 'プケフードⅠ', type: '防具・頭', skill: '弾道強化 Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
 ]
 
 type CatalogMaterialInfo = { id: string; name: string; category: '狩魂玉' | 'モンスター素材' | '採取素材'; source: string }
@@ -60,6 +90,30 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-bone-hard', name: '強固な岩骨', category: '採取素材', source: '鉱骸群生地' },
   { id: 'catalog-mat-hardwood', name: '硬木', category: '採取素材', source: '樹木群生地' },
   { id: 'catalog-mat-ironwood', name: '鉄木', category: '採取素材', source: '樹木群生地' },
+  { id: 'catalog-mat-anja-scale', name: 'アンジャナフの鱗Ⅰ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-fang', name: 'アンジャナフの牙Ⅰ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-nosebone', name: 'アンジャナフの鼻骨Ⅰ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-plate', name: 'アンジャナフの逆鱗Ⅰ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-pelt', name: 'アンジャナフの毛皮Ⅰ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-tail', name: 'アンジャナフの尻尾Ⅰ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-kulu-scale', name: 'クルルヤックの鱗Ⅰ', category: 'モンスター素材', source: 'クルルヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-kulu-beak', name: 'クルルヤックの嘴Ⅰ', category: 'モンスター素材', source: 'クルルヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-kulu-hide', name: 'クルルヤックの皮Ⅰ', category: 'モンスター素材', source: 'クルルヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-jagras-scale1', name: '賊竜の鱗Ⅰ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jagras-claw1', name: '賊竜の爪Ⅰ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jagras-hide1', name: '賊竜の皮Ⅰ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-shell', name: 'ボルボロスの甲殻Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp', name: 'ボルボロスの頭皮Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-claw', name: 'ボルボロスの爪Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-ridge', name: 'ボルボロスの背甲Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyura-scale', name: 'ジュラトドスの鱗Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyura-fang', name: 'ジュラトドスの牙Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyura-fin', name: 'ジュラトドスのヒレⅠ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-scale', name: '大ギロスの鱗Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-fang', name: '大ギロスの牙Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-hood', name: '大ギロスの頭巾Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-tail', name: '大ギロスの尻尾Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-bone', name: '竜骨', category: '採取素材', source: '鉱骸群生地' },
 ]
 
 type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string }
@@ -70,11 +124,11 @@ type CatalogMonster = { id: string; name: string; species: string; weakness: str
 const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-pukei', name: 'プケプケ', species: '鳥竜種', weakness: '雷', field: '—', radiant: true, materials: ['毒妖鳥の鱗Ⅰ', '毒妖鳥の甲殻Ⅰ', '毒妖鳥の羽根Ⅰ', '毒妖鳥の喉袋Ⅰ', '毒妖鳥の尻尾Ⅰ'], note: '第1章で討伐。討伐後は巣穴の狩猟で再戦できる' },
   { id: 'catalog-mon-jagras', name: 'ドスジャグラス', species: '牙竜種', weakness: '火', field: '—', radiant: true, materials: ['賊竜の鱗', '賊竜の皮', '賊竜の爪', '賊竜のたてがみ'], note: '部位破壊：頭→たてがみ、胴→皮、前脚→爪' },
-  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: ['アンジャナフの鱗Ⅰ', 'アンジャナフの牙Ⅰ', 'アンジャナフの鼻骨Ⅰ', 'アンジャナフの逆鱗Ⅰ', 'アンジャナフの毛皮Ⅰ', 'アンジャナフの尻尾Ⅰ'], note: '融光種あり' },
   { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-kushala', name: 'クシャルダオラ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: [], note: '古龍種' },
-  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ'], note: '融光種あり' },
+  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ'], note: '融光種あり' },
   { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '融光種あり' },
@@ -82,8 +136,9 @@ const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター' },
-  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '融光種あり' },
   { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-girros', name: '大ギロス', species: '—', weakness: '—', field: '—', radiant: false, materials: ['大ギロスの鱗Ⅰ', '大ギロスの牙Ⅰ', '大ギロスの頭巾Ⅰ', '大ギロスの尻尾Ⅰ'], note: 'ギロス装備の素材から確認。種族・弱点・フィールドは未確認' },
 ]
 
 type CatalogWeapon = { id: string; name: string; weaponType: string; feature: string; attack: number; element: string; materials: CatalogMaterial[] }
