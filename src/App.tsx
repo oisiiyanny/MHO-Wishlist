@@ -373,33 +373,33 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-rathian-spike-4', name: 'リオレイアの棘Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
 ]
 
-type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string }
+type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string; image: string }
 
 // モンスター図鑑のデータ。出典: BlueStacks のモンスターガイド、
 // 推し活手帳のモンスター図鑑、mhoutlandersbuild のモンスターリスト。
 // 種族・弱点・フィールド・素材は公開ガイドで確認したものだけを載せている。2026-11-28 確認。
 const catalogMonsters: CatalogMonster[] = [
-  { id: 'catalog-mon-pukei', name: 'プケプケ', species: '鳥竜種', weakness: '雷', field: '—', radiant: true, materials: ['毒妖鳥の鱗Ⅰ', '毒妖鳥の甲殻Ⅰ', '毒妖鳥の羽根Ⅰ', '毒妖鳥の喉袋Ⅰ', '毒妖鳥の尻尾Ⅰ'], note: '第1章で討伐。討伐後は巣穴の狩猟で再戦できる' },
-  { id: 'catalog-mon-jagras', name: 'ドスジャグラス', species: '牙竜種', weakness: '火', field: '—', radiant: true, materials: ['賊竜の鱗', '賊竜の皮', '賊竜の爪', '賊竜のたてがみ'], note: '部位破壊：頭→たてがみ、胴→皮、前脚→爪' },
-  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: ['アンジャナフの鱗Ⅰ', 'アンジャナフの牙Ⅰ', 'アンジャナフの鼻骨Ⅰ', 'アンジャナフの逆鱗Ⅰ', 'アンジャナフの毛皮Ⅰ', 'アンジャナフの尻尾Ⅰ'], note: '融光種あり' },
-  { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-kushala', name: 'クシャルダオラ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: [], note: '古龍種' },
-  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ'], note: '融光種あり' },
-  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ'], note: '融光種あり' },
-  { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['火竜の鱗Ⅲ', '火竜の甲殻Ⅲ', '火竜の飛膜Ⅲ', '火竜の逆鱗Ⅲ', '火竜の尻尾Ⅲ'], note: '融光種あり' },
-  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['雌火竜の鱗Ⅲ', '雌火竜の甲殻Ⅲ', '雌火竜の飛膜Ⅲ', '雌火竜の逆鱗Ⅲ', '雌火竜の棘Ⅲ'], note: '融光種あり' },
-  { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター' },
-  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '融光種あり' },
-  { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-girros', name: '大ギロス', species: '—', weakness: '—', field: '—', radiant: false, materials: ['大ギロスの鱗Ⅰ', '大ギロスの牙Ⅰ', '大ギロスの頭巾Ⅰ', '大ギロスの尻尾Ⅰ'], note: 'ギロス装備の素材から確認。種族・弱点・フィールドは未確認' },
-  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], note: '融光種あり' },
-  { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '竜骨', '閃光袋'], note: '融光種あり。弱点部位は発光器官' },
-  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: false, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '桜火竜の翼膜Ⅳ', '雌火竜の翼膜', '雌火竜の棘', 'リオレイアの逆鱗Ⅳ', 'リオレイアの甲殻'], note: 'リオレイア亜種。融光種の有無は未確認' },
-  { id: 'catalog-mon-nergigante', name: 'ネルギガンテ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: ['ネルギガンテの鱗', 'ネルギガンテの甲殻', 'ネルギガンテの堅殻', 'ネルギガンテの角', 'ネルギガンテの再生の鱗', 'ネルギガンテの尻尾', 'ネルギガンテの宝玉', '古龍の骨'], note: '解禁日は情報源により異なる' },
+  { id: 'catalog-mon-pukei', name: 'プケプケ', species: '鳥竜種', weakness: '雷', field: '—', radiant: true, materials: ['毒妖鳥の鱗Ⅰ', '毒妖鳥の甲殻Ⅰ', '毒妖鳥の羽根Ⅰ', '毒妖鳥の喉袋Ⅰ', '毒妖鳥の尻尾Ⅰ'], note: '第1章で討伐。討伐後は巣穴の狩猟で再戦できる', image: 'https://files.vgtimes.com/gallery/main/152313/mhw-pukei-pukei.webp' },
+  { id: 'catalog-mon-jagras', name: 'ドスジャグラス', species: '牙竜種', weakness: '火', field: '—', radiant: true, materials: ['賊竜の鱗', '賊竜の皮', '賊竜の爪', '賊竜のたてがみ'], note: '部位破壊：頭→たてがみ、胴→皮、前脚→爪', image: 'https://monsterhunterwiki.org/images/e/e0/MHWI-Great_Jagras_Render.png?version=9daa8dba481f6a2d0dcb217b09372517' },
+  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: ['アンジャナフの鱗Ⅰ', 'アンジャナフの牙Ⅰ', 'アンジャナフの鼻骨Ⅰ', 'アンジャナフの逆鱗Ⅰ', 'アンジャナフの毛皮Ⅰ', 'アンジャナフの尻尾Ⅰ'], note: '融光種あり', image: 'https://img.game8.jp/9054201/d95a5aec4672a23a3e0c5e635844d826.png/show' },
+  { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり', image: 'https://files.vgtimes.com/gallery/main/152313/mhw-odogaron.webp' },
+  { id: 'catalog-mon-kushala', name: 'クシャルダオラ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: [], note: '古龍種', image: 'https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/images/mhr-monster-kushalaDaora/render.png?buildId=mWMfiAnufgDTMoLD76D3a5' },
+  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ'], note: '融光種あり', image: 'https://static0.fextralifeimages.com/file/monsterhunterworld/f/f3/Mhw-kulu-ya-ku_render_001.png' },
+  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/e/e2/MHRS-Jyuratodus_Render.png?version=edf445033d52b89330a1930f38eac6e6' },
+  { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://static0.fextralifeimages.com/file/monsterhunterworld/thumb/6/6a/Mhw-diablos_render_001.png/666px-Mhw-diablos_render_001.png' },
+  { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://lh3.googleusercontent.com/T3aQOBdg-d8uYD_OAqg1lrgVZrXTWcQwOMrBhUC_1ZrKKRy5E8bOmk_XAAwoU3k-pJAg_BnsLItRY8HEKknP7v3iGngjcg1AxVAc=s0-e365' },
+  { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/images/mhw-monster-paolumu/render.png?buildId=mWMfiAnufgDTMoLD76D3a5' },
+  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['火竜の鱗Ⅲ', '火竜の甲殻Ⅲ', '火竜の飛膜Ⅲ', '火竜の逆鱗Ⅲ', '火竜の尻尾Ⅲ'], note: '融光種あり', image: 'https://asset.watch.impress.co.jp/img/gmw/docs/1125/518/007.jpg' },
+  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['雌火竜の鱗Ⅲ', '雌火竜の甲殻Ⅲ', '雌火竜の飛膜Ⅲ', '雌火竜の逆鱗Ⅲ', '雌火竜の棘Ⅲ'], note: '融光種あり', image: 'https://www.inside-games.jp/imgs/ogp_f/512272.png' },
+  { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/2/28/MHWI-Legiana_Render.png?version=25d2956e0fded09ad3be34b35c29607f' },
+  { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター', image: 'https://www.e-jansokuhou.com/wp-content/uploads/2026/08/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC-%E3%83%AB%E3%82%AC%E3%83%BB%E3%82%A8%E3%82%A2%E3%83%AB%E3%83%80.jpg' },
+  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '融光種あり', image: 'https://vignette.wikia.nocookie.net/mogapedia/images/5/56/MHW-Barroth_Render_001.png/revision/latest?cb=20171012152627&path-prefix=fr' },
+  { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://files.vgtimes.com/gallery/main/152313/mhw-radobaan.webp' },
+  { id: 'catalog-mon-girros', name: '大ギロス', species: '—', weakness: '—', field: '—', radiant: false, materials: ['大ギロスの鱗Ⅰ', '大ギロスの牙Ⅰ', '大ギロスの頭巾Ⅰ', '大ギロスの尻尾Ⅰ'], note: 'ギロス装備の素材から確認。種族・弱点・フィールドは未確認', image: 'https://monsterhunterwiki.org/images/d/dc/MHWI-Great_Girros_Render.png?version=5cf805156339f458779e945dce51eecd' },
+  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], note: '融光種あり', image: 'https://files.vgtimes.com/gallery/main/152313/mhw-black-diablos.webp' },
+  { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '竜骨', '閃光袋'], note: '融光種あり。弱点部位は発光器官', image: 'https://img.game8.jp/9054251/257063b543e740c8b7d31713d7a88484.png/show' },
+  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: false, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '桜火竜の翼膜Ⅳ', '雌火竜の翼膜', '雌火竜の棘', 'リオレイアの逆鱗Ⅳ', 'リオレイアの甲殻'], note: 'リオレイア亜種。融光種の有無は未確認', image: 'https://monsterhunterwiki.org/images/f/f4/MHWI-Pink_Rathian_Render.png' },
+  { id: 'catalog-mon-nergigante', name: 'ネルギガンテ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: ['ネルギガンテの鱗', 'ネルギガンテの甲殻', 'ネルギガンテの堅殻', 'ネルギガンテの角', 'ネルギガンテの再生の鱗', 'ネルギガンテの尻尾', 'ネルギガンテの宝玉', '古龍の骨'], note: '解禁日は情報源により異なる', image: 'https://monsterhunterwiki.org/images/3/31/MHWI-Nergigante_Render.png?version=cfbb805b1353e814dc59cb311b52edae' },
 ]
 
 type CatalogWeaponUpgrade = { label: string; attack: string; element: string; materials: CatalogMaterial[] }
@@ -1121,13 +1121,16 @@ function App() {
       </section>
       <section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像は公開ガイドのものを使っています。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種</button><button className={monsterFormFilter === 'radiant' ? 'selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種</button></div>
         <div className="catalog-list">
           {visibleMonsterCatalog.map((item) => (
             <article className="catalog-row" key={item.id}>
+              {item.image !== '' && (
+                <img className="monster-image" src={item.image} alt={item.name} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+              )}
               <div className="catalog-info">
                 <strong>{item.displayName}{monsterFormFilter !== 'radiant' && item.radiant ? '（融光種あり）' : ''}</strong>
                 <small>{item.species} ・ 弱点属性: {item.weakness}</small>

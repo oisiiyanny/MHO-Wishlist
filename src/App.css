@@ -164,6 +164,16 @@
   font-size: 11px;
 }
 
+.monster-image {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #241f18;
+  border: 1px solid #3a332a;
+  flex-shrink: 0;
+}
+
 .catalog-add-button {
   color: #f4c362;
   background: rgba(202, 144, 48, 0.13);
