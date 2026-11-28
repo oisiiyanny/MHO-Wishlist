@@ -102,14 +102,11 @@
 ### Supabase 連携の準備と PWA 化
 - Supabase にデータを保存できる準備ができた（2026-11-28 に追加、コミット `ae8a3b4`）。設定されていない間は今まで通り localStorage だけを使う
 - `src/lib/supabase.ts`: 環境変数 `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` が設定されているときだけクラウド保存・読み込みができる。設定されているとトップバーに「☁ 保存」「☁ 読込」ボタンが出る
-- データは `mho_data` テーブルの key='main' の1行にまとめて保存する。テーブル作成用 SQL は `supabase/schema.sql`
+- データは `mho_data` テーブルの key='main' の1行にまとめて保存する。テーブル作成用 SQL は `supabase/schema.sql`（`grant ... to anon, authenticated` を含む。これがないとキーが正しくても 401 Unauthorized になる）
+- **クラウド保存が動くようになった（2026-11-28）**: プロジェクト「mho-wishlist」を作成し、SQL を実行、`.env.local` を設定して「☁ 保存」が成功した。ハマった点: `.env.local` の URL とキーを逆に入れると `ERR_NAME_NOT_RESOLVED`、URL の末尾に `/rest/v1/` を付けると失敗、キーはコピーボタンで全文コピーすること（ドラッグ選択だと途中で切れる）。新しい形式のキー（`sb_publishable_...`）を使う。公開キーは「公開キー」の行、秘密鍵は使わない
 - PWA 化: `vite-plugin-pwa` で Service Worker とマニフェストを生成。オフラインでも開ける。アイコンは `scripts/pwa-icons.mjs` が `npm run build` の前に自動生成する（GitHub への push が画像ファイルを扱えないため、base64 で埋め込んである）
 - まだ終わっていない手続き（相棒の手が必要）:
-  1. Supabase でプロジェクトを作る（https://supabase.com）
-  2. プロジェクトの SQL Editor で `supabase/schema.sql` を実行する
-  3. プロジェクトの Settings → API で URL と anon key を確認し、プロジェクトフォルダに `.env.local` を作って `.env.example` の通りに書く（`.env.local` は GitHub に上がらない）
-  4. `npm.cmd install` を実行する（新しいパッケージが増えたため）
-  5. 公開する場合は Vercel にデプロイする（未対応。次の課題）
+  1. 公開する場合は Vercel にデプロイする（未対応。次の課題）
 
 ### その他
 - localStorage による自動保存、JSON バックアップ・復元（形式 `version: 1`）
@@ -157,5 +154,5 @@ type Material = { id: string; name: string; owned: number; required: number }
 
 ### 未完了・今後の候補
 - 図鑑の拡充: 武器の強化素材・レアリティ別の性能など。装備図鑑の序盤防具は 2026-11-28 に 20 件追加済み
-- Supabase の手続き: プロジェクト作成、SQL 実行、`.env.local` の設定（相棒の手が必要。上記の手順を参照）。Vercel へのデプロイは未対応
+- Supabase の手続きは完了（2026-11-28、クラウド保存を確認済み）。残るは Vercel へのデプロイ（未対応）
 - 方向性: GameWith のように作る。ただし強みはウィッシュリストがあること
