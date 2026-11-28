@@ -33,6 +33,36 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-ingot-mail', name: 'インゴットメイルⅡ', type: '防具・胴', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }, { name: '大地の結晶', required: 2 }] },
 ]
 
+type CatalogMaterialInfo = { id: string; name: string; category: '狩魂玉' | 'モンスター素材' | '採取素材'; source: string }
+
+// 素材図鑑のデータ。出典: BlueStacks の生産ガイドとゲームウィズのプケプケ装備ページ。
+// 入手場所は公開ガイドで確認したものだけを載せている。2026-11-28 確認。
+const catalogMaterials: CatalogMaterialInfo[] = [
+  { id: 'catalog-mat-jade1', name: '狩魂玉Ⅰ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅰ、遠征試練、調査ポイント交換、フィールド狩猟' },
+  { id: 'catalog-mat-jade2', name: '狩魂玉Ⅱ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅱ、遠征試練、調査ポイント交換、フィールド狩猟' },
+  { id: 'catalog-mat-jade3', name: '狩魂玉Ⅲ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅲ、遠征試練、調査ポイント交換、フィールド狩猟' },
+  { id: 'catalog-mat-jade4', name: '狩魂玉Ⅳ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅳ、遠征試練、調査ポイント交換、フィールド狩猟' },
+  { id: 'catalog-mat-pukei-scale', name: '毒妖鳥の鱗Ⅰ', category: 'モンスター素材', source: 'プケプケ（巣穴の狩猟）' },
+  { id: 'catalog-mat-pukei-shell', name: '毒妖鳥の甲殻Ⅰ', category: 'モンスター素材', source: 'プケプケ（巣穴の狩猟）・部位破壊：胴' },
+  { id: 'catalog-mat-pukei-quill', name: '毒妖鳥の羽根Ⅰ', category: 'モンスター素材', source: 'プケプケ（巣穴の狩猟）・部位破壊：翼' },
+  { id: 'catalog-mat-pukei-sac', name: '毒妖鳥の喉袋Ⅰ', category: 'モンスター素材', source: 'プケプケ（巣穴の狩猟）・部位破壊：頭' },
+  { id: 'catalog-mat-pukei-tail', name: '毒妖鳥の尻尾Ⅰ', category: 'モンスター素材', source: 'プケプケ（巣穴の狩猟）・部位破壊：尻尾' },
+  { id: 'catalog-mat-jagras-scale', name: '賊竜の鱗', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jagras-hide', name: '賊竜の皮', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）・部位破壊：胴' },
+  { id: 'catalog-mat-jagras-claw', name: '賊竜の爪', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）・部位破壊：前脚' },
+  { id: 'catalog-mat-jagras-mane', name: '賊竜のたてがみ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）・部位破壊：頭' },
+  { id: 'catalog-mat-malachite', name: 'マカライト鉱石', category: '採取素材', source: '鉱骸群生地、巨木の原野、物資管理所' },
+  { id: 'catalog-mat-crystal', name: '大地の結晶', category: '採取素材', source: '鉱骸群生地、物資管理所' },
+  { id: 'catalog-mat-iron', name: '鉄鉱石', category: '採取素材', source: '鉱骸群生地' },
+  { id: 'catalog-mat-draglite', name: 'ドラグライト鉱石', category: '採取素材', source: '鉱骸群生地' },
+  { id: 'catalog-mat-light', name: 'ライトクリスタル', category: '採取素材', source: '鉱骸群生地' },
+  { id: 'catalog-mat-bone-s', name: '竜骨【小】', category: '採取素材', source: '鉱骸群生地' },
+  { id: 'catalog-mat-bone-big', name: '太古の大骨', category: '採取素材', source: '鉱骸群生地' },
+  { id: 'catalog-mat-bone-hard', name: '強固な岩骨', category: '採取素材', source: '鉱骸群生地' },
+  { id: 'catalog-mat-hardwood', name: '硬木', category: '採取素材', source: '樹木群生地' },
+  { id: 'catalog-mat-ironwood', name: '鉄木', category: '採取素材', source: '樹木群生地' },
+]
+
 function readStorage<T>(key: string, fallback: T) {
   try {
     const saved = window.localStorage.getItem(key)
@@ -59,6 +89,8 @@ function App() {
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogFilter, setCatalogFilter] = useState<'all' | '頭' | '胴' | '腕' | '腰' | '脚'>('all')
+  const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
+  const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
   const backupInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
@@ -70,6 +102,7 @@ function App() {
   const visibleEquipment = equipment.filter((item) => `${item.name} ${item.type}`.toLowerCase().includes(equipmentQuery.toLowerCase().trim())).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100))
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
   const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => catalogFilter === 'all' || item.type.endsWith(catalogFilter))
+  const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
 
   function addEquipment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -150,6 +183,19 @@ function App() {
     setMaterials(nextMaterials)
     setEquipment((items) => [...items, { id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements }])
     setActionMessage(`「${catalog.name}」をウィッシュリストに追加しました。`)
+  }
+
+  function addCatalogMaterialToMaterials(materialName: string) {
+    if (materials.some((item) => item.name === materialName)) {
+      setActionMessage('すでに素材管理にあります。')
+      return
+    }
+    setMaterials((items) => [...items, { id: crypto.randomUUID(), name: materialName, owned: 0, required: 1 }])
+    setActionMessage(`「${materialName}」を素材管理に追加しました。`)
+  }
+
+  function equipmentUsingMaterial(materialName: string): string[] {
+    return catalogEquipment.filter((item) => item.materials.some((material) => material.name === materialName)).map((item) => item.name)
   }
 
   function addRequirement(event: FormEvent<HTMLFormElement>, equipmentId: string) {
@@ -309,7 +355,7 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
       <p className="nav-label">MENU</p>
-      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
+      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
       <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main" id="home">
@@ -491,6 +537,37 @@ function App() {
             )
           })}
           {visibleCatalog.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
+        </div>
+      </section>
+      <section className="panel catalog-panel" id="material-catalog">
+        <div className="panel-heading"><div><p className="eyebrow">MATERIAL DATABASE</p><h3>素材図鑑</h3></div><span className="catalog-count">{visibleMaterialCatalog.length} 件</span></div>
+        <p className="catalog-note">素材の入手場所と、どの装備に使われるかがわかります。素材管理に追加すれば、自分の所持数と一緒に管理できます。</p>
+        <div className="list-tools"><label>⌕ <input aria-label="素材図鑑を検索" value={materialCatalogQuery} onChange={(event) => setMaterialCatalogQuery(event.target.value)} placeholder="素材名・入手先で検索" /></label><span>{visibleMaterialCatalog.length} 件表示</span></div>
+        <div className="filter-buttons"><button className={materialCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('all')}>すべて</button><button className={materialCatalogFilter === '狩魂玉' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('狩魂玉')}>狩魂玉</button><button className={materialCatalogFilter === 'モンスター素材' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('モンスター素材')}>モンスター素材</button><button className={materialCatalogFilter === '採取素材' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('採取素材')}>採取素材</button></div>
+        <div className="catalog-list">
+          {visibleMaterialCatalog.map((item) => {
+            const alreadyAdded = materials.some((material) => material.name === item.name)
+            const usedBy = equipmentUsingMaterial(item.name)
+            return (
+              <article className="catalog-row" key={item.id}>
+                <div className="catalog-info">
+                  <strong>{item.name}</strong>
+                  <small>{item.category}</small>
+                  <small>入手先: {item.source}</small>
+                  <small>使われる装備: {usedBy.length > 0 ? usedBy.join('、') : '図鑑の装備には未登録'}</small>
+                </div>
+                <button
+                  type="button"
+                  className="catalog-add-button"
+                  onClick={() => addCatalogMaterialToMaterials(item.name)}
+                  disabled={alreadyAdded}
+                >
+                  {alreadyAdded ? '追加済み' : '+ 素材管理に追加'}
+                </button>
+              </article>
+            )
+          })}
+          {visibleMaterialCatalog.length === 0 && <p className="empty-state">該当する素材はありません。</p>}
         </div>
       </section>
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
