@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
 import { applyCancelCraft, applyCraft, canCancel, canCraft, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
+import { isSupabaseConfigured, pullFromSupabase, pushToSupabase } from './lib/supabase'
 
 const sampleEquipment: Equipment[] = [
   { id: 'sample-fire', name: '火属性・双剣', type: '双剣', progress: 85, icon: '🔥', requirements: [{ materialId: 'sample-scale', required: 20 }] },
@@ -123,6 +124,7 @@ function App() {
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
   const [actionMessage, setActionMessage] = useState<string | null>(null)
+  const [syncMessage, setSyncMessage] = useState('')
   const [creatingEquipment, setCreatingEquipment] = useState<string | null>(null)
   const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
@@ -398,6 +400,31 @@ function App() {
     setShowCancelConfirmDialog(null)
   }
 
+  async function pushToCloud() {
+    try {
+      await pushToSupabase({ equipment, materials, sets: equipmentSets })
+      setSyncMessage('クラウドに保存しました。')
+    } catch {
+      setSyncMessage('クラウドへの保存に失敗しました。')
+    }
+  }
+
+  async function pullFromCloud() {
+    try {
+      const data = await pullFromSupabase()
+      if (!data) {
+        setSyncMessage('クラウドに保存されたデータがありません。')
+        return
+      }
+      setEquipment(data.equipment)
+      setMaterials(data.materials)
+      setEquipmentSets(data.sets)
+      setSyncMessage('クラウドから読み込みました。')
+    } catch {
+      setSyncMessage('クラウドからの読み込みに失敗しました。')
+    }
+  }
+
   function downloadBackup() {
     const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
@@ -434,11 +461,12 @@ function App() {
       <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main" id="home">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>ホーム</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span><button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
-      {(backupMessage || actionMessage) && (
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>ホーム</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && <><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button></>}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
           {actionMessage && <p className="action-message" role="status">{actionMessage}</p>}
+          {syncMessage && <p className="backup-message" role="status">{syncMessage}</p>}
         </div>
       )}
       {showConfirmDialog && (
