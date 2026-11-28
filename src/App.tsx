@@ -54,8 +54,8 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-chainmail-gloves', name: 'チェーンメイルグローブⅠ', type: '防具・腕', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
   { id: 'catalog-chainmail-belt', name: 'チェーンベルトⅠ', type: '防具・腰', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
   { id: 'catalog-chainmail-trousers', name: 'チェーントラウザーⅠ', type: '防具・脚', skill: '威嚇 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
-  // --- ギロス装備 ---
-  { id: 'catalog-girros-coil', name: 'ギロスコイルⅠ', type: '防具・腰', skill: '—', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }, { name: '大ギロスの頭巾Ⅰ', required: 1 }, { name: '大ギロスの尻尾Ⅰ', required: 1 }] },
+  // --- ギルオス装備 ---
+  { id: 'catalog-girros-coil', name: 'ギルオスコイルⅠ', type: '防具・腰', skill: 'オトモ強化 Lv1 / 徹底追撃 Lv2', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }, { name: '痺賊竜の頭巾殻Ⅰ', required: 1 }, { name: '痺賊竜の尻尾Ⅰ', required: 1 }] },
   // --- ボーン装備 ---
   { id: 'catalog-bone-helm', name: 'ボーンヘルムⅠ', type: '防具・頭', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
   // --- プケプケ装備（弓用） ---
@@ -185,11 +185,11 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-jagras-helm', name: 'ジャグラスヘルムⅠ', type: '防具・頭', skill: '気絶耐性 Lv1', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗Ⅰ', required: 1 }, { name: '賊竜のたてがみⅠ', required: 1 }] },
   { id: 'catalog-jagras-mail', name: 'ジャグラスメイルⅠ', type: '防具・胴', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗Ⅰ', required: 1 }, { name: '賊竜の皮Ⅰ', required: 1 }] },
   { id: 'catalog-jagras-greaves', name: 'ジャグラスグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮Ⅰ', required: 1 }] },
-  // --- 大ギロス装備の不足部位 ---
-  { id: 'catalog-girros-mask', name: 'ギロスマスクⅠ', type: '防具・頭', skill: '会心撃 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }, { name: '大ギロスの頭巾Ⅰ', required: 1 }] },
-  { id: 'catalog-girros-mail', name: 'ギロスメイルⅠ', type: '防具・胴', skill: '雷属性攻撃強化 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }] },
-  { id: 'catalog-girros-vambrace', name: 'ギロスヴァンブレイスⅠ', type: '防具・腕', skill: '雷属性攻撃強化 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }] },
-  { id: 'catalog-girros-greaves', name: 'ギロスグリーヴⅠ', type: '防具・脚', skill: '会心撃 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }] },
+  // --- ドスギルオス装備の不足部位 ---
+  { id: 'catalog-girros-mask', name: 'ギルオスヘルムⅠ', type: '防具・頭', skill: '麻痺耐性 Lv1 / 会心撃 Lv2', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }, { name: '痺賊竜の頭巾殻Ⅰ', required: 1 }] },
+  { id: 'catalog-girros-mail', name: 'ギルオスメイルⅠ', type: '防具・胴', skill: '雷属性ダメージUP Lv1 / 体力強化 Lv1 / 環境の活用 Lv1', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }] },
+  { id: 'catalog-girros-vambrace', name: 'ギルオスアームⅠ', type: '防具・腕', skill: '威嚇 Lv1 / 雷属性ダメージUP Lv2 / ポテンシャル解放 Lv1', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }] },
+  { id: 'catalog-girros-greaves', name: 'ギルオスグリーヴⅠ', type: '防具・脚', skill: '体力強化 Lv1 / 麻痺耐性 Lv1 / 会心撃 Lv1', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }] },
   // --- ジュラトドス装備の不足部位 ---
   { id: 'catalog-jyura-mail', name: 'ジュラメイルⅠ', type: '防具・胴', skill: '水属性攻撃強化 Lv1', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
   { id: 'catalog-jyura-vambrace', name: 'ジュラヴァンブレイスⅠ', type: '防具・腕', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
@@ -249,10 +249,10 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-jyura-scale', name: 'ジュラトドスの鱗Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
   { id: 'catalog-mat-jyura-fang', name: 'ジュラトドスの牙Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
   { id: 'catalog-mat-jyura-fin', name: 'ジュラトドスのヒレⅠ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
-  { id: 'catalog-mat-girros-scale', name: '大ギロスの鱗Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-girros-fang', name: '大ギロスの牙Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-girros-hood', name: '大ギロスの頭巾Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-girros-tail', name: '大ギロスの尻尾Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-scale', name: '痺賊竜の鱗Ⅰ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-fang', name: '痺賊竜の牙Ⅰ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-hood', name: '痺賊竜の頭巾殻Ⅰ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-tail', name: '痺賊竜の尻尾Ⅰ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-bone', name: '竜骨', category: '採取素材', source: '鉱骸群生地' },
   // --- 2026-11-28 追加：狩魂玉Ⅴ・ⅥとⅡ〜Ⅳ・新モンスター素材（102件） ---
   { id: 'catalog-mat-hunters-jade-5', name: '狩魂玉Ⅴ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅴ、遠征試練、調査ポイント交換、フィールド狩猟' },
@@ -265,7 +265,7 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-hornetaur-shell', name: 'オオスズメバチの甲殻', category: 'モンスター素材', source: '小型モンスター' },
   { id: 'catalog-mat-hornetaur-wing', name: 'オオスズメバチの羽', category: 'モンスター素材', source: '小型モンスター' },
   { id: 'catalog-mat-hornetaur-head', name: 'オオスズメバチの頭', category: 'モンスター素材', source: '小型モンスター' },
-  { id: 'catalog-mat-girros-hide-1', name: '大ギロスの皮Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-hide-1', name: '痺賊竜の皮Ⅰ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-jagras-mane-1', name: '賊竜のたてがみⅠ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
   { id: 'catalog-mat-jyura-shell-1', name: 'ジュラトドスの甲殻Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
   { id: 'catalog-mat-kulu-feather-1', name: 'クルルヤックの羽Ⅰ', category: 'モンスター素材', source: 'クルルヤック（巣穴の狩猟）' },
@@ -274,8 +274,8 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-anja-fang-2', name: 'アンジャナフの牙Ⅱ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge-2', name: 'ボルボロスの背甲Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-scalp-2', name: 'ボルボロスの頭皮Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-girros-hide-2', name: '大ギロスの皮Ⅱ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-girros-fang-2', name: '大ギロスの牙Ⅱ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-hide-2', name: '痺賊竜の皮Ⅱ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-fang-2', name: '痺賊竜の牙Ⅱ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-tobi-scale-2', name: 'トビカガチの鱗Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
   { id: 'catalog-mat-tobi-pelt-2', name: 'トビカガチの毛皮Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
   { id: 'catalog-mat-tobi-membrane-2', name: 'トビカガチの膜Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
@@ -395,10 +395,10 @@ const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター', image: 'https://www.e-jansokuhou.com/wp-content/uploads/2026/08/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC-%E3%83%AB%E3%82%AC%E3%83%BB%E3%82%A8%E3%82%A2%E3%83%AB%E3%83%80.jpg' },
   { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '融光種あり', image: 'https://vignette.wikia.nocookie.net/mogapedia/images/5/56/MHW-Barroth_Render_001.png/revision/latest?cb=20171012152627&path-prefix=fr' },
   { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://files.vgtimes.com/gallery/main/152313/mhw-radobaan.webp' },
-  { id: 'catalog-mon-girros', name: '大ギロス', species: '—', weakness: '—', field: '—', radiant: false, materials: ['大ギロスの鱗Ⅰ', '大ギロスの牙Ⅰ', '大ギロスの頭巾Ⅰ', '大ギロスの尻尾Ⅰ'], note: 'ギロス装備の素材から確認。種族・弱点・フィールドは未確認', image: 'https://monsterhunterwiki.org/images/d/dc/MHWI-Great_Girros_Render.png?version=5cf805156339f458779e945dce51eecd' },
+  { id: 'catalog-mon-girros', name: 'ドスギルオス', species: '牙竜種', weakness: '水', field: '巨木の原野・朽ち果ての淵', radiant: true, materials: ['痺賊竜の鱗Ⅰ', '痺賊竜の牙Ⅰ', '痺賊竜の頭巾殻Ⅰ', '痺賊竜の尻尾Ⅰ'], note: '融光種あり。部位破壊：頭→頭巾殻、前脚→皮、尻尾→尻尾', image: 'https://monsterhunterwiki.org/images/d/dc/MHWI-Great_Girros_Render.png?version=5cf805156339f458779e945dce51eecd' },
   { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], note: '融光種あり', image: 'https://files.vgtimes.com/gallery/main/152313/mhw-black-diablos.webp' },
   { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '竜骨', '閃光袋'], note: '融光種あり。弱点部位は発光器官', image: 'https://img.game8.jp/9054251/257063b543e740c8b7d31713d7a88484.png/show' },
-  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: false, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '桜火竜の翼膜Ⅳ', '雌火竜の翼膜', '雌火竜の棘', 'リオレイアの逆鱗Ⅳ', 'リオレイアの甲殻'], note: 'リオレイア亜種。融光種の有無は未確認', image: 'https://monsterhunterwiki.org/images/f/f4/MHWI-Pink_Rathian_Render.png' },
+  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: true, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '桜火竜の翼膜Ⅳ', '雌火竜の翼膜', '雌火竜の棘', 'リオレイアの逆鱗Ⅳ', 'リオレイアの甲殻'], note: 'リオレイア亜種。融光種あり', image: 'https://monsterhunterwiki.org/images/f/f4/MHWI-Pink_Rathian_Render.png' },
   { id: 'catalog-mon-nergigante', name: 'ネルギガンテ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: ['ネルギガンテの鱗', 'ネルギガンテの甲殻', 'ネルギガンテの堅殻', 'ネルギガンテの角', 'ネルギガンテの再生の鱗', 'ネルギガンテの尻尾', 'ネルギガンテの宝玉', '古龍の骨'], note: '解禁日は情報源により異なる', image: 'https://monsterhunterwiki.org/images/3/31/MHWI-Nergigante_Render.png?version=cfbb805b1353e814dc59cb311b52edae' },
 ]
 
@@ -441,11 +441,11 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R3・Ⅰ（強化）', attack: '99', element: '麻痺 50', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
     { label: 'R4・Ⅰ（強化）', attack: '141', element: '麻痺 71', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
   ], upgradeNote: 'R5以降は未確認' },
-  { id: 'catalog-wpn-chargeblade', name: 'ギロスストロングアームⅠ', weaponType: 'チャージアックス', feature: '剣と斧を使い分ける変形ギミック', attack: 67, element: '麻痺 34', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }], upgrades: [
-    { label: 'R3・Ⅰ（強化）', attack: '96', element: '麻痺 48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }] },
-    { label: 'R4・Ⅰ（強化）', attack: '138', element: '麻痺 69', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }] },
-    { label: 'R5・Ⅱ（強化）', attack: '191', element: '麻痺 96', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大ギロスの皮Ⅱ', required: 2 }, { name: '大ギロスの牙Ⅱ', required: 2 }] },
-    { label: 'R6・Ⅱ（強化）', attack: '256', element: '麻痺 128', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大ギロスの皮Ⅱ', required: 2 }, { name: '大ギロスの牙Ⅱ', required: 2 }] },
+  { id: 'catalog-wpn-chargeblade', name: 'ギルオスアームズ', weaponType: 'チャージアックス', feature: '剣と斧を使い分ける変形ギミック', attack: 67, element: '麻痺 34', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3・Ⅰ（強化）', attack: '96', element: '麻痺 48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }] },
+    { label: 'R4・Ⅰ（強化）', attack: '138', element: '麻痺 69', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅱ（強化）', attack: '191', element: '麻痺 96', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '痺賊竜の皮Ⅱ', required: 2 }, { name: '痺賊竜の牙Ⅱ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '256', element: '麻痺 128', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '痺賊竜の皮Ⅱ', required: 2 }, { name: '痺賊竜の牙Ⅱ', required: 2 }] },
   ], upgradeNote: 'R7以降は未確認' },
   { id: 'catalog-wpn-heavybowgun', name: 'ボーンシューターⅠ', weaponType: 'ヘビィボウガン', feature: '特殊弾を用いた高火力の遠距離射撃', attack: 78, element: '—', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
     { label: 'R4・Ⅰ（強化）', attack: '111', element: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
