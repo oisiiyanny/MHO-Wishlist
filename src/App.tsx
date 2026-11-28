@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-
-type Requirement = { materialId: string; required: number }
-type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number }
-type Material = { id: string; name: string; owned: number; required: number }
-type EquipmentSet = { id: string; name: string; equipmentIds: string[] }
+import { applyCancelCraft, applyCraft, canCancel, canCraft, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress } from './lib/mho'
+import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 
 const sampleEquipment: Equipment[] = [
   { id: 'sample-fire', name: '火属性・双剣', type: '双剣', progress: 85, icon: '🔥', requirements: [{ materialId: 'sample-scale', required: 20 }] },
@@ -218,23 +215,16 @@ function App() {
   }
 
   function setMembers(set: EquipmentSet) {
-    return set.equipmentIds.map((id) => equipment.find((item) => item.id === id)).filter((item): item is Equipment => item !== undefined)
+    return libSetMembers(set, equipment)
   }
 
   function setProgress(set: EquipmentSet) {
-    const members = setMembers(set)
-    if (members.length === 0) return 0
-    return Math.round(members.reduce((total, item) => total + item.progress, 0) / members.length)
+    return libSetProgress(set, equipment)
   }
 
   // セット全体の必要素材を合計し、所持数と比べた不足分を返す
   function setMissingMaterials(set: EquipmentSet) {
-    const totals = new Map<string, number>()
-    setMembers(set).forEach((item) => item.requirements.forEach((requirement) => totals.set(requirement.materialId, (totals.get(requirement.materialId) ?? 0) + requirement.required)))
-    return [...totals.entries()].map(([materialId, required]) => {
-      const material = getMaterial(materialId)
-      return { name: material?.name ?? '削除された素材', required, owned: material?.owned ?? 0, missing: Math.max(required - (material?.owned ?? 0), 0) }
-    }).filter((entry) => entry.missing > 0)
+    return libSetMissingMaterials(set, equipment, materials)
   }
 
   function saveEquipmentEdit(event: FormEvent<HTMLFormElement>) {
@@ -322,26 +312,13 @@ function App() {
   function canCraftEquipment(equipmentId: string): boolean {
     const equip = equipment.find((e) => e.id === equipmentId)
     if (!equip) return false
-    if (equip.progress === 100) return false
-    if (equip.requirements.length === 0) return false
-    return equip.requirements.every((req) => {
-      const mat = materials.find((m) => m.id === req.materialId)
-      if (!mat) return false
-      return mat.owned >= req.required
-    })
+    return canCraft(equip, materials)
   }
 
   function canCancelCraft(equipmentId: string): boolean {
     const equip = equipment.find((e) => e.id === equipmentId)
     if (!equip) return false
-    if (equip.progress !== 100) return false
-    if (equip.preCraftProgress === undefined) return false
-    if (equip.requirements.length === 0) return false
-    for (const req of equip.requirements) {
-      const mat = materials.find((m) => m.id === req.materialId)
-      if (!mat) return false
-    }
-    return true
+    return canCancel(equip, materials)
   }
 
   function handleCraftRequest(equipmentId: string, equipmentName: string) {
@@ -366,19 +343,14 @@ function App() {
       return
     }
 
-    setMaterials((prev) =>
-      prev.map((mat) => {
-        const req = equip.requirements.find((r) => r.materialId === mat.id)
-        if (req) {
-          return { ...mat, owned: Math.max(mat.owned - req.required, 0) }
-        }
-        return mat
-      })
-    )
-
-    setEquipment((prev) =>
-      prev.map((eq) => (eq.id === equipmentId ? { ...eq, progress: 100, preCraftProgress: eq.progress } : eq))
-    )
+    const result = applyCraft(equipment, materials, equipmentId)
+    if (!result) {
+      setCreatingEquipment(null)
+      setActionMessage('素材が不足しているため作成できません。')
+      return
+    }
+    setMaterials(result.materials)
+    setEquipment(result.equipment)
 
     setCreatingEquipment(null)
     setActionMessage('装備を作成しました！素材を消費しました。')
@@ -409,19 +381,14 @@ function App() {
       return
     }
 
-    setMaterials((prev) =>
-      prev.map((mat) => {
-        const req = equip.requirements.find((r) => r.materialId === mat.id)
-        if (req) {
-          return { ...mat, owned: mat.owned + req.required }
-        }
-        return mat
-      })
-    )
-
-    setEquipment((prev) =>
-      prev.map((eq) => (eq.id === equipmentId ? { ...eq, progress: eq.preCraftProgress! } : eq))
-    )
+    const result = applyCancelCraft(equipment, materials, equipmentId)
+    if (!result) {
+      setCancellingEquipment(null)
+      setActionMessage('この装備は作成取り消しできません。')
+      return
+    }
+    setMaterials(result.materials)
+    setEquipment(result.equipment)
 
     setCancellingEquipment(null)
     setActionMessage('装備の作成を取り消しました。素材を返却しました。')
