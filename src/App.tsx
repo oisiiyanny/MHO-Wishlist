@@ -610,7 +610,7 @@ function App() {
     setActionMessage('素材を更新しました。')
   }
 
-  function addToWishlist(name: string, type: string, icon: string, catalogMaterials: CatalogMaterial[]) {
+  function addToWishlist(name: string, type: string, icon: string, catalogMaterials: CatalogMaterial[], extraMaterials: CatalogMaterial[] = []) {
     if (equipment.some((item) => item.name === name)) {
       setActionMessage('すでにウィッシュリストにあります。')
       return
@@ -623,6 +623,20 @@ function App() {
       const newMaterial: Material = { id: crypto.randomUUID(), name: catalogMaterial.name, owned: 0, required: catalogMaterial.required }
       nextMaterials.push(newMaterial)
       return { materialId: newMaterial.id, required: catalogMaterial.required }
+    })
+    // 強化素材は装備の必要素材（作成時に消費されるもの）には含めず、素材管理にだけ登録する。
+    // 全強化段階の合計が必要数になる。すでにある素材は必要数を増やす。
+    const extraTotals = new Map<string, number>()
+    extraMaterials.forEach((catalogMaterial) => {
+      extraTotals.set(catalogMaterial.name, (extraTotals.get(catalogMaterial.name) ?? 0) + catalogMaterial.required)
+    })
+    extraTotals.forEach((total, materialName) => {
+      const index = nextMaterials.findIndex((material) => material.name === materialName)
+      if (index >= 0) {
+        nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + total }
+        return
+      }
+      nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 0, required: total })
     })
     setMaterials(nextMaterials)
     setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: 0, icon, requirements }])
@@ -638,7 +652,8 @@ function App() {
   function addWeaponToWishlist(catalogId: string) {
     const catalog = catalogWeapons.find((item) => item.id === catalogId)
     if (!catalog) return
-    addToWishlist(catalog.name, `武器・${catalog.weaponType}`, '⚔', catalog.materials)
+    const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+    addToWishlist(catalog.name, `武器・${catalog.weaponType}`, '⚔', catalog.materials, upgradeMaterials)
   }
 
   function addCatalogMaterialToMaterials(materialName: string) {
@@ -1123,7 +1138,7 @@ function App() {
       </section>
       <section className="panel catalog-panel" id="weapon-catalog">
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
-        <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、必要素材も素材管理に登録されます。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。</p>
+        <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。</p>
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて</button><button className={weaponCatalogFilter === '大剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('大剣')}>大剣</button><button className={weaponCatalogFilter === '太刀' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('太刀')}>太刀</button><button className={weaponCatalogFilter === '双剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('双剣')}>双剣</button><button className={weaponCatalogFilter === 'ハンマー' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ハンマー')}>ハンマー</button><button className={weaponCatalogFilter === 'ランス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ランス')}>ランス</button><button className={weaponCatalogFilter === 'チャージアックス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('チャージアックス')}>チャージアックス</button><button className={weaponCatalogFilter === 'ヘビィボウガン' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ヘビィボウガン')}>ヘビィボウガン</button><button className={weaponCatalogFilter === '弓' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('弓')}>弓</button></div>
         <div className="catalog-list">
