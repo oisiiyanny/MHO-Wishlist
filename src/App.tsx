@@ -27,7 +27,7 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-pukei-helm', name: 'プケプケヘルムⅠ', type: '防具・頭', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
   { id: 'catalog-pukei-mail', name: 'プケプケメイルⅠ', type: '防具・胴', skill: '溜めパワーショット Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
   { id: 'catalog-pukei-arm', name: 'プケプケアームⅠ', type: '防具・腕', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の羽根Ⅰ', required: 1 }] },
-  { id: 'catalog-pukei-coil', name: 'プケプケコイルⅠ', type: '防具・腰', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }, { name: '毒妖鳥の尻尾Ⅰ', required: 1 }] },
+  { id: 'catalog-pukei-coil', name: 'プケプケコイルⅠ', type: '防具・腰', skill: '毒耐性 Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }, { name: '毒妖鳥の尻尾Ⅰ', required: 1 }] },
   { id: 'catalog-pukei-greaves', name: 'プケプケグリーヴⅠ', type: '防具・脚', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
   { id: 'catalog-ingot-mail', name: 'インゴットメイルⅡ', type: '防具・胴', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }, { name: '大地の結晶', required: 2 }] },
   // --- アンジャナフ装備（出典: gamewith.ai の各防具ページ。生産時の素材のみ） ---
@@ -60,6 +60,146 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-bone-helm', name: 'ボーンヘルムⅠ', type: '防具・頭', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
   // --- プケプケ装備（弓用） ---
   { id: 'catalog-pukei-hood', name: 'プケフードⅠ', type: '防具・頭', skill: '弾道強化 Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
+  // --- ハイメタル装備（出典: mhoutlandersbuild.com の防具一覧。初回作成レシピ） ---
+  { id: 'catalog-highmetal-helm', name: 'ハイメタルヘルムⅠ', type: '防具・頭', skill: '咆哮耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  { id: 'catalog-highmetal-mail', name: 'ハイメタルメイルⅠ', type: '防具・胴', skill: '氷属性攻撃強化 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
+  { id: 'catalog-highmetal-bracer', name: 'ハイメタルブレイサーⅠ', type: '防具・腕', skill: '氷耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  { id: 'catalog-highmetal-coil', name: 'ハイメタルコイルⅠ', type: '防具・腰', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: '鋭い爪', required: 1 }] },
+  { id: 'catalog-highmetal-greaves', name: 'ハイメタルグリーヴⅠ', type: '防具・脚', skill: '咆哮耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: '鋭い爪', required: 1 }] },
+  // --- アロイ装備 ---
+  { id: 'catalog-alloy-helm', name: 'アロイヘルムⅠ', type: '防具・頭', skill: '水耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大地の結晶', required: 1 }] },
+  { id: 'catalog-alloy-mail', name: 'アロイメイルⅠ', type: '防具・胴', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }, { name: '大地の結晶', required: 1 }] },
+  { id: 'catalog-alloy-vambrace', name: 'アロイヴァンブレイスⅠ', type: '防具・腕', skill: '風圧耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大地の結晶', required: 1 }] },
+  { id: 'catalog-alloy-coil', name: 'アロイコイルⅠ', type: '防具・腰', skill: '風圧耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  { id: 'catalog-alloy-greaves', name: 'アロイグリーヴⅠ', type: '防具・脚', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  // --- ボーン装備（ボーンヘルムⅠは図鑑済みのため残り4部位） ---
+  { id: 'catalog-bone-mail', name: 'ボーンメイルⅠ', type: '防具・胴', skill: '龍属性攻撃強化 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
+  { id: 'catalog-bone-vambrace', name: 'ボーンヴァンブレイスⅠ', type: '防具・腕', skill: '破壊王 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
+  { id: 'catalog-bone-coil', name: 'ボーンコイルⅠ', type: '防具・腰', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
+  { id: 'catalog-bone-greaves', name: 'ボーングリーヴⅠ', type: '防具・脚', skill: '気絶耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨', required: 1 }] },
+  // --- ハンター装備（出典: gamewith.ai のハンター防具ページ） ---
+  { id: 'catalog-hunter-headgear', name: 'ハンターヘッドギアⅠ', type: '防具・頭', skill: '洞察 Lv1', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '賊竜の皮', required: 1 }] },
+  { id: 'catalog-hunter-mail', name: 'ハンターメイルⅠ', type: '防具・胴', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨', required: 1 }] },
+  { id: 'catalog-hunter-vambrace', name: 'ハンターヴァンブレイスⅠ', type: '防具・腕', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '賊竜の皮', required: 1 }] },
+  { id: 'catalog-hunter-coil', name: 'ハンターコイルⅠ', type: '防具・腰', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨', required: 1 }, { name: '鋭い爪', required: 1 }] },
+  { id: 'catalog-hunter-greaves', name: 'ハンターグリーヴⅠ', type: '防具・脚', skill: '洞察 Lv1', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨', required: 1 }, { name: '鋭い爪', required: 1 }] },
+  // --- ホーネットール装備（小型モンスター素材） ---
+  { id: 'catalog-hornetaur-helm', name: 'ホーネットールヘルムⅠ', type: '防具・頭', skill: '龍耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }] },
+  { id: 'catalog-hornetaur-mail', name: 'ホーネットールメイルⅠ', type: '防具・胴', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  { id: 'catalog-hornetaur-vambrace', name: 'ホーネットールヴァンブレイスⅠ', type: '防具・腕', skill: '会心撃 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }] },
+  { id: 'catalog-hornetaur-coil', name: 'ホーネットールコイルⅠ', type: '防具・腰', skill: '龍属性攻撃強化 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }] },
+  { id: 'catalog-hornetaur-greaves', name: 'ホーネットールグリーヴⅠ', type: '防具・脚', skill: '龍耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'オオスズメバチの頭', required: 1 }] },
+  // --- バタフライ装備 ---
+  { id: 'catalog-butterfly-vertex', name: 'バタフライバーテックスⅠ', type: '防具・頭', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }] },
+  { id: 'catalog-butterfly-thorax', name: 'バタフライソラックスⅠ', type: '防具・胴', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'モンスターの体液', required: 1 }, { name: 'マカライト鉱石', required: 1 }] },
+  { id: 'catalog-butterfly-brachia', name: 'バタフライブラキアⅠ', type: '防具・腕', skill: '睡眠耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }] },
+  { id: 'catalog-butterfly-elytra', name: 'バタフライエリトラⅠ', type: '防具・腰', skill: '睡眠耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'モンスターの体液', required: 1 }, { name: '大羽虫の甲殻', required: 1 }] },
+  { id: 'catalog-butterfly-crura', name: 'バタフライクルラⅠ', type: '防具・脚', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'モンスターの体液', required: 1 }, { name: '大羽虫の羽', required: 1 }] },
+  // --- キングビートル装備 ---
+  { id: 'catalog-kingbeetle-vertex', name: 'キングビートルバーテックスⅠ', type: '防具・頭', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }] },
+  { id: 'catalog-kingbeetle-thorax', name: 'キングビートルソラックスⅠ', type: '防具・胴', skill: '加護 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'モンスターの体液', required: 1 }, { name: 'マカライト鉱石', required: 1 }] },
+  { id: 'catalog-kingbeetle-brachia', name: 'キングビートルブラキアⅠ', type: '防具・腕', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'マカライト鉱石', required: 1 }] },
+  { id: 'catalog-kingbeetle-elytra', name: 'キングビートルエリトラⅠ', type: '防具・腰', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'モンスターの体液', required: 1 }, { name: '大羽虫の甲殻', required: 1 }] },
+  { id: 'catalog-kingbeetle-crura', name: 'キングビートルクルラⅠ', type: '防具・脚', skill: 'リロード強化 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'モンスターの体液', required: 1 }, { name: '大羽虫の羽', required: 1 }] },
+  // --- ヴェスパイド装備 ---
+  { id: 'catalog-vespoid-helm', name: 'ヴェスパイドヘルムⅠ', type: '防具・頭', skill: '麻痺耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '大羽虫の羽', required: 1 }] },
+  { id: 'catalog-vespoid-mail', name: 'ヴェスパイドメイルⅠ', type: '防具・胴', skill: '会心撃 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の羽', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  { id: 'catalog-vespoid-vambrace', name: 'ヴェスパイドヴァンブレイスⅠ', type: '防具・腕', skill: '麻痺耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '大羽虫の羽', required: 1 }] },
+  { id: 'catalog-vespoid-coil', name: 'ヴェスパイドコイルⅠ', type: '防具・腰', skill: '会心撃 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }] },
+  { id: 'catalog-vespoid-greaves', name: 'ヴェスパイドグリーヴⅠ', type: '防具・脚', skill: '—', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }] },
+  // --- トビカガチ装備（スキルは未確認のためすべて '—'） ---
+  { id: 'catalog-kadachi-helm', name: 'カダチヘルムⅡ', type: '防具・頭', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの電極Ⅱ', required: 2 }] },
+  { id: 'catalog-kadachi-mail', name: 'カダチメイルⅡ', type: '防具・胴', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }] },
+  { id: 'catalog-kadachi-vambrace', name: 'カダチヴァンブレイスⅡ', type: '防具・腕', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの爪Ⅱ', required: 2 }] },
+  { id: 'catalog-kadachi-coil', name: 'カダチコイルⅡ', type: '防具・腰', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }] },
+  { id: 'catalog-kadachi-greaves', name: 'カダチグリーヴⅡ', type: '防具・脚', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }] },
+  // --- ディアブロス装備（出典: game8.jp のディアブロス素材一覧） ---
+  { id: 'catalog-diablos-helm', name: 'ディアブロヘルムⅢ', type: '防具・頭', skill: '防御力UP Lv1', source: 'ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '角竜の甲殻Ⅲ', required: 3 }, { name: 'ねじれた角Ⅲ', required: 3 }, { name: '角竜の骨髄Ⅲ', required: 3 }] },
+  { id: 'catalog-diablos-mail', name: 'ディアブロメイルⅢ', type: '防具・胴', skill: '龍属性攻撃強化 Lv2 / 防御力UP Lv1', source: 'ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '角竜の背甲Ⅲ', required: 3 }, { name: '角竜の甲殻Ⅲ', required: 3 }] },
+  { id: 'catalog-diablos-arm', name: 'ディアブロアームⅢ', type: '防具・腕', skill: '—', source: 'ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '角竜の牙Ⅲ', required: 3 }] },
+  { id: 'catalog-diablos-coil', name: 'ディアブロコイルⅢ', type: '防具・腰', skill: '—', source: 'ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '角竜の牙Ⅲ', required: 3 }, { name: '角竜の尾甲Ⅲ', required: 3 }] },
+  { id: 'catalog-diablos-greaves', name: 'ディアブログリーヴⅢ', type: '防具・脚', skill: '防御力UP Lv1', source: 'ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '角竜の甲殻Ⅲ', required: 3 }, { name: '角竜の牙Ⅲ', required: 3 }] },
+  // --- パオウルムー装備（出典: mhoutlandersbuild.com の防具一覧。初回作成レシピ） ---
+  { id: 'catalog-lumu-hat', name: 'ルムハットⅢ', type: '防具・頭', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-mail', name: 'ルムメイルⅢ', type: '防具・胴', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-vambrace', name: 'ルムヴァンブレイスⅢ', type: '防具・腕', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの飛膜Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-coil', name: 'ルムコイルⅢ', type: '防具・腰', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-greaves', name: 'ルムグリーヴⅢ', type: '防具・脚', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの甲殻Ⅲ', required: 3 }] },
+  // --- リオレウス装備（出典: game8.jp のレウス防具ページ） ---
+  { id: 'catalog-rathalos-helm', name: 'レウスヘルムⅡ', type: '防具・頭', skill: '火属性ダメージUP Lv1 / 破壊王 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の甲殻Ⅱ', required: 2 }] },
+  { id: 'catalog-rathalos-mail', name: 'レウスメイルⅡ', type: '防具・胴', skill: '火属性ダメージUP Lv2', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の甲殻Ⅱ', required: 2 }] },
+  { id: 'catalog-rathalos-arm', name: 'レウスアームⅡ', type: '防具・腕', skill: '火耐性 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の飛膜Ⅱ', required: 2 }, { name: '火竜の逆鱗Ⅱ', required: 2 }] },
+  { id: 'catalog-rathalos-coil', name: 'レウスコイルⅡ', type: '防具・腰', skill: '弱点特効 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の飛膜Ⅱ', required: 2 }, { name: '火竜の尻尾Ⅱ', required: 2 }] },
+  { id: 'catalog-rathalos-greaves', name: 'レウスグリーヴⅡ', type: '防具・脚', skill: '火耐性 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の甲殻Ⅱ', required: 2 }] },
+  // --- リオレイア装備（出典: game8.jp のレイア防具ページ） ---
+  { id: 'catalog-rathian-helm', name: 'レイアヘルムⅡ', type: '防具・頭', skill: '練気をまといし刃 Lv1 / 狩人の第六感 Lv1', source: 'リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '雌火竜の甲殻Ⅱ', required: 2 }] },
+  { id: 'catalog-rathian-mail', name: 'レイアメイルⅡ', type: '防具・胴', skill: '毒耐性 Lv1', source: 'リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '雌火竜の鱗Ⅱ', required: 2 }, { name: '雌火竜の甲殻Ⅱ', required: 2 }] },
+  { id: 'catalog-rathian-arm', name: 'レイアアームⅡ', type: '防具・腕', skill: '植物専門家 Lv1', source: 'リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '雌火竜の鱗Ⅱ', required: 2 }, { name: '雌火竜の飛膜Ⅱ', required: 2 }, { name: '雌火竜の逆鱗Ⅱ', required: 2 }] },
+  { id: 'catalog-rathian-coil', name: 'レイアコイルⅡ', type: '防具・腰', skill: '咆哮耐性 Lv1', source: 'リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '雌火竜の鱗Ⅱ', required: 2 }, { name: '雌火竜の飛膜Ⅱ', required: 2 }, { name: '雌火竜の棘Ⅱ', required: 2 }] },
+  { id: 'catalog-rathian-greaves', name: 'レイアグリーヴⅡ', type: '防具・脚', skill: '体力強化 Lv1 / 咆哮耐性 Lv1', source: 'リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '雌火竜の甲殻Ⅱ', required: 2 }] },
+  // --- レイギエナ装備 ---
+  { id: 'catalog-legiana-helm', name: 'レイギエナヘルムⅢ', type: '防具・頭', skill: '氷耐性 Lv2 / 加護 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }] },
+  { id: 'catalog-legiana-mail', name: 'レイギエナメイルⅢ', type: '防具・胴', skill: '弱点特効 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
+  { id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', type: '防具・腕', skill: '弱点特効 Lv1 / 加護 Lv1 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }, { name: 'レイギエナの飛膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
+  { id: 'catalog-legiana-coil', name: 'レイギエナコイルⅢ', type: '防具・腰', skill: '加護 Lv2 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }] },
+  { id: 'catalog-legiana-greaves', name: 'レイギエナグリーヴⅢ', type: '防具・脚', skill: '—', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの尾飛膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
+  // --- オドガロン装備（出典: game8.co のオドガロン防具ページ） ---
+  { id: 'catalog-odogaron-helm', name: 'ガロンヘルムⅢ', type: '防具・頭', skill: '狩人の第六感 Lv1 / 復活 Lv1', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの鱗Ⅲ', required: 3 }, { name: 'オドガロンの牙Ⅲ', required: 3 }, { name: 'オドガロンの逆鱗Ⅲ', required: 3 }] },
+  { id: 'catalog-odogaron-mail', name: 'ガロンメイルⅢ', type: '防具・胴', skill: '復活 Lv1', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの鱗Ⅲ', required: 3 }, { name: 'オドガロンの腱Ⅲ', required: 3 }] },
+  { id: 'catalog-odogaron-arm', name: 'ガロンアームⅢ', type: '防具・腕', skill: '裂傷耐性 Lv2', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの鱗Ⅲ', required: 3 }, { name: 'オドガロンの爪Ⅲ', required: 3 }] },
+  { id: 'catalog-odogaron-coil', name: 'ガロンコイルⅢ', type: '防具・腰', skill: '—', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }, { name: 'オドガロンの尻尾Ⅲ', required: 3 }] },
+  { id: 'catalog-odogaron-greaves', name: 'ガロングリーヴⅢ', type: '防具・脚', skill: '弱点特効 Lv1 / 復活 Lv1', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }] },
+  // --- ラドバルキン装備 ---
+  { id: 'catalog-radobaan-helm', name: 'バルキンヘルムⅢ', type: '防具・頭', skill: '裂傷耐性 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }] },
+  { id: 'catalog-radobaan-mail', name: 'バルキンメイルⅢ', type: '防具・胴', skill: '裂傷耐性 Lv1 / 威嚇 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }] },
+  { id: 'catalog-radobaan-arm', name: 'バルキンアームⅢ', type: '防具・腕', skill: '—', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }] },
+  { id: 'catalog-radobaan-coil', name: 'バルキンコイルⅢ', type: '防具・腰', skill: '睡眠耐性 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの骨髄Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }] },
+  { id: 'catalog-radobaan-greaves', name: 'バルキングリーヴⅢ', type: '防具・脚', skill: '裂傷耐性 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }] },
+  // --- ツィツィヤック装備（出典: game8.jp のツィツィ防具ページ） ---
+  { id: 'catalog-tzitzi-helm', name: 'ツィツィヘルムⅢ', type: '防具・頭', skill: '一撃貫通 Lv1 / 徹底追撃 Lv1 / 加護 Lv1', source: 'ツィツィヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ツィツィヤックの鱗Ⅲ', required: 3 }, { name: 'ツィツィヤックの爪Ⅲ', required: 3 }, { name: '眩鳥の発光膜Ⅲ', required: 3 }] },
+  { id: 'catalog-tzitzi-mail', name: 'ツィツィメイルⅢ', type: '防具・胴', skill: '水属性ダメージUP Lv2 / 加護 Lv1', source: 'ツィツィヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ツィツィヤックの皮Ⅲ', required: 3 }, { name: 'ツィツィヤックの爪Ⅲ', required: 3 }] },
+  { id: 'catalog-tzitzi-arm', name: 'ツィツィアームⅢ', type: '防具・腕', skill: '一撃貫通 Lv2 / 睡眠耐性 Lv1', source: 'ツィツィヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ツィツィヤックの鱗Ⅲ', required: 3 }, { name: 'ツィツィヤックの皮Ⅲ', required: 3 }] },
+  { id: 'catalog-tzitzi-coil', name: 'ツィツィコイルⅢ', type: '防具・腰', skill: '水属性ダメージUP Lv1 / 徹底追撃 Lv1 / 気絶耐性 Lv1', source: 'ツィツィヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ツィツィヤックの鱗Ⅲ', required: 3 }, { name: 'ツィツィヤックの爪Ⅲ', required: 3 }, { name: '眩鳥の発光膜Ⅲ', required: 3 }] },
+  { id: 'catalog-tzitzi-greaves', name: 'ツィツィグリーヴⅢ', type: '防具・脚', skill: '気絶耐性 Lv1 / 加護 Lv1', source: 'ツィツィヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ツィツィヤックの鱗Ⅲ', required: 3 }, { name: 'ツィツィヤックの皮Ⅲ', required: 3 }] },
+  // --- 桜火竜リオレイア装備（出典: game8.jp のリオハート防具ページ。防具名は仮訳） ---
+  { id: 'catalog-rathheart-helm', name: 'リオハートヘルムⅣ', type: '防具・頭', skill: '火属性ダメージUP Lv2 / 狩人の第六感 Lv1 / 体力強化 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の堅殻Ⅳ', required: 3 }, { name: 'リオレイアの逆鱗Ⅳ', required: 3 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }] },
+  { id: 'catalog-rathheart-mail', name: 'リオハートメイルⅣ', type: '防具・胴', skill: '毒耐性 Lv2 / 復活 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }] },
+  { id: 'catalog-rathheart-arm', name: 'リオハートアームⅣ', type: '防具・腕', skill: 'リロード強化 Lv2 / 復活 Lv1 / 狩人の第六感 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: '桜火竜の翼膜Ⅳ', required: 3 }] },
+  { id: 'catalog-rathheart-coil', name: 'リオハートコイルⅣ', type: '防具・腰', skill: 'リロード強化 Lv2 / 体力強化 Lv1 / 洞察 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }, { name: 'リオレイアの棘Ⅳ', required: 3 }] },
+  { id: 'catalog-rathheart-greaves', name: 'リオハートグリーヴⅣ', type: '防具・脚', skill: '本気 Lv1 / 練気をまといし刃 Lv2 / 復活 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }] },
+  // --- ルガ・エアルダ装備（防具名・素材名は仮訳。出典: mhoutlandersbuild.com の防具一覧） ---
+  { id: 'catalog-ruger-helm', name: 'ルガ・エアルダヘルムⅣ', type: '防具・頭', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ルガ・エアルダの冠角', required: 3 }, { name: 'ルガ・エアルダの冠の棘', required: 3 }, { name: 'ルガ・エアルダの虹鱗', required: 3 }, { name: 'ルガ・エアルダの空光輝石', required: 3 }] },
+  { id: 'catalog-ruger-mail', name: 'ルガ・エアルダメイルⅣ', type: '防具・胴', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: 'ルガ・エアルダの結晶玉', required: 3 }, { name: '狩魂玉Ⅳ', required: 2 }, { name: 'ルガ・エアルダの空光たてがみ', required: 3 }, { name: 'ルガ・エアルダの輝く翼爪', required: 3 }, { name: 'ルガ・エアルダの虹の甲殻', required: 3 }, { name: 'ルガ・エアルダの空光輝石', required: 3 }] },
+  { id: 'catalog-ruger-arm', name: 'ルガ・エアルダアームⅣ', type: '防具・腕', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ルガ・エアルダの輝く爪', required: 3 }, { name: 'ルガ・エアルダの虹の甲殻', required: 3 }, { name: 'ルガ・エアルダの虹鱗', required: 3 }, { name: 'ルガ・エアルダの空光輝石', required: 3 }] },
+  { id: 'catalog-ruger-coil', name: 'ルガ・エアルダコイルⅣ', type: '防具・腰', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ルガ・エアルダの輝く翼爪', required: 3 }, { name: 'ルガ・エアルダの虹の甲殻', required: 3 }, { name: 'ルガ・エアルダの虹鱗', required: 3 }, { name: 'ルガ・エアルダの空光輝石', required: 3 }] },
+  { id: 'catalog-ruger-greaves', name: 'ルガ・エアルダグリーヴⅣ', type: '防具・脚', skill: '徹底追撃 Lv1', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ルガ・エアルダの尻尾の刃', required: 3 }, { name: 'ルガ・エアルダの輝く爪', required: 3 }, { name: 'ルガ・エアルダの虹の甲殻', required: 3 }, { name: 'ルガ・エアルダの虹鱗', required: 3 }] },
+  // --- チェーン装備の不足部位 ---
+  { id: 'catalog-chainmail-headgear', name: 'チェーンヘッドギアⅠ', type: '防具・頭', skill: '氷属性攻撃強化 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
+  { id: 'catalog-chainmail-vest', name: 'チェーンベストⅠ', type: '防具・胴', skill: '水耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  // --- インゴット装備の不足部位 ---
+  { id: 'catalog-ingot-helm', name: 'インゴットヘルムⅡ', type: '防具・頭', skill: '威嚇 Lv2', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }] },
+  { id: 'catalog-ingot-vambrace', name: 'インゴットヴァンブレイスⅡ', type: '防具・腕', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }] },
+  { id: 'catalog-ingot-coil', name: 'インゴットコイルⅡ', type: '防具・腰', skill: '風圧耐性 Lv1', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }] },
+  { id: 'catalog-ingot-greaves', name: 'インゴットグリーヴⅡ', type: '防具・脚', skill: '防御力UP Lv1 / 雷属性攻撃強化 Lv1', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }] },
+  // --- ドスジャグラス装備の不足部位 ---
+  { id: 'catalog-jagras-helm', name: 'ジャグラスヘルムⅠ', type: '防具・頭', skill: '気絶耐性 Lv1', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗Ⅰ', required: 1 }, { name: '賊竜のたてがみⅠ', required: 1 }] },
+  { id: 'catalog-jagras-mail', name: 'ジャグラスメイルⅠ', type: '防具・胴', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗Ⅰ', required: 1 }, { name: '賊竜の皮Ⅰ', required: 1 }] },
+  { id: 'catalog-jagras-greaves', name: 'ジャグラスグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮Ⅰ', required: 1 }] },
+  // --- 大ギロス装備の不足部位 ---
+  { id: 'catalog-girros-mask', name: 'ギロスマスクⅠ', type: '防具・頭', skill: '会心撃 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }, { name: '大ギロスの頭巾Ⅰ', required: 1 }] },
+  { id: 'catalog-girros-mail', name: 'ギロスメイルⅠ', type: '防具・胴', skill: '雷属性攻撃強化 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }] },
+  { id: 'catalog-girros-vambrace', name: 'ギロスヴァンブレイスⅠ', type: '防具・腕', skill: '雷属性攻撃強化 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }] },
+  { id: 'catalog-girros-greaves', name: 'ギロスグリーヴⅠ', type: '防具・脚', skill: '会心撃 Lv1', source: '大ギロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの鱗Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }] },
+  // --- ジュラトドス装備の不足部位 ---
+  { id: 'catalog-jyura-mail', name: 'ジュラメイルⅠ', type: '防具・胴', skill: '水属性攻撃強化 Lv1', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
+  { id: 'catalog-jyura-vambrace', name: 'ジュラヴァンブレイスⅠ', type: '防具・腕', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
+  { id: 'catalog-jyura-coil', name: 'ジュラコイルⅠ', type: '防具・腰', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
+  // --- ボルボロス装備の不足部位 ---
+  { id: 'catalog-barroth-vambrace', name: 'バロスヴァンブレイスⅠ', type: '防具・腕', skill: '気絶耐性 Lv1', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
+  { id: 'catalog-barroth-coil', name: 'バロスコイルⅠ', type: '防具・腰', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }] },
+  // --- クルルヤック装備の不足部位 ---
+  { id: 'catalog-kulu-vambrace', name: 'クルルヴァンブレイスⅠ', type: '防具・腕', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの羽Ⅰ', required: 1 }] },
+  { id: 'catalog-kulu-coil', name: 'クルルコイルⅠ', type: '防具・腰', skill: '火耐性 Lv1', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }] },
 ]
 
 type CatalogMaterialInfo = { id: string; name: string; category: '狩魂玉' | 'モンスター素材' | '採取素材'; source: string }
@@ -114,6 +254,123 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-girros-hood', name: '大ギロスの頭巾Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
   { id: 'catalog-mat-girros-tail', name: '大ギロスの尻尾Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
   { id: 'catalog-mat-bone', name: '竜骨', category: '採取素材', source: '鉱骸群生地' },
+  // --- 2026-11-28 追加：狩魂玉Ⅴ・ⅥとⅡ〜Ⅳ・新モンスター素材（102件） ---
+  { id: 'catalog-mat-hunters-jade-5', name: '狩魂玉Ⅴ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅴ、遠征試練、調査ポイント交換、フィールド狩猟' },
+  { id: 'catalog-mat-hunters-jade-6', name: '狩魂玉Ⅵ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅵ、遠征試練、調査ポイント交換、フィールド狩猟' },
+  { id: 'catalog-mat-radiant-crystal', name: '輝光結晶', category: 'モンスター素材', source: 'ルガ・エアルダ' },
+  { id: 'catalog-mat-sharp-claw', name: '鋭い爪', category: 'モンスター素材', source: 'ジャグラス・シャムオス（剥ぎ取り）・調査ポイント交換' },
+  { id: 'catalog-mat-monster-fluid', name: 'モンスターの体液', category: 'モンスター素材', source: '小型モンスター' },
+  { id: 'catalog-mat-vespoid-shell', name: '大羽虫の甲殻', category: 'モンスター素材', source: '小型モンスター' },
+  { id: 'catalog-mat-vespoid-wing', name: '大羽虫の羽', category: 'モンスター素材', source: '小型モンスター' },
+  { id: 'catalog-mat-hornetaur-shell', name: 'オオスズメバチの甲殻', category: 'モンスター素材', source: '小型モンスター' },
+  { id: 'catalog-mat-hornetaur-wing', name: 'オオスズメバチの羽', category: 'モンスター素材', source: '小型モンスター' },
+  { id: 'catalog-mat-hornetaur-head', name: 'オオスズメバチの頭', category: 'モンスター素材', source: '小型モンスター' },
+  { id: 'catalog-mat-girros-hide-1', name: '大ギロスの皮Ⅰ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jagras-mane-1', name: '賊竜のたてがみⅠ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyura-shell-1', name: 'ジュラトドスの甲殻Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-kulu-feather-1', name: 'クルルヤックの羽Ⅰ', category: 'モンスター素材', source: 'クルルヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-tail-1', name: 'ボルボロスの尻尾Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-pelt-2', name: 'アンジャナフの毛皮Ⅱ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-anja-fang-2', name: 'アンジャナフの牙Ⅱ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-ridge-2', name: 'ボルボロスの背甲Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp-2', name: 'ボルボロスの頭皮Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-hide-2', name: '大ギロスの皮Ⅱ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-girros-fang-2', name: '大ギロスの牙Ⅱ', category: 'モンスター素材', source: '大ギロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-tobi-scale-2', name: 'トビカガチの鱗Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
+  { id: 'catalog-mat-tobi-pelt-2', name: 'トビカガチの毛皮Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
+  { id: 'catalog-mat-tobi-membrane-2', name: 'トビカガチの膜Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
+  { id: 'catalog-mat-tobi-claw-2', name: 'トビカガチの爪Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
+  { id: 'catalog-mat-tobi-electrode-2', name: 'トビカガチの電極Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-shell-3', name: '角竜の甲殻Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-ridge-3', name: '角竜の背甲Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-fang-3', name: '角竜の牙Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-tail-shell-3', name: '角竜の尾甲Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-twisted-horn-3', name: 'ねじれた角Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-marrow-3', name: '角竜の骨髄Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-paolumu-scale-3', name: 'パオウルムーの鱗Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-paolumu-pelt-3', name: 'パオウルムーの毛皮Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-paolumu-membrane-3', name: 'パオウルムーの飛膜Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-paolumu-shell-3', name: 'パオウルムーの甲殻Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-scale-3', name: '火竜の鱗Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-shell-3', name: '火竜の甲殻Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-membrane-3', name: '火竜の飛膜Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-plate-3', name: '火竜の逆鱗Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-tail-3', name: '火竜の尻尾Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-scale-3', name: '雌火竜の鱗Ⅲ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-shell-3', name: '雌火竜の甲殻Ⅲ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-membrane-3', name: '雌火竜の飛膜Ⅲ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-plate-3', name: '雌火竜の逆鱗Ⅲ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-spike-3', name: '雌火竜の棘Ⅲ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-scale-3', name: 'レイギエナの鱗Ⅲ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-hide-3', name: 'レイギエナの皮Ⅲ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-claw-3', name: 'レイギエナの爪Ⅲ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-plate-3', name: 'レイギエナの逆鱗Ⅲ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-membrane-3', name: 'レイギエナの飛膜Ⅲ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-tail-membrane-3', name: 'レイギエナの尾飛膜Ⅲ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-odogaron-scale-3', name: 'オドガロンの鱗Ⅲ', category: 'モンスター素材', source: 'オドガロン（巣穴の狩猟）' },
+  { id: 'catalog-mat-odogaron-fang-3', name: 'オドガロンの牙Ⅲ', category: 'モンスター素材', source: 'オドガロン（巣穴の狩猟）' },
+  { id: 'catalog-mat-odogaron-plate-3', name: 'オドガロンの逆鱗Ⅲ', category: 'モンスター素材', source: 'オドガロン（巣穴の狩猟）' },
+  { id: 'catalog-mat-odogaron-sinew-3', name: 'オドガロンの腱Ⅲ', category: 'モンスター素材', source: 'オドガロン（巣穴の狩猟）' },
+  { id: 'catalog-mat-odogaron-claw-3', name: 'オドガロンの爪Ⅲ', category: 'モンスター素材', source: 'オドガロン（巣穴の狩猟）' },
+  { id: 'catalog-mat-odogaron-tail-3', name: 'オドガロンの尻尾Ⅲ', category: 'モンスター素材', source: 'オドガロン（巣穴の狩猟）' },
+  { id: 'catalog-mat-radobaan-scale-3', name: 'ラドバルキンの鱗Ⅲ', category: 'モンスター素材', source: 'ラドバルキン（巣穴の狩猟）' },
+  { id: 'catalog-mat-radobaan-shell-3', name: 'ラドバルキンの甲殻Ⅲ', category: 'モンスター素材', source: 'ラドバルキン（巣穴の狩猟）' },
+  { id: 'catalog-mat-radobaan-oil-shell-3', name: 'ラドバルキンの油殻Ⅲ', category: 'モンスター素材', source: 'ラドバルキン（巣穴の狩猟）' },
+  { id: 'catalog-mat-radobaan-marrow-3', name: 'ラドバルキンの骨髄Ⅲ', category: 'モンスター素材', source: 'ラドバルキン（巣穴の狩猟）' },
+  { id: 'catalog-mat-dragonbone-chunk-3', name: '竜骨塊Ⅲ', category: 'モンスター素材', source: 'ラドバルキン（巣穴の狩猟）' },
+  { id: 'catalog-mat-tzitzi-scale-3', name: 'ツィツィヤックの鱗Ⅲ', category: 'モンスター素材', source: 'ツィツィヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-tzitzi-hide-3', name: 'ツィツィヤックの皮Ⅲ', category: 'モンスター素材', source: 'ツィツィヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-tzitzi-claw-3', name: 'ツィツィヤックの爪Ⅲ', category: 'モンスター素材', source: 'ツィツィヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-tzitzi-flash-membrane-3', name: '眩鳥の発光膜Ⅲ', category: 'モンスター素材', source: 'ツィツィヤック（巣穴の狩猟）' },
+  { id: 'catalog-mat-pink-rathian-scale-4', name: '桜火竜の上鱗Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-pink-rathian-carapace-4', name: '桜火竜の堅殻Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-pink-rathian-wing-membrane-4', name: '桜火竜の翼膜Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-plate-4', name: 'リオレイアの逆鱗Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-crown-horn', name: 'ルガ・エアルダの冠角', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-crown-spike', name: 'ルガ・エアルダの冠の棘', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-rainbow-scale', name: 'ルガ・エアルダの虹鱗', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-skyglow-stone', name: 'ルガ・エアルダの空光輝石', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-crystal-orb', name: 'ルガ・エアルダの結晶玉', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-skyglow-mane', name: 'ルガ・エアルダの空光たてがみ', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-radiant-wingclaw', name: 'ルガ・エアルダの輝く翼爪', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-rainbow-shell', name: 'ルガ・エアルダの虹の甲殻', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-radiant-claw', name: 'ルガ・エアルダの輝く爪', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-ruger-tail-blade', name: 'ルガ・エアルダの尻尾の刃', category: 'モンスター素材', source: 'ルガ・エアルダ（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-shell', name: '黒ディアブロスの甲殻', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-ridge', name: '黒ディアブロスの背甲', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-fang', name: '黒ディアブロスの牙', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-tail-shell', name: '黒ディアブロスの尾甲', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-twisted-horn', name: 'ねじれた角', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-great-horn', name: '大角', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-dragon-gem', name: '竜玉', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-plate', name: '黒ディアブロスの逆鱗', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-scale', name: 'ネルギガンテの鱗', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-shell', name: 'ネルギガンテの甲殻', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-carapace', name: 'ネルギガンテの堅殻', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-horn', name: 'ネルギガンテの角', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-regen-scale', name: 'ネルギガンテの再生の鱗', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-tail', name: 'ネルギガンテの尻尾', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-nergigante-gem', name: 'ネルギガンテの宝玉', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-elder-dragon-bone', name: '古龍の骨', category: 'モンスター素材', source: 'ネルギガンテ（巣穴の狩猟）' },
+  { id: 'catalog-mat-kushala-scale', name: 'クシャルダオラの鱗', category: 'モンスター素材', source: 'クシャルダオラ（巣穴の狩猟）' },
+  { id: 'catalog-mat-kushala-shell', name: 'クシャルダオラの甲殻', category: 'モンスター素材', source: 'クシャルダオラ（巣穴の狩猟）' },
+  { id: 'catalog-mat-kushala-wing', name: 'クシャルダオラの翼', category: 'モンスター素材', source: 'クシャルダオラ（巣穴の狩猟）' },
+  { id: 'catalog-mat-kushala-horn', name: 'クシャルダオラの角', category: 'モンスター素材', source: 'クシャルダオラ（巣穴の狩猟）' },
+  { id: 'catalog-mat-kushala-gem', name: 'クシャルダオラの宝玉', category: 'モンスター素材', source: 'クシャルダオラ（巣穴の狩猟）' },
+  // --- リオレウス・リオレイアⅡ素材（防具レシピから確認。Ⅲ素材と同じ入手先） ---
+  { id: 'catalog-mat-rathalos-scale-2', name: '火竜の鱗Ⅱ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-shell-2', name: '火竜の甲殻Ⅱ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-wing-2', name: '火竜の飛膜Ⅱ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-plate-2', name: '火竜の逆鱗Ⅱ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathalos-tail-2', name: '火竜の尻尾Ⅱ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-scale-2', name: '雌火竜の鱗Ⅱ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-shell-2', name: '雌火竜の甲殻Ⅱ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-wing-2', name: '雌火竜の飛膜Ⅱ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-plate-2', name: '雌火竜の逆鱗Ⅱ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-spike-2', name: '雌火竜の棘Ⅱ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  // --- 桜火竜リオレイア防具で使うリオレイアⅣ素材（リオハート防具レシピから確認） ---
+  { id: 'catalog-mat-rathian-shell-4', name: 'リオレイアの甲殻Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-rathian-spike-4', name: 'リオレイアの棘Ⅳ', category: 'モンスター素材', source: '桜火竜リオレイア（巣穴の狩猟）' },
 ]
 
 type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string }
@@ -132,29 +389,74 @@ const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
-  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
+  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['火竜の鱗Ⅲ', '火竜の甲殻Ⅲ', '火竜の飛膜Ⅲ', '火竜の逆鱗Ⅲ', '火竜の尻尾Ⅲ'], note: '融光種あり' },
+  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['雌火竜の鱗Ⅲ', '雌火竜の甲殻Ⅲ', '雌火竜の飛膜Ⅲ', '雌火竜の逆鱗Ⅲ', '雌火竜の棘Ⅲ'], note: '融光種あり' },
   { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター' },
   { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '融光種あり' },
   { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり' },
   { id: 'catalog-mon-girros', name: '大ギロス', species: '—', weakness: '—', field: '—', radiant: false, materials: ['大ギロスの鱗Ⅰ', '大ギロスの牙Ⅰ', '大ギロスの頭巾Ⅰ', '大ギロスの尻尾Ⅰ'], note: 'ギロス装備の素材から確認。種族・弱点・フィールドは未確認' },
+  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], note: '融光種あり' },
+  { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '竜骨', '閃光袋'], note: '融光種あり。弱点部位は発光器官' },
+  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: false, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '桜火竜の翼膜Ⅳ', '雌火竜の翼膜', '雌火竜の棘', 'リオレイアの逆鱗Ⅳ', 'リオレイアの甲殻'], note: 'リオレイア亜種。融光種の有無は未確認' },
+  { id: 'catalog-mon-nergigante', name: 'ネルギガンテ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: ['ネルギガンテの鱗', 'ネルギガンテの甲殻', 'ネルギガンテの堅殻', 'ネルギガンテの角', 'ネルギガンテの再生の鱗', 'ネルギガンテの尻尾', 'ネルギガンテの宝玉', '古龍の骨'], note: '解禁日は情報源により異なる' },
 ]
 
-type CatalogWeapon = { id: string; name: string; weaponType: string; feature: string; attack: number; element: string; materials: CatalogMaterial[] }
+type CatalogWeaponUpgrade = { label: string; attack: string; element: string; materials: CatalogMaterial[] }
+type CatalogWeapon = { id: string; name: string; weaponType: string; feature: string; attack: number; element: string; rarity: number; materials: CatalogMaterial[]; upgrades: CatalogWeaponUpgrade[]; upgradeNote: string }
 
 // 武器図鑑のデータ。出典: gamewith.ai の武器生産ガイドと序盤装備ガイド、mobgame.jp の武器種解説。
 // 武器種は8種。最初に作る武器の攻撃力と生産素材は公開ガイドで確認したものだけを載せている。
+// 強化データは gamewith.ai の武器強化ガイドで確認したもの。攻撃力・属性が未確認の段階は '—'。
 // 武器名の日本語表記は英語版データベースの情報をもとにしたもので、正式名称と異なる場合がある。2026-11-28 確認。
 const catalogWeapons: CatalogWeapon[] = [
-  { id: 'catalog-wpn-greatsword', name: 'ギルドクリムゾンクレスト大剣（火）Ⅰ', weaponType: '大剣', feature: '大きな一撃・溜め攻撃を狙う', attack: 24, element: '火 17', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
-  { id: 'catalog-wpn-longsword', name: 'ボーンショテルⅠ', weaponType: '太刀', feature: '気刃ゲージを溜めて放つ大技。間合いと手数で攻める', attack: 101, element: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
-  { id: 'catalog-wpn-dualblades', name: 'ブレイジングハチェットⅠ', weaponType: '双剣', feature: '鬼人化による高速連撃。近距離で手数を重ねる', attack: 79, element: '火 40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }] },
-  { id: 'catalog-wpn-hammer', name: 'カラパスレッジⅠ', weaponType: 'ハンマー', feature: '頭部を狙う打撃・溜め攻撃。気絶を狙う', attack: 0, element: '—', materials: [] },
-  { id: 'catalog-wpn-lance', name: 'アイアンランスⅠ', weaponType: 'ランス', feature: '高いガード性能で攻撃を受けながら反撃', attack: 52, element: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
-  { id: 'catalog-wpn-chargeblade', name: 'ギロスストロングアームⅠ', weaponType: 'チャージアックス', feature: '剣と斧を使い分ける変形ギミック', attack: 0, element: '—', materials: [] },
-  { id: 'catalog-wpn-heavybowgun', name: 'ボーンシューターⅠ', weaponType: 'ヘビィボウガン', feature: '特殊弾を用いた高火力の遠距離射撃', attack: 78, element: '—', materials: [] },
-  { id: 'catalog-wpn-bow', name: 'ブレイジングボウⅠ', weaponType: '弓', feature: '溜め射撃と回避を組み合わせた機動力重視の遠距離', attack: 0, element: '—', materials: [] },
+  { id: 'catalog-wpn-greatsword', name: 'ギルドクリムゾンクレスト大剣（火）Ⅰ', weaponType: '大剣', feature: '大きな一撃・溜め攻撃を狙う', attack: 24, element: '火 17', rarity: 1, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
+    { label: 'R2〜R4・Ⅰ（強化）', attack: '—', element: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+    { label: 'R5〜R6・Ⅱ（強化）', attack: '—', element: '—', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '鉄鉱石', required: 2 }] },
+    { label: 'R7〜R8・Ⅲ（強化）', attack: '—', element: '—', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
+    { label: 'R9〜R10・Ⅳ（強化）', attack: '—', element: '—', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '591', element: '—', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '697', element: '—', materials: [{ name: '輝光結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '812', element: '—', materials: [{ name: '輝光結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '936', element: '火 468', materials: [{ name: '輝光結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+  ], upgradeNote: '' },
+  { id: 'catalog-wpn-longsword', name: 'ボーンショテルⅠ', weaponType: '太刀', feature: '気刃ゲージを溜めて放つ大技。間合いと手数で攻める', attack: 101, element: '—', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
+    { label: 'R4・Ⅰ（強化）', attack: '144', element: '睡眠 72', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
+    { label: 'R5・Ⅰ（強化）', attack: '200', element: '睡眠 100', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }] },
+  ], upgradeNote: 'R6以降は未確認' },
+  { id: 'catalog-wpn-dualblades', name: 'ブレイジングハチェットⅠ', weaponType: '双剣', feature: '鬼人化による高速連撃。近距離で手数を重ねる', attack: 79, element: '火 40', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }], upgrades: [
+    { label: 'R4・Ⅰ（強化）', attack: '113', element: '火 57', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅰ（強化）', attack: '157', element: '火 79', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 2 }, { name: 'アンジャナフの牙Ⅰ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '211', element: '火 105', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅱ', required: 2 }, { name: 'アンジャナフの牙Ⅱ', required: 2 }] },
+    { label: 'R7・Ⅱ（強化）', attack: '274', element: '火 137', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの毛皮Ⅱ', required: 3 }, { name: 'アンジャナフの牙Ⅱ', required: 3 }] },
+  ], upgradeNote: 'R8以降は未確認' },
+  { id: 'catalog-wpn-hammer', name: 'カラパスレッジⅠ', weaponType: 'ハンマー', feature: '頭部を狙う打撃・溜め攻撃。気絶を狙う', attack: 70, element: '—', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3・Ⅰ（強化）', attack: '101', element: '麻痺 51', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
+    { label: 'R4・Ⅰ（強化）', attack: '145', element: '麻痺 73', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅱ（強化）', attack: '200', element: '麻痺 100', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '269', element: '麻痺 135', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }] },
+  ], upgradeNote: 'R7以降は未確認' },
+  { id: 'catalog-wpn-lance', name: 'アイアンランスⅠ', weaponType: 'ランス', feature: '高いガード性能で攻撃を受けながら反撃', attack: 52, element: '—', rarity: 1, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
+    { label: 'R2・Ⅰ（強化）', attack: '69', element: '麻痺 35', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+    { label: 'R3・Ⅰ（強化）', attack: '99', element: '麻痺 50', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+    { label: 'R4・Ⅰ（強化）', attack: '141', element: '麻痺 71', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+  ], upgradeNote: 'R5以降は未確認' },
+  { id: 'catalog-wpn-chargeblade', name: 'ギロスストロングアームⅠ', weaponType: 'チャージアックス', feature: '剣と斧を使い分ける変形ギミック', attack: 67, element: '麻痺 34', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3・Ⅰ（強化）', attack: '96', element: '麻痺 48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }] },
+    { label: 'R4・Ⅰ（強化）', attack: '138', element: '麻痺 69', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大ギロスの皮Ⅰ', required: 1 }, { name: '大ギロスの牙Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅱ（強化）', attack: '191', element: '麻痺 96', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大ギロスの皮Ⅱ', required: 2 }, { name: '大ギロスの牙Ⅱ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '256', element: '麻痺 128', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大ギロスの皮Ⅱ', required: 2 }, { name: '大ギロスの牙Ⅱ', required: 2 }] },
+  ], upgradeNote: 'R7以降は未確認' },
+  { id: 'catalog-wpn-heavybowgun', name: 'ボーンシューターⅠ', weaponType: 'ヘビィボウガン', feature: '特殊弾を用いた高火力の遠距離射撃', attack: 78, element: '—', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
+    { label: 'R4・Ⅰ（強化）', attack: '111', element: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
+    { label: 'R5・Ⅰ（強化）', attack: '154', element: '—', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }] },
+  ], upgradeNote: 'R6以降は未確認' },
+  { id: 'catalog-wpn-bow', name: 'ブレイジングボウⅠ', weaponType: '弓', feature: '溜め射撃と回避を組み合わせた機動力重視の遠距離', attack: 79, element: '火 40', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }], upgrades: [
+    { label: 'R4・Ⅰ（強化）', attack: '113', element: '火 57', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅰ（強化）', attack: '157', element: '火 79', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 2 }, { name: 'アンジャナフの牙Ⅰ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '211', element: '火 105', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅱ', required: 2 }, { name: 'アンジャナフの牙Ⅱ', required: 2 }] },
+    { label: 'R7・Ⅱ（強化）', attack: '274', element: '火 137', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの毛皮Ⅱ', required: 3 }, { name: 'アンジャナフの牙Ⅱ', required: 3 }] },
+  ], upgradeNote: 'R8以降は未確認' },
 ]
 
 function readStorage<T>(key: string, fallback: T) {
@@ -821,7 +1123,7 @@ function App() {
       </section>
       <section className="panel catalog-panel" id="weapon-catalog">
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
-        <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。追加するとウィッシュリストに入り、必要素材も素材管理に登録されます。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。</p>
+        <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、必要素材も素材管理に登録されます。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。</p>
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて</button><button className={weaponCatalogFilter === '大剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('大剣')}>大剣</button><button className={weaponCatalogFilter === '太刀' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('太刀')}>太刀</button><button className={weaponCatalogFilter === '双剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('双剣')}>双剣</button><button className={weaponCatalogFilter === 'ハンマー' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ハンマー')}>ハンマー</button><button className={weaponCatalogFilter === 'ランス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ランス')}>ランス</button><button className={weaponCatalogFilter === 'チャージアックス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('チャージアックス')}>チャージアックス</button><button className={weaponCatalogFilter === 'ヘビィボウガン' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ヘビィボウガン')}>ヘビィボウガン</button><button className={weaponCatalogFilter === '弓' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('弓')}>弓</button></div>
         <div className="catalog-list">
@@ -832,7 +1134,7 @@ function App() {
                 <div className="catalog-info">
                   <strong>{item.name}</strong>
                   <small>{item.weaponType} ・ {item.feature}</small>
-                  <small>攻撃力: {item.attack > 0 ? item.attack : '—'} ・ 属性: {item.element}</small>
+                  <small>攻撃力: {item.attack > 0 ? item.attack : '—'} ・ 属性: {item.element} ・ レアリティ: R{item.rarity}</small>
                   <div className="requirements">
                     必要素材:
                     {item.materials.length === 0 ? (
@@ -843,6 +1145,15 @@ function App() {
                       ))
                     )}
                   </div>
+                  {item.upgrades.length > 0 && (
+                    <div className="requirements">
+                      強化:
+                      {item.upgrades.map((upgrade) => (
+                        <span className="requirement" key={upgrade.label}>{upgrade.label} 攻撃{upgrade.attack}・{upgrade.element}：{upgrade.materials.map((material) => `${material.name} ${material.required}`).join('、')}</span>
+                      ))}
+                      {item.upgradeNote !== '' && <span className="requirement-empty">{item.upgradeNote}</span>}
+                    </div>
+                  )}
                 </div>
                 <button
                   type="button"
