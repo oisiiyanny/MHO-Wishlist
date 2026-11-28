@@ -1,122 +1,381 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useRef, useState } from 'react'
+import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
 
+type Requirement = { materialId: string; required: number }
+type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number }
+type Material = { id: string; name: string; owned: number; required: number }
+
+const sampleEquipment: Equipment[] = [
+  { id: 'sample-fire', name: '火属性・双剣', type: '双剣', progress: 85, icon: '🔥', requirements: [{ materialId: 'sample-scale', required: 20 }] },
+  { id: 'sample-water', name: '水属性・弓', type: '弓', progress: 60, icon: '💧', requirements: [{ materialId: 'sample-ore', required: 15 }] },
+  { id: 'sample-thunder', name: '雷属性・太刀', type: '太刀', progress: 35, icon: '⚡', requirements: [{ materialId: 'sample-bug', required: 10 }] },
+]
+
+const sampleMaterials: Material[] = [
+  { id: 'sample-scale', name: '竜の上鱗', owned: 12, required: 20 },
+  { id: 'sample-ore', name: '獄炎石', owned: 5, required: 15 },
+  { id: 'sample-bug', name: '雷光虫', owned: 8, required: 10 },
+]
+
+function readStorage<T>(key: string, fallback: T) {
+  try {
+    const saved = window.localStorage.getItem(key)
+    return saved ? (JSON.parse(saved) as T) : fallback
+  } catch { return fallback }
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [equipment, setEquipment] = useState<Equipment[]>(() => readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] })))
+  const [materials, setMaterials] = useState<Material[]>(() => readStorage('mho-materials', sampleMaterials))
+  const [showEquipmentForm, setShowEquipmentForm] = useState(false)
+  const [showMaterialForm, setShowMaterialForm] = useState(false)
+  const [equipmentQuery, setEquipmentQuery] = useState('')
+  const [materialQuery, setMaterialQuery] = useState('')
+  const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete'>('all')
+  const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
+  const [backupMessage, setBackupMessage] = useState('')
+  const [actionMessage, setActionMessage] = useState<string | null>(null)
+  const [creatingEquipment, setCreatingEquipment] = useState<string | null>(null)
+  const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
+  const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const backupInputRef = useRef<HTMLInputElement>(null)
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+  useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
+  useEffect(() => { window.localStorage.setItem('mho-materials', JSON.stringify(materials)) }, [materials])
 
-      <div className="ticks"></div>
+  const completedCount = equipment.filter((item) => item.progress === 100).length
+  const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
+  const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
+  const visibleEquipment = equipment.filter((item) => `${item.name} ${item.type}`.toLowerCase().includes(equipmentQuery.toLowerCase().trim())).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100))
+  const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  function addEquipment(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('equipmentName') ?? '').trim()
+    const type = String(form.get('equipmentType') ?? '').trim()
+    const progress = Number(form.get('equipmentProgress'))
+    if (!name || !type || Number.isNaN(progress)) return
+    setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: Math.min(Math.max(progress, 0), 100), icon: '⚔', requirements: [] }])
+    event.currentTarget.reset()
+    setShowEquipmentForm(false)
+  }
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  function addMaterial(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('materialName') ?? '').trim()
+    const owned = Number(form.get('materialOwned'))
+    const required = Number(form.get('materialRequired'))
+    if (!name || Number.isNaN(owned) || !required || Number.isNaN(required)) return
+    setMaterials((items) => [...items, { id: crypto.randomUUID(), name, owned: Math.max(owned, 0), required: Math.max(required, 1) }])
+    event.currentTarget.reset()
+    setShowMaterialForm(false)
+  }
+
+  function updateEquipmentProgress(id: string, progress: number) {
+    setEquipment((items) => items.map((item) => item.id === id ? { ...item, progress: Math.min(Math.max(progress, 0), 100) } : item))
+  }
+
+  function updateMaterialOwned(id: string, owned: number) {
+    setMaterials((items) => items.map((item) => item.id === id ? { ...item, owned: Math.max(owned, 0) } : item))
+  }
+
+  function removeEquipment(id: string) { setEquipment((items) => items.filter((item) => item.id !== id)) }
+  function removeMaterial(id: string) { setMaterials((items) => items.filter((item) => item.id !== id)) }
+  function getMaterial(id: string) { return materials.find((material) => material.id === id) }
+
+  function addRequirement(event: FormEvent<HTMLFormElement>, equipmentId: string) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const materialId = String(form.get('materialId') ?? '')
+    const required = Number(form.get('required'))
+    if (!materialId || !required || Number.isNaN(required)) return
+    setEquipment((items) => items.map((item) => item.id !== equipmentId ? item : { ...item, requirements: [...item.requirements.filter((requirement) => requirement.materialId !== materialId), { materialId, required: Math.max(required, 1) }] }))
+    event.currentTarget.reset()
+  }
+
+  function removeRequirement(equipmentId: string, materialId: string) {
+    setEquipment((items) => items.map((item) => item.id === equipmentId ? { ...item, requirements: item.requirements.filter((requirement) => requirement.materialId !== materialId) } : item))
+  }
+
+  function canCraftEquipment(equipmentId: string): boolean {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return false
+    if (equip.progress === 100) return false
+    if (equip.requirements.length === 0) return false
+    return equip.requirements.every((req) => {
+      const mat = materials.find((m) => m.id === req.materialId)
+      if (!mat) return false
+      return mat.owned >= req.required
+    })
+  }
+
+  function canCancelCraft(equipmentId: string): boolean {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return false
+    if (equip.progress !== 100) return false
+    if (equip.preCraftProgress === undefined) return false
+    if (equip.requirements.length === 0) return false
+    for (const req of equip.requirements) {
+      const mat = materials.find((m) => m.id === req.materialId)
+      if (!mat) return false
+    }
+    return true
+  }
+
+  function handleCraftRequest(equipmentId: string, equipmentName: string) {
+    if (creatingEquipment) return
+    if (!canCraftEquipment(equipmentId)) {
+      setActionMessage('素材が不足しているため作成できません。')
+      return
+    }
+    setShowConfirmDialog({ equipmentId, equipmentName })
+  }
+
+  function confirmCraft() {
+    if (!showConfirmDialog || creatingEquipment) return
+    const { equipmentId } = showConfirmDialog
+    setCreatingEquipment(equipmentId)
+    setShowConfirmDialog(null)
+
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) {
+      setCreatingEquipment(null)
+      setActionMessage('装備が見つかりません。')
+      return
+    }
+
+    setMaterials((prev) =>
+      prev.map((mat) => {
+        const req = equip.requirements.find((r) => r.materialId === mat.id)
+        if (req) {
+          return { ...mat, owned: Math.max(mat.owned - req.required, 0) }
+        }
+        return mat
+      })
+    )
+
+    setEquipment((prev) =>
+      prev.map((eq) => (eq.id === equipmentId ? { ...eq, progress: 100, preCraftProgress: eq.progress } : eq))
+    )
+
+    setCreatingEquipment(null)
+    setActionMessage('装備を作成しました！素材を消費しました。')
+  }
+
+  function cancelCraft() {
+    setShowConfirmDialog(null)
+  }
+
+  function handleCancelCraftRequest(equipmentId: string, equipmentName: string) {
+    if (!canCancelCraft(equipmentId)) {
+      setActionMessage('この装備は作成取り消しできません。')
+      return
+    }
+    setShowCancelConfirmDialog({ equipmentId, equipmentName })
+  }
+
+  function confirmCancelCraft() {
+    if (!showCancelConfirmDialog || cancellingEquipment) return
+    const { equipmentId } = showCancelConfirmDialog
+    setCancellingEquipment(equipmentId)
+    setShowCancelConfirmDialog(null)
+
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) {
+      setCancellingEquipment(null)
+      setActionMessage('装備が見つかりません。')
+      return
+    }
+
+    setMaterials((prev) =>
+      prev.map((mat) => {
+        const req = equip.requirements.find((r) => r.materialId === mat.id)
+        if (req) {
+          return { ...mat, owned: mat.owned + req.required }
+        }
+        return mat
+      })
+    )
+
+    setEquipment((prev) =>
+      prev.map((eq) => (eq.id === equipmentId ? { ...eq, progress: eq.preCraftProgress! } : eq))
+    )
+
+    setCancellingEquipment(null)
+    setActionMessage('装備の作成を取り消しました。素材を返却しました。')
+  }
+
+  function cancelCancelCraft() {
+    setShowCancelConfirmDialog(null)
+  }
+
+  function downloadBackup() {
+    const backup = JSON.stringify({ version: 1, equipment, materials }, null, 2)
+    const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `mho-wishlist-backup-${new Date().toISOString().slice(0, 10)}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+    setBackupMessage('バックアップを保存しました。')
+  }
+
+  async function restoreBackup(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    try {
+      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[] }
+      if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
+      setEquipment(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })))
+      setMaterials(backup.materials)
+      setBackupMessage('バックアップを復元しました。')
+    } catch {
+      setBackupMessage('復元できませんでした。MHO Wishlistのバックアップファイルを選択してください。')
+    } finally {
+      event.target.value = ''
+    }
+  }
+
+  return <div className="app">
+    <aside className="sidebar">
+      <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
+      <p className="nav-label">MENU</p>
+      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#home">▤ <span>装備セット</span></a></nav>
+      <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
+    </aside>
+    <main className="main" id="home">
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>ホーム</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span><button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      {(backupMessage || actionMessage) && (
+        <div className="messages-container">
+          {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
+          {actionMessage && <p className="action-message" role="status">{actionMessage}</p>}
+        </div>
+      )}
+      {showConfirmDialog && (
+        <div className="dialog-overlay" onClick={cancelCraft}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>装備を作成しますか？</h3>
+            <p>{showConfirmDialog.equipmentName}を作成すると、必要素材を消費します。</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmCraft} disabled={!!creatingEquipment}>
+                {creatingEquipment ? '処理中...' : 'はい'}
+              </button>
+              <button className="dialog-button cancel" onClick={cancelCraft} disabled={!!creatingEquipment}>
+                いいえ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showCancelConfirmDialog && (
+        <div className="dialog-overlay" onClick={cancelCancelCraft}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>装備の作成を取り消しますか？</h3>
+            <p>{showCancelConfirmDialog.equipmentName}の作成を取り消すと、消費した素材が返却されます。</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmCancelCraft} disabled={!!cancellingEquipment}>
+                {cancellingEquipment ? '処理中...' : 'はい'}
+              </button>
+              <button className="dialog-button cancel" onClick={cancelCancelCraft} disabled={!!cancellingEquipment}>
+                いいえ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      <p className="sample-notice">SAMPLE DATA ・ 初期表示の装備・素材・数値はサンプルです。追加した項目はこのブラウザに保存されます。</p>
+      <section className="welcome"><div><p className="eyebrow gold">HUNTER'S RECORD</p><h2>狩猟の準備を、<br />ここから始めよう。</h2><p>装備の目標も、素材の収集状況も、すべてここで管理。</p></div><div className="welcome-emblem">⚔</div></section>
+      <section className="stats-grid"><article className="stat-card"><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card"><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card"><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>登録素材の平均収集率</small></article><article className="stat-card"><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span> 件</span></strong><small>必要素材を満たした装備</small></article></section>
+      <div className="content-grid">
+        <section className="panel equipment-panel" id="equipment">
+          <div className="panel-heading"><div><p className="eyebrow">YOUR GOALS</p><h3>ウィッシュリスト</h3></div><button className="panel-action" onClick={() => setShowEquipmentForm((value) => !value)}>+ 装備を追加</button></div>
+          {showEquipmentForm && <form className="add-form" onSubmit={addEquipment}><input name="equipmentName" placeholder="装備名" required /><input name="equipmentType" placeholder="武器種・防具種" required /><input name="equipmentProgress" type="number" min="0" max="100" placeholder="進捗 (%)" required /><button type="submit">登録</button></form>}
+          <div className="list-tools"><label>⌕ <input aria-label="装備を検索" value={equipmentQuery} onChange={(event) => setEquipmentQuery(event.target.value)} placeholder="装備名・武器種で検索" /></label><span>{visibleEquipment.length} 件表示</span></div>
+          <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成</button></div>
+          <div className="equipment-list">
+            {visibleEquipment.map((item) => (
+
+              <article className="equipment-row" key={item.id}>
+                <div className="equipment-icon">{item.icon}</div>
+                <div className="equipment-info">
+                  <strong>{item.name}</strong>
+                  <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}</small>
+                  <div className="requirements">
+                    必要素材:
+                    {item.requirements.length === 0 ? (
+                      <span className="requirement-empty">未設定</span>
+                    ) : (
+                      item.requirements.map((requirement) => {
+                        const material = getMaterial(requirement.materialId)
+                        const isComplete = (material?.owned ?? 0) >= requirement.required
+                        return (
+                          <span className={isComplete ? 'requirement complete' : 'requirement missing'} key={requirement.materialId}>
+                            {material?.name ?? '削除済み素材'} {requirement.required}
+                            <button type="button" aria-label="必要素材を削除" onClick={() => removeRequirement(item.id, requirement.materialId)}>×</button>
+                          </span>
+                        )
+                      })
+                    )}
+                  </div>
+                  <div className="progress-track">
+                    <div className="progress-fill" style={{ width: `${item.progress}%` }} />
+                  </div>
+                  <label className="inline-control">
+                    進捗
+                    <input aria-label={`${item.name}の進捗`} type="number" min="0" max="100" value={item.progress} onChange={(event) => updateEquipmentProgress(item.id, Number(event.target.value))} />
+                    %
+                  </label>
+                  <form className="requirement-form" onSubmit={(event) => addRequirement(event, item.id)}>
+                    <select name="materialId" defaultValue="" required>
+                      <option value="" disabled>必要素材を追加</option>
+                      {materials.map((material) => (
+                        <option key={material.id} value={material.id}>{material.name}</option>
+                      ))}
+                    </select>
+                    <input name="required" type="number" min="1" placeholder="必要数" required />
+                    <button type="submit">追加</button>
+                  </form>
+                </div>
+                <strong className="progress-value">{item.progress}%</strong>
+                {canCraftEquipment(item.id) && (
+                  <button
+                    type="button"
+                    className="craft-button"
+                    onClick={() => handleCraftRequest(item.id, item.name)}
+                    disabled={creatingEquipment === item.id}
+                    aria-label={`${item.name}を作成`}
+                  >
+                    {creatingEquipment === item.id ? '処理中...' : '✓ 作成'}
+                  </button>
+                )}
+                {canCancelCraft(item.id) && (
+                  <button
+                    type="button"
+                    className="uncraft-button"
+                    onClick={() => handleCancelCraftRequest(item.id, item.name)}
+                    disabled={cancellingEquipment === item.id}
+                    aria-label={`${item.name}の作成を取り消す`}
+                  >
+                    {cancellingEquipment === item.id ? '処理中...' : '× 取り消し'}
+                  </button>
+                )}
+                <button type="button" className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeEquipment(item.id)}>×</button>
+              </article>
+
+            ))}
+            {visibleEquipment.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
+          </div>
+        </section>
+        <section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了</button></div><div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>
+      </div>
+      <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
+    </main>
+    <nav className="mobile-nav"><a className="active" href="#home"><span>⌂</span>ホーム</a><a href="#equipment"><span>⚔</span>装備</a><a href="#equipment"><span>☆</span>ウィッシュ</a><a href="#materials"><span>◈</span>素材</a></nav>
+  </div>
 }
 
 export default App
