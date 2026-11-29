@@ -448,3 +448,12 @@
 .completion-info small { display: block; color: #8e8474; margin-top: 4px; font-size: 11px; }
 .completion-bar { flex: 1; height: 8px; border-radius: 4px; background: #2a261d; overflow: hidden; }
 .completion-fill { height: 100%; background: #d49a38; border-radius: 4px; }
+
+.pin-button { border: 1px solid #4b4233; background: #1c1a16; color: #b5a78f; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.pin-button.pinned { color: #f4c362; border-color: #9b7132; }
+.pinned-list { display: grid; }
+.pinned-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #302c24; cursor: pointer; }
+.pinned-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.pinned-row strong { display: block; color: #e9e1d2; font-size: 14px; }
+.pinned-row small { display: block; color: #8e8474; margin-top: 4px; font-size: 11px; }
+.pinned-progress { color: #e9a054; font-size: 12px; white-space: nowrap; }
