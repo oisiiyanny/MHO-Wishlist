@@ -2896,6 +2896,61 @@ function App() {
   const visibleBestSets = catalogBestSets.filter((set) => bestSetCharacter === 'すべて' || set.character === bestSetCharacter)
   const bestSetCharacters = Array.from(new Set(catalogBestSets.map((set) => set.character)))
   const bestSetCharacterCount = (character: string) => character === 'すべて' ? catalogBestSets.length : catalogBestSets.filter((set) => set.character === character).length
+  const bestSetWeaponType = (set: CatalogBestSet) => {
+    const weaponPiece = set.pieces.find((piece) => piece.kind === 'weapon')
+    const catalog = catalogWeapons.find((item) => item.id === weaponPiece?.catalogId)
+    return catalog?.weaponType ?? ''
+  }
+  const protagonistBestSetsByWeaponType = bestSetCharacter === '主人公' ? visibleBestSets.reduce<Array<{ weaponType: string; sets: CatalogBestSet[] }>>((groups, set) => {
+    const weaponType = bestSetWeaponType(set)
+    const group = groups.find((entry) => entry.weaponType === weaponType)
+    if (group) { group.sets.push(set) } else { groups.push({ weaponType, sets: [set] }) }
+    return groups
+  }, []) : []
+  const renderBestSet = (set: CatalogBestSet) => {
+    const pieces = set.pieces.map((piece) => {
+      if (piece.kind === 'weapon') {
+        const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
+        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
+      }
+      const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
+      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
+    })
+    const remaining = pieces.filter((piece) => !piece.added).length
+    const missing = bestSetMissingMaterials(set)
+    const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
+    return (
+      <article className="catalog-row" key={set.id}>
+        <div className="catalog-info">
+          <div className="character-title">
+            {(characterImages[set.character] ?? []).map((src, index) => (
+              <img key={index} className="character-image" src={src} alt={set.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : set.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            ))}
+            <strong>{set.name}</strong>
+          </div>
+          <small>{set.attribute} ・ セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
+          <small>{set.note}</small>
+          {missing.length > 0 && <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>}
+          <div className="requirements">
+            {pieces.map((piece) => (
+              <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? '（追加済み）' : ''}</span>
+            ))}
+          </div>
+        </div>
+        <div className="catalog-actions">
+          <button
+            type="button"
+            className="catalog-add-button"
+            onClick={() => addBestSetToWishlist(set.id)}
+            disabled={remaining === 0}
+          >
+            {remaining === 0 ? 'セット追加済み' : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
+          </button>
+          <button type="button" className="catalog-add-button" onClick={() => { void copyBestSetToClipboard(set) }}>コピーして共有</button>
+        </div>
+      </article>
+    )
+  }
 
   function addEquipment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -4232,50 +4287,16 @@ function App() {
                       <img key={index} className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                     ))}</span>)}<span>{visibleBestSets.length} 件表示</span></div>
         <div className="catalog-list">
-          {visibleBestSets.map((set) => {
-            const pieces = set.pieces.map((piece) => {
-              if (piece.kind === 'weapon') {
-                const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
-                return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
-              }
-              const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
-              return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
-            })
-            const remaining = pieces.filter((piece) => !piece.added).length
-            const missing = bestSetMissingMaterials(set)
-            const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
-            return (
-              <article className="catalog-row" key={set.id}>
-                <div className="catalog-info">
-                  <div className="character-title">
-                    {(characterImages[set.character] ?? []).map((src, index) => (
-                      <img key={index} className="character-image" src={src} alt={set.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : set.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-                    ))}
-                    <strong>{set.name}</strong>
-                  </div>
-                  <small>{set.attribute} ・ セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
-                  <small>{set.note}</small>
-                  {missing.length > 0 && <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>}
-                  <div className="requirements">
-                    {pieces.map((piece) => (
-                      <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? '（追加済み）' : ''}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="catalog-actions">
-                  <button
-                    type="button"
-                    className="catalog-add-button"
-                    onClick={() => addBestSetToWishlist(set.id)}
-                    disabled={remaining === 0}
-                  >
-                    {remaining === 0 ? 'セット追加済み' : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
-                  </button>
-                  <button type="button" className="catalog-add-button" onClick={() => { void copyBestSetToClipboard(set) }}>コピーして共有</button>
-                </div>
-              </article>
-            )
-          })}
+          {bestSetCharacter === '主人公' ? (
+            protagonistBestSetsByWeaponType.map((group) => (
+              <section className="best-set-weapon-group" key={group.weaponType}>
+                <h4 className="best-set-weapon-heading">{group.weaponType}（{group.sets.length}セット）</h4>
+                {group.sets.map((set) => renderBestSet(set))}
+              </section>
+            ))
+          ) : (
+            visibleBestSets.map((set) => renderBestSet(set))
+          )}
           {visibleBestSets.length === 0 && <p className="empty-state">このキャラクターの最強装備はまだありません。</p>}
         </div>
       </section>)}

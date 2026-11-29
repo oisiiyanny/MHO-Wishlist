@@ -132,6 +132,28 @@
   display: grid;
 }
 
+.best-set-weapon-group {
+  display: grid;
+}
+
+.best-set-weapon-heading {
+  margin: 18px 0 0;
+  color: #E8B84B;
+  font-size: 15px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+
+.best-set-weapon-heading::before {
+  content: '◆';
+  color: #D9A83F;
+  font-size: 10px;
+  margin-right: 8px;
+}
+
+.best-set-weapon-group:first-child .best-set-weapon-heading {
+  margin-top: 6px;
+}
+
 .catalog-row {
   display: flex;
   align-items: center;
