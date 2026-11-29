@@ -1985,7 +1985,20 @@ function App() {
   }
 
   function equipmentUsingMaterial(materialName: string): string[] {
-    return catalogEquipment.filter((item) => item.materials.some((material) => material.name === materialName)).map((item) => item.name)
+    const names: string[] = []
+    for (const item of catalogEquipment) {
+      const inProduction = item.materials.some((material) => material.name === materialName)
+      const inUpgrades = item.upgrades.some((upgrade) => upgrade.materials.some((material) => material.name === materialName))
+      if (inProduction) names.push(item.name)
+      else if (inUpgrades) names.push(`${item.name}（強化）`)
+    }
+    for (const item of catalogWeapons) {
+      const inProduction = item.materials.some((material) => material.name === materialName)
+      const inUpgrades = item.upgrades.some((upgrade) => upgrade.materials.some((material) => material.name === materialName))
+      if (inProduction) names.push(item.name)
+      else if (inUpgrades) names.push(`${item.name}（強化）`)
+    }
+    return names
   }
 
   function addRequirement(event: FormEvent<HTMLFormElement>, equipmentId: string) {
