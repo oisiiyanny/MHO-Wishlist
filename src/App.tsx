@@ -403,7 +403,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オオスズメバチの羽', required: 3 }, { name: '鉄鉱石', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'オオスズメバチの羽', required: 3 }, { name: '鉄鉱石', required: 3 }] },
   ] },
-  { id: 'catalog-hornetaur-vambrace', name: 'ホーネットールヴァンブレイスⅠ', type: '防具・腕', skill: '会心撃 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }], upgrades: [
+  { id: 'catalog-hornetaur-vambrace', name: 'ホーネットールヴァンブレイスⅠ', type: '防具・腕', skill: '会心撃【属性】 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }], upgrades: [
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 2 }, { name: 'オオスズメバチの羽', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 2 }, { name: 'オオスズメバチの羽', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オオスズメバチの甲殻', required: 3 }, { name: 'オオスズメバチの羽', required: 3 }] },
@@ -490,7 +490,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '大羽虫の甲殻', required: 3 }, { name: '大羽虫の羽', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '大羽虫の甲殻', required: 3 }, { name: '大羽虫の羽', required: 3 }] },
   ] },
-  { id: 'catalog-vespoid-mail', name: 'ヴェスパイドメイルⅠ', type: '防具・胴', skill: '会心撃 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の羽', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
+  { id: 'catalog-vespoid-mail', name: 'ヴェスパイドメイルⅠ', type: '防具・胴', skill: '会心撃【属性】 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の羽', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の羽', required: 1 }, { name: '鉄鉱石', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の羽', required: 1 }, { name: '鉄鉱石', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大羽虫の羽', required: 2 }, { name: '鉄鉱石', required: 2 }] },
@@ -506,7 +506,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '大羽虫の甲殻', required: 3 }, { name: '大羽虫の羽', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '大羽虫の甲殻', required: 3 }, { name: '大羽虫の羽', required: 3 }] },
   ] },
-  { id: 'catalog-vespoid-coil', name: 'ヴェスパイドコイルⅠ', type: '防具・腰', skill: '会心撃 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }], upgrades: [
+  { id: 'catalog-vespoid-coil', name: 'ヴェスパイドコイルⅠ', type: '防具・腰', skill: '会心撃【属性】 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '鉄鉱石', required: 1 }, { name: 'モンスターの体液', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大羽虫の甲殻', required: 2 }, { name: '鉄鉱石', required: 2 }, { name: 'モンスターの体液', required: 2 }] },
@@ -813,7 +813,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の皮Ⅳ', required: 3 }] },
   ] },
   // --- ドスギルオス装備の不足部位 ---
-  { id: 'catalog-girros-mask', name: 'ギルオスヘルムⅠ', type: '防具・頭', skill: '麻痺耐性 Lv1 / 会心撃 Lv2', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }, { name: '痺賊竜の頭巾殻Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-girros-mask', name: 'ギルオスヘルムⅠ', type: '防具・頭', skill: '麻痺耐性 Lv1 / 会心撃【属性】 Lv2', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }, { name: '痺賊竜の頭巾殻Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }, { name: '痺賊竜の頭巾殻Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の牙Ⅰ', required: 1 }, { name: '痺賊竜の頭巾殻Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '痺賊竜の鱗Ⅱ', required: 2 }, { name: '痺賊竜の牙Ⅱ', required: 2 }, { name: '痺賊竜の頭巾殻Ⅱ', required: 2 }] },
@@ -837,7 +837,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '痺賊竜の鱗Ⅲ', required: 3 }, { name: '痺賊竜の皮Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '痺賊竜の鱗Ⅳ', required: 3 }, { name: '痺賊竜の皮Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-girros-greaves', name: 'ギルオスグリーヴⅠ', type: '防具・脚', skill: '体力強化 Lv1 / 麻痺耐性 Lv1 / 会心撃 Lv1', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-girros-greaves', name: 'ギルオスグリーヴⅠ', type: '防具・脚', skill: '体力強化 Lv1 / 麻痺耐性 Lv1 / 会心撃【属性】 Lv1', source: 'ドスギルオス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '痺賊竜の鱗Ⅰ', required: 1 }, { name: '痺賊竜の皮Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '痺賊竜の鱗Ⅱ', required: 2 }, { name: '痺賊竜の皮Ⅱ', required: 2 }] },
