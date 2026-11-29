@@ -1319,12 +1319,12 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-reus-mail', name: '融光種レウスメイルⅤ', type: '防具・胴', skill: '粉砕 Lv2 / 会心撃 Lv1 / 制圧回復 Lv1', source: '融光種リオレウス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
+  { id: 'catalog-rad-reus-mail', name: '融光種レウスメイルⅤ', type: '防具・胴', skill: '破砕 Lv2 / 会心撃【属性】 Lv1 / 制圧回復 Lv1', source: '融光種リオレウス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
     { label: 'R12（強化）', defense: '166', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-reus-coil', name: '融光種レウスコイルⅤ', type: '防具・腰', skill: '蓄積マスター Lv3 / 威嚇 Lv1', source: '融光種リオレウス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の尻尾Ⅴ', required: 4 }], upgrades: [
+  { id: 'catalog-rad-reus-coil', name: '融光種レウスコイルⅤ', type: '防具・腰', skill: '溜め強化 Lv3 / 威嚇 Lv1', source: '融光種リオレウス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の尻尾Ⅴ', required: 4 }], upgrades: [
     { label: 'R12（強化）', defense: '166', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の尻尾Ⅴ', required: 4 }] },
     { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の尻尾Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅵ', required: 4 }, { name: '融光種火竜の翼膜Ⅵ', required: 4 }, { name: '融光種火竜の尻尾Ⅵ', required: 4 }] },
