@@ -3,7 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
 import { applyCancelCraft, applyCraft, canCancel, canCraft, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
-import { isSupabaseConfigured, pullFromSupabase, pushToSupabase } from './lib/supabase'
+import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, signInWithEmail, signOut, signUpWithEmail } from './lib/supabase'
 
 const sampleEquipment: Equipment[] = [
   { id: 'sample-fire', name: '火属性・双剣', type: '双剣', progress: 85, icon: '🔥', requirements: [{ materialId: 'sample-scale', required: 20 }] },
@@ -2625,6 +2625,12 @@ function App() {
   const [backupMessage, setBackupMessage] = useState('')
   const [actionMessage, setActionMessage] = useState<string | null>(null)
   const [syncMessage, setSyncMessage] = useState('')
+  const [authUserEmail, setAuthUserEmail] = useState<string | null>(null)
+  const [showAuthDialog, setShowAuthDialog] = useState(false)
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
+  const [authError, setAuthError] = useState('')
+  const [authBusy, setAuthBusy] = useState(false)
+  const [showHuntDialog, setShowHuntDialog] = useState<{ monsterId: string; monsterName: string; materials: string[] } | null>(null)
   const [creatingEquipment, setCreatingEquipment] = useState<string | null>(null)
   const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
@@ -2632,6 +2638,7 @@ function App() {
   const [editingEquipment, setEditingEquipment] = useState<{ id: string; name: string; type: string } | null>(null)
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
   const [catalogQuery, setCatalogQuery] = useState('')
+  const [catalogSkillQuery, setCatalogSkillQuery] = useState('')
   const [catalogFilter, setCatalogFilter] = useState<'頭' | '胴' | '腕' | '腰' | '脚'>('頭')
   const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
@@ -2646,13 +2653,18 @@ function App() {
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
   useEffect(() => { window.localStorage.setItem('mho-materials', JSON.stringify(materials)) }, [materials])
   useEffect(() => { window.localStorage.setItem('mho-equipment-sets', JSON.stringify(equipmentSets)) }, [equipmentSets])
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return
+    getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
+    return onAuthStateChange((user) => setAuthUserEmail(user?.email ?? null))
+  }, [])
 
   const completedCount = equipment.filter((item) => item.progress === 100).length
   const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
   const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
   const visibleEquipment = equipment.filter((item) => `${item.name} ${item.type}`.toLowerCase().includes(equipmentQuery.toLowerCase().trim())).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100))
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
-  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.type.endsWith(catalogFilter))
+  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.skill.toLowerCase().includes(catalogSkillQuery.toLowerCase().trim())).filter((item) => catalogSkillQuery.trim() !== '' || item.type.endsWith(catalogFilter))
   const catalogPartCounts = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).length }))
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
   const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image }))
@@ -2806,6 +2818,32 @@ function App() {
     if (!catalog) return
     const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
     addToWishlist(catalog.name, catalog.type, '🛡', catalog.materials, upgradeMaterials)
+  }
+
+  function requestHunt(monsterId: string) {
+    const monster = catalogMonsters.find((item) => item.id === monsterId)
+    if (!monster || monster.materials.length === 0) return
+    setShowHuntDialog({ monsterId: monster.id, monsterName: monster.name, materials: monster.materials })
+  }
+
+  function cancelHunt() {
+    setShowHuntDialog(null)
+  }
+
+  function confirmHunt() {
+    if (!showHuntDialog) return
+    const nextMaterials = [...materials]
+    showHuntDialog.materials.forEach((materialName) => {
+      const index = nextMaterials.findIndex((material) => material.name === materialName)
+      if (index >= 0) {
+        nextMaterials[index] = { ...nextMaterials[index], owned: nextMaterials[index].owned + 1 }
+      } else {
+        nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 1, required: 0 })
+      }
+    })
+    setMaterials(nextMaterials)
+    setShowHuntDialog(null)
+    setActionMessage(`${showHuntDialog.monsterName}を討伐しました。落とす素材の所持数が1増えました。`)
   }
 
   function addWeaponToWishlist(catalogId: string) {
@@ -2976,6 +3014,49 @@ function App() {
     setShowCancelConfirmDialog(null)
   }
 
+  function authErrorMessage(error: unknown): string {
+    const message = error instanceof Error ? error.message : ''
+    if (message.includes('Invalid login credentials')) return 'メールアドレスかパスワードが違います。'
+    if (message.includes('User already registered')) return 'このメールアドレスは登録済みです。ログインしてください。'
+    if (message.includes('Password should be at least')) return 'パスワードは6文字以上にしてください。'
+    if (message.includes('Unable to validate email address')) return 'メールアドレスの形式が正しくありません。'
+    if (message.includes('Email not confirmed')) return 'メールアドレスが未確認です。確認メールのリンクを開いてください。'
+    return 'ログインに失敗しました。しばらくしてからもう一度試してください。'
+  }
+
+  async function submitAuth(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const email = String(form.get('authEmail') ?? '').trim()
+    const password = String(form.get('authPassword') ?? '')
+    if (!email || !password) return
+    setAuthBusy(true)
+    setAuthError('')
+    try {
+      if (authMode === 'signup') {
+        const { needsConfirmation } = await signUpWithEmail(email, password)
+        if (needsConfirmation) {
+          setSyncMessage('確認メールを送信しました。メールのリンクを開いてからログインしてください。')
+        } else {
+          setSyncMessage('登録してログインしました。')
+        }
+      } else {
+        await signInWithEmail(email, password)
+        setSyncMessage('ログインしました。')
+      }
+      setShowAuthDialog(false)
+    } catch (error) {
+      setAuthError(authErrorMessage(error))
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  async function logout() {
+    await signOut()
+    setSyncMessage('ログアウトしました。')
+  }
+
   async function pushToCloud() {
     try {
       await pushToSupabase({ equipment, materials, sets: equipmentSets })
@@ -3037,7 +3118,7 @@ function App() {
       <div className="sidebar-bottom"><a className={page === 'home' ? 'nav-item active' : 'nav-item'} href="#home" onClick={(event) => { event.preventDefault(); goToPage('home') }}>⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && <><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button></>}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
       {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
@@ -3074,6 +3155,36 @@ function App() {
                 いいえ
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {showHuntDialog && (
+        <div className="dialog-overlay" onClick={cancelHunt}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>{showHuntDialog.monsterName}を討伐しましたか？</h3>
+            <p>落とす素材の所持数が1個ずつ増えます。{showHuntDialog.materials.join('、')}</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmHunt}>はい</button>
+              <button className="dialog-button cancel" onClick={cancelHunt}>いいえ</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showAuthDialog && (
+        <div className="dialog-overlay" onClick={() => setShowAuthDialog(false)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>{authMode === 'login' ? 'ログイン' : '新規登録'}</h3>
+            <p>メールアドレスとパスワードで{authMode === 'login' ? 'ログイン' : '登録'}します。クラウド保存はログイン中の自分のデータだけに使えます。</p>
+            <form onSubmit={submitAuth}>
+              <input type="email" name="authEmail" placeholder="メールアドレス" required autoComplete="email" />
+              <input type="password" name="authPassword" placeholder="パスワード（6文字以上）" required minLength={6} autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} />
+              {authError && <p className="dialog-error">{authError}</p>}
+              <div className="dialog-actions">
+                <button type="submit" className="dialog-button confirm" disabled={authBusy}>{authBusy ? '処理中...' : authMode === 'login' ? 'ログイン' : '登録する'}</button>
+                <button type="button" className="dialog-button cancel" onClick={() => setShowAuthDialog(false)} disabled={authBusy}>キャンセル</button>
+              </div>
+            </form>
+            <p className="dialog-switch">{authMode === 'login' ? <>アカウントがない方は <button type="button" className="link-button" onClick={() => { setAuthMode('signup'); setAuthError('') }}>新規登録はこちら</button></> : <>アカウントがある方は <button type="button" className="link-button" onClick={() => { setAuthMode('login'); setAuthError('') }}>ログインはこちら</button></>}</p>
           </div>
         </div>
       )}
@@ -3253,8 +3364,9 @@ function App() {
       </section>)}
       {page === 'catalog' && (<section className="panel catalog-panel" id="catalog">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
-        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。</p>
+        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。スキル名で検索すると、全部位からそのスキルを持つ装備を探せます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
+        <div className="list-tools"><label>⌕ <input aria-label="スキルで検索" value={catalogSkillQuery} onChange={(event) => setCatalogSkillQuery(event.target.value)} placeholder="スキル名で検索（例：弱点特効）" /></label><span>スキルで探すと全部位から表示します</span></div>
         <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part}（{count}）</button>))}</div>
         <div className="catalog-list">
           {visibleCatalog.map((item) => {
@@ -3327,7 +3439,7 @@ function App() {
       </section>)}
       {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の所持数が1個ずつ増えます。まだ素材管理にない素材は所持数1で登録されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種</button><button className={monsterFormFilter === 'radiant' ? 'selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種</button></div>
@@ -3344,6 +3456,15 @@ function App() {
                 {item.materials.length > 0 && <small>落とす素材: {item.materials.join('、')}</small>}
                 <small>{item.note}</small>
               </div>
+              {item.materials.length > 0 && (
+                <button
+                  type="button"
+                  className="catalog-add-button"
+                  onClick={() => requestHunt(item.id)}
+                >
+                  討伐して素材を入手
+                </button>
+              )}
             </article>
           ))}
           {visibleMonsterCatalog.length === 0 && <p className="empty-state">該当するモンスターはありません。</p>}
