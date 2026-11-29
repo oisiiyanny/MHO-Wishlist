@@ -560,20 +560,20 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '角竜の甲殻Ⅲ', required: 3 }, { name: '角竜の牙Ⅲ', required: 3 }] },
   ] },
   // --- パオウルムー装備（出典: mhoutlandersbuild.com の防具一覧。初回作成レシピ） ---
-  { id: 'catalog-lumu-hat', name: 'ルムハットⅢ', type: '防具・頭', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }], upgrades: [
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-hat', name: 'ルムハットⅢ', type: '防具・頭', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-lumu-mail', name: 'ルムメイルⅢ', type: '防具・胴', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }], upgrades: [
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-mail', name: 'ルムメイルⅢ', type: '防具・胴', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-lumu-vambrace', name: 'ルムヴァンブレイスⅢ', type: '防具・腕', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの飛膜Ⅲ', required: 3 }], upgrades: [
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの飛膜Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-vambrace', name: 'ルムヴァンブレイスⅢ', type: '防具・腕', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: '浮空竜の翼膜Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: '浮空竜の翼膜Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-lumu-coil', name: 'ルムコイルⅢ', type: '防具・腰', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }], upgrades: [
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'パオウルムーの毛皮Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-coil', name: 'ルムコイルⅢ', type: '防具・腰', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-lumu-greaves', name: 'ルムグリーヴⅢ', type: '防具・脚', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの甲殻Ⅲ', required: 3 }], upgrades: [
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'パオウルムーの鱗Ⅲ', required: 3 }, { name: 'パオウルムーの甲殻Ⅲ', required: 3 }] },
+  { id: 'catalog-lumu-greaves', name: 'ルムグリーヴⅢ', type: '防具・脚', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: 'ゴム質の甲殻Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: 'ゴム質の甲殻Ⅲ', required: 3 }] },
   ] },
   // --- リオレウス装備（出典: game8.jp のレウス防具ページ） ---
   { id: 'catalog-rathalos-helm', name: 'レウスヘルムⅡ', type: '防具・頭', skill: '火属性ダメージUP Lv1 / 破壊王 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
@@ -698,24 +698,24 @@ const catalogEquipment: CatalogEquipment[] = [
   ] },
   // --- 桜火竜リオレイア装備（出典: game8.jp のリオハート防具ページ。防具名は仮訳） ---
   { id: 'catalog-rathheart-helm', name: 'リオハートヘルムⅣ', type: '防具・頭', skill: '火属性ダメージUP Lv2 / 狩人の第六感 Lv1 / 体力強化 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の堅殻Ⅳ', required: 3 }, { name: 'リオレイアの逆鱗Ⅳ', required: 3 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }], upgrades: [
-    { label: 'R10（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: '桜火竜の堅殻Ⅳ', required: 3 }, { name: 'リオレイアの逆鱗Ⅳ', required: 3 }] },
-    { label: 'R11（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '桜火竜の上鱗Ⅳ', required: 4 }, { name: '桜火竜の堅殻Ⅳ', required: 4 }, { name: 'リオレイアの逆鱗Ⅳ', required: 4 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: '桜火竜の堅殻Ⅳ', required: 3 }, { name: 'リオレイアの逆鱗Ⅳ', required: 3 }] },
+    { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '桜火竜の上鱗Ⅳ', required: 4 }, { name: '桜火竜の堅殻Ⅳ', required: 4 }, { name: 'リオレイアの逆鱗Ⅳ', required: 4 }] },
   ] },
   { id: 'catalog-rathheart-mail', name: 'リオハートメイルⅣ', type: '防具・胴', skill: '毒耐性 Lv2 / 復活 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }], upgrades: [
-    { label: 'R10（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }] },
-    { label: 'R11（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '桜火竜の上鱗Ⅳ', required: 4 }, { name: 'リオレイアの甲殻Ⅳ', required: 4 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }] },
+    { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '桜火竜の上鱗Ⅳ', required: 4 }, { name: 'リオレイアの甲殻Ⅳ', required: 4 }] },
   ] },
   { id: 'catalog-rathheart-arm', name: 'リオハートアームⅣ', type: '防具・腕', skill: 'リロード強化 Lv2 / 復活 Lv1 / 狩人の第六感 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: '雌火竜の翼膜Ⅳ', required: 3 }], upgrades: [
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '桜火竜の上鱗Ⅳ', required: 3 }, { name: '雌火竜の翼膜Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '桜火竜の上鱗Ⅳ', required: 4 }, { name: '雌火竜の翼膜Ⅳ', required: 4 }] },
   ] },
   { id: 'catalog-rathheart-coil', name: 'リオハートコイルⅣ', type: '防具・腰', skill: 'リロード強化 Lv2 / 体力強化 Lv1 / 洞察 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }, { name: 'リオレイアの棘Ⅳ', required: 3 }], upgrades: [
-    { label: 'R10（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }, { name: 'リオレイアの棘Ⅳ', required: 3 }] },
-    { label: 'R11（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'リオレイアの甲殻Ⅳ', required: 4 }, { name: 'リオレイアの棘Ⅳ', required: 4 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }, { name: 'リオレイアの棘Ⅳ', required: 3 }] },
+    { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'リオレイアの甲殻Ⅳ', required: 4 }, { name: 'リオレイアの棘Ⅳ', required: 4 }] },
   ] },
   { id: 'catalog-rathheart-greaves', name: 'リオハートグリーヴⅣ', type: '防具・脚', skill: '本気 Lv1 / 練気をまといし刃 Lv2 / 復活 Lv1', source: '桜火竜リオレイア（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }], upgrades: [
-    { label: 'R10（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }] },
-    { label: 'R11（強化）', defense: '—', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'リオレイアの甲殻Ⅳ', required: 4 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'リオレイアの甲殻Ⅳ', required: 3 }] },
+    { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'リオレイアの甲殻Ⅳ', required: 4 }] },
   ] },
   // --- ルガ・エアルダ装備（素材名は gamewith.jp の正式名。防具名はアプリの表記） ---
   { id: 'catalog-ruger-helm', name: 'ルガ・エアルダヘルムⅣ', type: '防具・頭', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の冠角', required: 3 }, { name: '光稜龍の冠棘', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
@@ -1681,10 +1681,10 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-diablos-tail-shell-3', name: '角竜の尾甲Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
   { id: 'catalog-mat-diablos-twisted-horn-3', name: 'ねじれた角Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
   { id: 'catalog-mat-diablos-marrow-3', name: '角竜の骨髄Ⅲ', category: 'モンスター素材', source: 'ディアブロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-paolumu-scale-3', name: 'パオウルムーの鱗Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
-  { id: 'catalog-mat-paolumu-pelt-3', name: 'パオウルムーの毛皮Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
-  { id: 'catalog-mat-paolumu-membrane-3', name: 'パオウルムーの飛膜Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
-  { id: 'catalog-mat-paolumu-shell-3', name: 'パオウルムーの甲殻Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-floating-scale-3', name: '浮空竜の鱗Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-floating-pelt-3', name: '浮空竜の毛皮Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-floating-membrane-3', name: '浮空竜の翼膜Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
+  { id: 'catalog-mat-rubber-shell-3', name: 'ゴム質の甲殻Ⅲ', category: 'モンスター素材', source: 'パオウルムー（巣穴の狩猟）' },
   { id: 'catalog-mat-rathalos-scale-3', name: '火竜の鱗Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
   { id: 'catalog-mat-rathalos-shell-3', name: '火竜の甲殻Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
   { id: 'catalog-mat-rathalos-membrane-3', name: '火竜の翼膜Ⅲ', category: 'モンスター素材', source: 'リオレウス（巣穴の狩猟）' },
