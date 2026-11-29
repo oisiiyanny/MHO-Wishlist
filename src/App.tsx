@@ -2711,6 +2711,11 @@ function App() {
     { label: '素材図鑑', page: 'material-catalog', done: catalogMaterials.filter((item) => materials.some((material) => material.name === item.name)).length, total: catalogMaterials.length },
   ]
   const pinnedEquipment = pinnedEquipmentIds.map((id) => equipment.find((item) => item.id === id)).filter((item): item is Equipment => Boolean(item))
+  const bestSetProgress = catalogBestSets.map((set) => {
+    const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
+    const done = pieceNames.filter((name) => equipment.some((equip) => equip.name === name)).length
+    return { set, done, total: pieceNames.length }
+  }).filter((entry) => entry.done > 0).sort((a, b) => b.done / b.total - a.done / a.total).slice(0, 5)
   const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter)
   const visibleBestSets = catalogBestSets.filter((set) => bestSetCharacter === 'すべて' || set.character === bestSetCharacter)
 
@@ -3350,6 +3355,20 @@ function App() {
           ))}
         </div>
       </section>
+      {bestSetProgress.length > 0 && (
+        <section className="panel best-progress-panel">
+          <div className="panel-heading"><div><p className="eyebrow">BEST SETS</p><h3>最強装備の進捗</h3></div></div>
+          <p className="catalog-note">ウィッシュリストに入っている最強装備の部位の割合です。上位5セットまで表示します。タップすると最強装備に移動します。</p>
+          <div className="completion-list">
+            {bestSetProgress.map((entry) => (
+              <article className="completion-row" key={entry.set.id} onClick={() => goToPage('best-equipment')} role="button" tabIndex={0}>
+                <div className="completion-info"><strong>{entry.set.name}</strong><small>{entry.done} / {entry.total} 件（{Math.round((entry.done / entry.total) * 100)}%）</small></div>
+                <div className="completion-bar"><div className="completion-fill" style={{ width: `${(entry.done / entry.total) * 100}%` }} /></div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       {pinnedEquipment.length > 0 && (
         <section className="panel pinned-panel">
           <div className="panel-heading"><div><p className="eyebrow">PINNED</p><h3>ピン留めした装備</h3></div></div>
