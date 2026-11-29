@@ -1610,6 +1610,43 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種毒妖鳥の甲殻Ⅵ', required: 4 }, { name: '融光種毒妖鳥の尻尾Ⅵ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種毒妖鳥の甲殻Ⅵ', required: 4 }, { name: '融光種毒妖鳥の尻尾Ⅵ', required: 4 }] },
   ] },
+  { id: 'catalog-langosta-arm', name: 'ランゴアームⅠ', type: '防具・腕', skill: '麻痺耐性 Lv1 / 回避強化 Lv1（R5〜、R9〜Lv2） / 洞察 Lv1（R7〜）', source: 'ランゴスタ（小型モンスター）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ランゴスタの甲殻', required: 1 }, { name: 'ランゴスタの羽', required: 1 }], upgrades: [
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ランゴスタの甲殻', required: 1 }, { name: 'ランゴスタの羽', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ランゴスタの甲殻', required: 1 }, { name: 'ランゴスタの羽', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ランゴスタの甲殻', required: 2 }, { name: 'ランゴスタの羽', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ランゴスタの甲殻', required: 2 }, { name: 'ランゴスタの羽', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ランゴスタの甲殻', required: 3 }, { name: 'ランゴスタの羽', required: 3 }] },
+    { label: 'R8（強化）', defense: '108', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ランゴスタの甲殻', required: 3 }, { name: 'ランゴスタの羽', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ランゴスタの甲殻', required: 3 }, { name: 'ランゴスタの羽', required: 3 }] },
+    { label: 'R10（強化）', defense: '134', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ランゴスタの甲殻', required: 3 }, { name: 'ランゴスタの羽', required: 3 }] },
+    { label: 'R11（強化）', defense: '148', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ランゴスタの甲殻', required: 4 }, { name: 'ランゴスタの羽', required: 4 }] },
+    { label: 'R12（強化）', defense: '161', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ランゴスタの甲殻', required: 4 }, { name: 'ランゴスタの羽', required: 4 }] },
+    { label: 'R13（強化）', defense: '175', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'ランゴスタの甲殻', required: 4 }, { name: 'ランゴスタの羽', required: 4 }] },
+    { label: 'R14（強化）', defense: '188', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'ランゴスタの甲殻', required: 4 }, { name: 'ランゴスタの羽', required: 4 }] },
+  ] },
+  { id: 'catalog-leather-pants', name: 'レザーパンツⅠ', type: '防具・脚', skill: '防御力DOWN耐性 Lv1 / 一撃貫通 Lv1（R5〜、R9〜Lv2） / 弾導強化 Lv1（R7〜）', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
+    { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '鉄鉱石', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '鉄鉱石', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
+    { label: 'R8（強化）', defense: '108', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
+    { label: 'R10（強化）', defense: '134', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
+    { label: 'R11（強化）', defense: '148', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R12（強化）', defense: '161', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R13（強化）', defense: '175', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R14（強化）', defense: '188', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+  ] },
+  { id: 'catalog-giena-arm', name: 'ギエナアームⅢ', type: '防具・腕', skill: '氷属性ダメージUP Lv1（R10〜Lv2） / 弱点攻撃 Lv1 / 加護 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅳ', required: 3 }, { name: 'レイギエナの爪Ⅳ', required: 3 }, { name: 'レイギエナの翼膜Ⅳ', required: 3 }, { name: 'レイギエナの逆鱗Ⅳ', required: 3 }] },
+    { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'レイギエナの鱗Ⅳ', required: 4 }, { name: 'レイギエナの爪Ⅳ', required: 4 }, { name: 'レイギエナの翼膜Ⅳ', required: 4 }, { name: 'レイギエナの逆鱗Ⅳ', required: 4 }] },
+    { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'レイギエナの鱗Ⅴ', required: 4 }, { name: 'レイギエナの爪Ⅴ', required: 4 }, { name: 'レイギエナの翼膜Ⅴ', required: 4 }, { name: 'レイギエナの逆鱗Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'レイギエナの鱗Ⅴ', required: 4 }, { name: 'レイギエナの爪Ⅴ', required: 4 }, { name: 'レイギエナの翼膜Ⅴ', required: 4 }, { name: 'レイギエナの逆鱗Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'レイギエナの鱗Ⅵ', required: 4 }, { name: 'レイギエナの爪Ⅵ', required: 4 }, { name: 'レイギエナの翼膜Ⅵ', required: 4 }, { name: 'レイギエナの逆鱗Ⅵ', required: 4 }] },
+  ] },
 ]
 
 type CatalogMaterialInfo = { id: string; name: string; category: '狩魂玉' | 'モンスター素材' | '採取素材'; source: string }
@@ -2251,6 +2288,17 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-jyuratodus-shell-5', name: 'ジュラトドスの甲殻Ⅴ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
   { id: 'catalog-mat-jyuratodus-shell-6', name: 'ジュラトドスの甲殻Ⅵ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
 
+  { id: 'catalog-mat-langosta-shell', name: 'ランゴスタの甲殻', category: 'モンスター素材', source: 'ランゴスタ（小型モンスター）' },
+  { id: 'catalog-mat-langosta-wing', name: 'ランゴスタの羽', category: 'モンスター素材', source: 'ランゴスタ（小型モンスター）' },
+  { id: 'catalog-mat-legiana-scale-4', name: 'レイギエナの鱗Ⅳ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-plate-4', name: 'レイギエナの逆鱗Ⅳ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-membrane-4', name: 'レイギエナの翼膜Ⅳ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-scale-5', name: 'レイギエナの鱗Ⅴ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-plate-5', name: 'レイギエナの逆鱗Ⅴ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-membrane-5', name: 'レイギエナの翼膜Ⅴ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-scale-6', name: 'レイギエナの鱗Ⅵ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-plate-6', name: 'レイギエナの逆鱗Ⅵ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-membrane-6', name: 'レイギエナの翼膜Ⅵ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
 ]
 
 type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string; image: string; radiantImage?: string }
@@ -2475,7 +2523,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '839', element: '龍 419', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'マカライト鉱石', required: 4 }, { name: '大地の結晶', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '967', element: '龍 484', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'マカライト鉱石', required: 4 }, { name: '大地の結晶', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-blood-kusarigama', name: '血吸いの鎖鎌Ⅲ', weaponType: '双剣', feature: '火属性の双剣。ラヤの最強装備に使う。R7は無属性で、R8から火属性がつく。', attack: 261, element: '—', crit: '3.9%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 1 }, { name: '惨爪竜の鱗Ⅲ', required: 2 }, { name: '惨爪竜の硬筋Ⅲ', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-blood-kusarigama', name: '血吸いの鎖鎌Ⅲ', weaponType: '双剣', feature: '火属性の双剣。ラヤの最強装備に使う。R7は無属性で、R8から火属性がつく。', attack: 261, element: '—', crit: '3.9%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '惨爪竜の鱗Ⅲ', required: 3 }, { name: '惨爪竜の硬筋Ⅲ', required: 3 }], upgrades: [
     { label: 'R8・Ⅲ（強化）', attack: '331', element: '火 165', crit: '4.2%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '惨爪竜の鱗Ⅲ', required: 3 }, { name: '惨爪竜の硬筋Ⅲ', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '410', element: '火 205', crit: '4.5%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '惨爪竜の鱗Ⅲ', required: 3 }, { name: '惨爪竜の硬筋Ⅲ', required: 3 }] },
     { label: 'R10・Ⅳ（強化）', attack: '498', element: '火 249', crit: '4.8%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '惨爪竜の鱗Ⅳ', required: 3 }, { name: '惨爪竜の硬筋Ⅳ', required: 3 }] },
@@ -2573,6 +2621,33 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅵ（強化）', attack: '839', element: '水 419', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ジュラトドスの鱗Ⅵ', required: 4 }, { name: 'ジュラトドスの甲殻Ⅵ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '967', element: '水 484', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ジュラトドスの鱗Ⅵ', required: 4 }, { name: 'ジュラトドスの甲殻Ⅵ', required: 4 }] },
   ], upgradeNote: 'R7からはウォーターバッシュに改名します。' },
+  { id: 'catalog-wpn-radiant-radobaan-slab', name: '融光種塊剣ラドバルクⅤ', weaponType: '大剣', feature: '龍属性の大剣。エンショウの最強装備に使う。', attack: 759, element: '龍 379', crit: '0%', rarity: 12, materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種骨鎚竜の甲殻Ⅴ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅴ', required: 4 }], upgrades: [
+    { label: 'R13・Ⅴ（強化）', attack: '884', element: '龍 442', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種骨鎚竜の甲殻Ⅴ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '1019', element: '龍 510', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種骨鎚竜の甲殻Ⅵ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅵ', required: 4 }] },
+  ], upgradeNote: '' },
+  { id: 'catalog-wpn-radiant-wyvern-blade-blood', name: '融光種飛竜刀【朱】Ⅴ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備に使う。', attack: 629, element: '火 315', crit: '2.5%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
+    { label: 'R12・Ⅴ（強化）', attack: '742', element: '火 371', crit: '2.7%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅴ（強化）', attack: '865', element: '火 432', crit: '2.9%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '997', element: '火 498', crit: '3%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅵ', required: 4 }] },
+  ], upgradeNote: '' },
+  { id: 'catalog-wpn-radiant-blood-kusarigama', name: '融光種血吸いの鎖鎌Ⅳ', weaponType: '双剣', feature: '龍属性の双剣。クレスの最強装備に使う。龍属性はR11から解放。', attack: 498, element: '—', crit: '4.8%', rarity: 10, materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種惨爪竜の鱗Ⅳ', required: 3 }, { name: '融光種惨爪竜の硬筋Ⅳ', required: 3 }], upgrades: [
+    { label: 'R11・Ⅳ（強化）', attack: '595', element: '龍 298', crit: '5.1%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種惨爪竜の鱗Ⅳ', required: 4 }, { name: '融光種惨爪竜の硬筋Ⅳ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '702', element: '龍 351', crit: '5.4%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種惨爪竜の鱗Ⅴ', required: 4 }, { name: '融光種惨爪竜の硬筋Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅴ（強化）', attack: '818', element: '龍 409', crit: '5.7%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種惨爪竜の鱗Ⅴ', required: 4 }, { name: '融光種惨爪竜の硬筋Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '944', element: '龍 472', crit: '6.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種惨爪竜の鱗Ⅵ', required: 4 }, { name: '融光種惨爪竜の硬筋Ⅵ', required: 4 }] },
+  ], upgradeNote: '' },
+  { id: 'catalog-wpn-radiant-jagras-assault', name: '融光種ジャグラスアサルトⅠ', weaponType: 'ヘビィボウガン', feature: '水属性のヘビィボウガン。ペペの最強装備に使う。', attack: 111, element: '水 55', crit: '0%', rarity: 4, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種賊竜の鱗Ⅰ', required: 1 }, { name: '融光種賊竜の皮Ⅰ', required: 1 }], upgrades: [
+    { label: 'R5・Ⅱ（強化）', attack: '154', element: '水 77', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種賊竜の鱗Ⅱ', required: 2 }, { name: '融光種賊竜の皮Ⅱ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '206', element: '水 103', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種賊竜の鱗Ⅱ', required: 2 }, { name: '融光種賊竜の皮Ⅱ', required: 2 }] },
+    { label: 'R7・Ⅲ（強化）', attack: '268', element: '水 134', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種賊竜の鱗Ⅲ', required: 3 }, { name: '融光種賊竜の皮Ⅲ', required: 3 }] },
+    { label: 'R8・Ⅲ（強化）', attack: '339', element: '水 170', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種賊竜の鱗Ⅲ', required: 3 }, { name: '融光種賊竜の皮Ⅲ', required: 3 }] },
+    { label: 'R9・Ⅳ（強化）', attack: '420', element: '水 210', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種賊竜の鱗Ⅳ', required: 3 }, { name: '融光種賊竜の皮Ⅳ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '510', element: '水 255', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種賊竜の鱗Ⅳ', required: 3 }, { name: '融光種賊竜の皮Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '610', element: '水 305', crit: '0%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種賊竜の鱗Ⅴ', required: 4 }, { name: '融光種賊竜の皮Ⅴ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '720', element: '水 360', crit: '0%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種賊竜の鱗Ⅴ', required: 4 }, { name: '融光種賊竜の皮Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '839', element: '水 419', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種賊竜の鱗Ⅵ', required: 4 }, { name: '融光種賊竜の皮Ⅵ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '967', element: '水 484', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種賊竜の鱗Ⅵ', required: 4 }, { name: '融光種賊竜の皮Ⅵ', required: 4 }] },
+  ], upgradeNote: 'R7からは融光種ジャグラスキャノンに改名します。' },
 ]
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
@@ -2583,19 +2658,19 @@ const catalogBestSets: CatalogBestSet[] = [
   { id: 'best-set-thunder', name: '主人公の最強装備・雷属性', character: '主人公', attribute: '雷属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-kagachi-boar' }, { kind: 'armor', catalogId: 'catalog-kadachi-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-rad-girros-coil' }, { kind: 'armor', catalogId: 'catalog-ingot-greaves' }] },
   { id: 'best-set-ice', name: '主人公の最強装備・氷属性', character: '主人公', attribute: '氷属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-rosettes' }, { kind: 'armor', catalogId: 'catalog-rad-giena-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-chainmail-belt' }, { kind: 'armor', catalogId: 'catalog-highmetal-greaves' }] },
   { id: 'best-set-dragon', name: '主人公の最強装備・龍属性', character: '主人公', attribute: '龍属性', setSkill: '黒角竜の堅壁 / 桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-ryukotsu-cannon' }, { kind: 'armor', catalogId: 'catalog-dianero-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-dianero-coil' }, { kind: 'armor', catalogId: 'catalog-bone-greaves' }] },
-  { id: 'best-set-enshou', name: 'エンショウの最強装備', character: 'エンショウ', attribute: '大剣', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-ryukotsu-greatsword' }, { kind: 'armor', catalogId: 'catalog-barroth-helm' }, { kind: 'armor', catalogId: 'catalog-diablos-mail' }, { kind: 'armor', catalogId: 'catalog-talos-arms' }, { kind: 'armor', catalogId: 'catalog-radobaan-coil' }, { kind: 'armor', catalogId: 'catalog-bone-greaves' }] },
-  { id: 'best-set-burikkusu', name: 'ブリックスの最強装備', character: 'ブリックス', attribute: '大剣', setSkill: '浮空竜の気迫', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-lightning-punish' }, { kind: 'armor', catalogId: 'catalog-kadachi-helm' }, { kind: 'armor', catalogId: 'catalog-lumu-mail' }, { kind: 'armor', catalogId: 'catalog-girros-vambrace' }, { kind: 'armor', catalogId: 'catalog-rad-girros-coil' }, { kind: 'armor', catalogId: 'catalog-lumu-greaves' }] },
-  { id: 'best-set-midori', name: 'ミドリの最強装備', character: 'ミドリ', attribute: '太刀', setSkill: '桜火竜の暴走', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-hiryu-katana' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-reus-arms' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-rad-reus-greaves' }] },
-  { id: 'best-set-ryuunosuke', name: 'リュウノスケの最強装備', character: 'リュウノスケ', attribute: '太刀', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-hiryu-katana' }, { kind: 'armor', catalogId: 'catalog-rathheart-helm' }, { kind: 'armor', catalogId: 'catalog-rathalos-mail' }, { kind: 'armor', catalogId: 'catalog-jagras-arm' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-rathheart-greaves' }] },
-  { id: 'best-set-kuresu', name: 'クレスの最強装備', character: 'クレス', attribute: '双剣', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-black-steel-dualblades' }, { kind: 'armor', catalogId: 'catalog-rad-girros-helm' }, { kind: 'armor', catalogId: 'catalog-diablos-mail' }, { kind: 'armor', catalogId: 'catalog-talos-arms' }, { kind: 'armor', catalogId: 'catalog-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-bone-greaves' }] },
-  { id: 'best-set-raya', name: 'ラヤの最強装備', character: 'ラヤ', attribute: '双剣', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-blood-kusarigama' }, { kind: 'armor', catalogId: 'catalog-rathheart-helm' }, { kind: 'armor', catalogId: 'catalog-rathalos-mail' }, { kind: 'armor', catalogId: 'catalog-rad-girros-arms' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-rad-kulu-greaves' }] },
-  { id: 'best-set-akenya', name: 'アケニアの最強装備', character: 'アケニア', attribute: 'ランス', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-black-steel-lance' }, { kind: 'armor', catalogId: 'catalog-alloy-helm' }, { kind: 'armor', catalogId: 'catalog-diablos-mail' }, { kind: 'armor', catalogId: 'catalog-talos-arms' }, { kind: 'armor', catalogId: 'catalog-ingot-coil' }, { kind: 'armor', catalogId: 'catalog-bone-greaves' }] },
-  { id: 'best-set-forio', name: 'フォリオの最強装備', character: 'フォリオ', attribute: 'ランス', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-horn' }, { kind: 'armor', catalogId: 'catalog-jyura-helm' }, { kind: 'armor', catalogId: 'catalog-tzitzi-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-diablos-coil' }, { kind: 'armor', catalogId: 'catalog-rad-barroth-greaves' }] },
-  { id: 'best-set-rodo', name: 'ロードの最強装備', character: 'ロード', attribute: 'ハンマー', setSkill: '骨鎚竜の鉄壁 / 鉱脈の静寂', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-bros-head' }, { kind: 'armor', catalogId: 'catalog-radobaan-helm' }, { kind: 'armor', catalogId: 'catalog-highmetal-mail' }, { kind: 'armor', catalogId: 'catalog-radobaan-arm' }, { kind: 'armor', catalogId: 'catalog-chainmail-belt' }, { kind: 'armor', catalogId: 'catalog-highmetal-greaves' }] },
-  { id: 'best-set-pepe', name: 'ペペの最強装備', character: 'ペペ', attribute: 'ヘビィボウガン', setSkill: '浮空竜の気流', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-assault' }, { kind: 'armor', catalogId: 'catalog-jyura-helm' }, { kind: 'armor', catalogId: 'catalog-tzitzi-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-rad-paolumu-coil' }, { kind: 'armor', catalogId: 'catalog-rad-paolumu-greaves' }] },
-  { id: 'best-set-ruka', name: 'ルカの最強装備', character: 'ルカ', attribute: '弓', setSkill: '毒妖鳥の縄張り', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-hirai-bow' }, { kind: 'armor', catalogId: 'catalog-kadachi-helm' }, { kind: 'armor', catalogId: 'catalog-rad-pukei-mail' }, { kind: 'armor', catalogId: 'catalog-girros-vambrace' }, { kind: 'armor', catalogId: 'catalog-rad-girros-coil' }, { kind: 'armor', catalogId: 'catalog-rad-pukei-greaves' }] },
-  { id: 'best-set-sutiria', name: 'スティリアの最強装備', character: 'スティリア', attribute: '弓', setSkill: '鉱脈の静寂', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-fernlike' }, { kind: 'armor', catalogId: 'catalog-pukei-helm' }, { kind: 'armor', catalogId: 'catalog-highmetal-mail' }, { kind: 'armor', catalogId: 'catalog-rad-kadachi-arms' }, { kind: 'armor', catalogId: 'catalog-chainmail-belt' }, { kind: 'armor', catalogId: 'catalog-highmetal-greaves' }] },
-  { id: 'best-set-madore', name: 'マドレの最強装備', character: 'マドレ', attribute: '弓', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-arrow' }, { kind: 'armor', catalogId: 'catalog-pukei-helm' }, { kind: 'armor', catalogId: 'catalog-tzitzi-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-tzitzi-coil' }, { kind: 'armor', catalogId: 'catalog-rad-pukei-greaves' }] },
+  { id: 'best-set-enshou', name: 'エンショウの最強装備', character: 'エンショウ', attribute: '大剣', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-radobaan-slab' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-radobaan-arm' }, { kind: 'armor', catalogId: 'catalog-rad-reus-coil' }, { kind: 'armor', catalogId: 'catalog-rad-anja-greaves' }] },
+  { id: 'best-set-burikkusu', name: 'ブリックスの最強装備', character: 'ブリックス', attribute: '大剣', setSkill: '浮空竜の気迫', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-lightning-punish' }, { kind: 'armor', catalogId: 'catalog-alloy-helm' }, { kind: 'armor', catalogId: 'catalog-lumu-mail' }, { kind: 'armor', catalogId: 'catalog-rad-anja-arms' }, { kind: 'armor', catalogId: 'catalog-rathalos-coil' }, { kind: 'armor', catalogId: 'catalog-lumu-greaves' }] },
+  { id: 'best-set-midori', name: 'ミドリの最強装備', character: 'ミドリ', attribute: '太刀', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-wyvern-blade-blood' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-langosta-arm' }, { kind: 'armor', catalogId: 'catalog-rad-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-rad-kadachi-greaves' }] },
+  { id: 'best-set-ryuunosuke', name: 'リュウノスケの最強装備', character: 'リュウノスケ', attribute: '太刀', setSkill: '桜火竜の暴走 / 角竜の踏み締め', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-wyvern-blade-blood' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-diablos-arm' }, { kind: 'armor', catalogId: 'catalog-rad-jagras-coil' }, { kind: 'armor', catalogId: 'catalog-diablos-greaves' }] },
+  { id: 'best-set-kuresu', name: 'クレスの最強装備', character: 'クレス', attribute: '双剣', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-blood-kusarigama' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-girros-arms' }, { kind: 'armor', catalogId: 'catalog-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-rad-kulu-greaves' }] },
+  { id: 'best-set-raya', name: 'ラヤの最強装備', character: 'ラヤ', attribute: '双剣', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-blood-kusarigama' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-girros-arms' }, { kind: 'armor', catalogId: 'catalog-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-rad-kulu-greaves' }] },
+  { id: 'best-set-akenya', name: 'アケニアの最強装備', character: 'アケニア', attribute: 'ランス', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-black-steel-lance' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-radobaan-arm' }, { kind: 'armor', catalogId: 'catalog-rad-reus-coil' }, { kind: 'armor', catalogId: 'catalog-rad-anja-greaves' }] },
+  { id: 'best-set-forio', name: 'フォリオの最強装備', character: 'フォリオ', attribute: 'ランス', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-horn' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-langosta-arm' }, { kind: 'armor', catalogId: 'catalog-rad-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-rad-kadachi-greaves' }] },
+  { id: 'best-set-rodo', name: 'ロードの最強装備', character: 'ロード', attribute: 'ハンマー', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-bros-head' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-radobaan-arm' }, { kind: 'armor', catalogId: 'catalog-rad-reus-coil' }, { kind: 'armor', catalogId: 'catalog-rad-anja-greaves' }] },
+  { id: 'best-set-pepe', name: 'ペペの最強装備', character: 'ペペ', attribute: 'ヘビィボウガン', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-jagras-assault' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-girros-arms' }, { kind: 'armor', catalogId: 'catalog-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-rad-kulu-greaves' }] },
+  { id: 'best-set-ruka', name: 'ルカの最強装備', character: 'ルカ', attribute: '弓', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-hirai-bow' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-tzitzi-arm' }, { kind: 'armor', catalogId: 'catalog-rad-tzitzi-coil' }, { kind: 'armor', catalogId: 'catalog-leather-pants' }] },
+  { id: 'best-set-sutiria', name: 'スティリアの最強装備', character: 'スティリア', attribute: '弓', setSkill: '惨爪竜の激動', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-fernlike' }, { kind: 'armor', catalogId: 'catalog-rad-giena-helm' }, { kind: 'armor', catalogId: 'catalog-rad-garon-mail' }, { kind: 'armor', catalogId: 'catalog-giena-arm' }, { kind: 'armor', catalogId: 'catalog-chainmail-belt' }, { kind: 'armor', catalogId: 'catalog-rad-garon-greaves' }] },
+  { id: 'best-set-madore', name: 'マドレの最強装備', character: 'マドレ', attribute: '弓', setSkill: '桜火竜の暴走', note: 'gamewithの「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-arrow' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-paolumu-arms' }, { kind: 'armor', catalogId: 'catalog-pukei-coil' }, { kind: 'armor', catalogId: 'catalog-rad-giena-greaves' }] },
   { id: 'best-set-protagonist-chargeblade', name: '主人公の最強装備・チャージアックス', character: '主人公', attribute: 'チャージアックス', setSkill: '', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-hates-undying-flame' }, { kind: 'armor', catalogId: 'catalog-rathheart-helm' }, { kind: 'armor', catalogId: 'catalog-rathalos-mail' }, { kind: 'armor', catalogId: 'catalog-highmetal-bracer' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-ruger-greaves' }] },
   { id: 'best-set-protagonist-heavybowgun', name: '主人公の最強装備・ヘビィボウガン', character: '主人公', attribute: 'ヘビィボウガン', setSkill: '桜火竜の暴走', note: 'game8の「最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-kagachi-boar' }, { kind: 'armor', catalogId: 'catalog-rad-barroth-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-rathheart-coil' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-greaves' }] },
 ]
@@ -2759,15 +2834,17 @@ function App() {
       })
     })
     let missingTotal = 0
+    let missingKinds = 0
     const topMaterials: string[] = []
     matched.forEach((material) => {
       const missing = Math.max(material.required - material.owned, 0)
       if (missing > 0) {
         missingTotal += missing
+        missingKinds += 1
         if (topMaterials.length < 3) topMaterials.push(`${material.name} あと${missing}個`)
       }
     })
-    return { monster, missingTotal, topMaterials }
+    return { monster, missingTotal, missingKinds, topMaterials }
   }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
   const fullyAddedBestSets = catalogBestSets.filter((set) => {
     const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
@@ -3320,6 +3397,17 @@ function App() {
     return canCraft(equip, materials)
   }
 
+  // 作成確認ダイアログ用：必要素材の合計個数と、所持数が足りている種類数・全種類数を返す。
+  function craftDialogInfo(equipmentId: string): { total: number; done: number; kinds: number } {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return { total: 0, done: 0, kinds: 0 }
+    return {
+      total: equip.requirements.reduce((sum, requirement) => sum + requirement.required, 0),
+      done: equip.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length,
+      kinds: equip.requirements.length,
+    }
+  }
+
   function canCancelCraft(equipmentId: string): boolean {
     const equip = equipment.find((e) => e.id === equipmentId)
     if (!equip) return false
@@ -3527,7 +3615,7 @@ function App() {
         <div className="dialog-overlay" onClick={cancelCraft}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>装備を作成しますか？</h3>
-            <p>{showConfirmDialog.equipmentName}を作成すると、必要素材を消費します。</p>
+            <p>{showConfirmDialog.equipmentName}を作成すると、必要素材（合計 {craftDialogInfo(showConfirmDialog.equipmentId).total}個）を消費します。作成すると進捗が {craftDialogInfo(showConfirmDialog.equipmentId).done}/{craftDialogInfo(showConfirmDialog.equipmentId).kinds}件 → 作成完了になります。</p>
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmCraft} disabled={!!creatingEquipment}>
                 {creatingEquipment ? '処理中...' : 'はい'}
@@ -3621,10 +3709,10 @@ function App() {
           <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター（不足が多い順・上位5体）</h3></div></div>
           <p className="catalog-note">不足している素材を多く落とすモンスターです。討伐して素材を集めましょう。</p>
           <div className="hunt-list">
-            {nextHuntMonsters.map(({ monster, missingTotal, topMaterials }) => (
+            {nextHuntMonsters.map(({ monster, missingTotal, missingKinds, topMaterials }) => (
               <article className="hunt-row" key={monster.id} onClick={() => jumpToMonster(monster.name)} role="button" tabIndex={0}>
                 <div><strong>{monster.name}</strong><small>{topMaterials.join('、')}</small>{(huntCounts[monster.id] ?? 0) > 0 && <small>討伐 {huntCounts[monster.id]}回</small>}</div>
-                <span className="hunt-total">不足 {missingTotal} 個</span><button type="button" className="link-button" onClick={(event) => { event.stopPropagation(); requestHunt(monster.id) }}>討伐</button>
+                <span className="hunt-total">不足 {missingTotal} 個（{missingKinds}種類）</span><button type="button" className="link-button" onClick={(event) => { event.stopPropagation(); requestHunt(monster.id) }}>討伐する</button>
               </article>
             ))}
           </div>
@@ -3695,7 +3783,7 @@ function App() {
                     </>
                   )}
                   <div className="requirements">
-                    必要素材:
+                    必要素材{item.requirements.length > 0 ? `（${item.requirements.length}種）` : '' }:
                     {item.requirements.length === 0 ? (
                       <span className="requirement-empty">未設定</span>
                     ) : (
@@ -3740,7 +3828,7 @@ function App() {
                     disabled={creatingEquipment === item.id}
                     aria-label={`${item.name}を作成`}
                   >
-                    {creatingEquipment === item.id ? '処理中...' : '✓ 作成'}
+                    {creatingEquipment === item.id ? '処理中...' : '✓ 作成する'}
                   </button>
                 )}
                 {canCancelCraft(item.id) && (
@@ -3771,7 +3859,7 @@ function App() {
                     <button type="button" onClick={() => setEditingMaterial(null)}>キャンセル</button>
                   </form>
                 ) : (
-                  <><div><button type="button" className="link-button" onClick={() => jumpToMaterial(item.name)}><strong>{item.name}</strong></button>{materialCategoryOf(item.name) && <small>{materialCategoryOf(item.name)}</small>}<small>所持 <button type="button" className="step-button" aria-label={`${item.name}の所持数を1減らす`} onClick={() => updateMaterialOwned(item.id, item.owned - 1)}>−</button><input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={ownedDraft[item.id] ?? String(item.owned)} onChange={(event) => handleOwnedInputChange(item.id, event.target.value)} onBlur={() => handleOwnedInputBlur(item.id)} /><button type="button" className="step-button" aria-label={`${item.name}の所持数を1増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 1)}>＋</button>{item.owned < item.required && <button type="button" className="link-button" onClick={() => updateMaterialOwned(item.id, item.required)}>最大</button>}{item.owned > 0 && <button type="button" className="link-button" onClick={() => updateMaterialOwned(item.id, 0)}>0</button>} / 必要 {item.required}</small>{equipmentUsingMaterial(item.name).length > 0 && <small>使われる装備 {equipmentUsingMaterial(item.name).length}件</small>}</div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
+                  <><div><button type="button" className="link-button" onClick={() => jumpToMaterial(item.name)}><strong>{item.name}</strong></button>{materialCategoryOf(item.name) && <small>{materialCategoryOf(item.name)}</small>}<small>所持 {item.owned > 0 && <button type="button" className="link-button" aria-label={`${item.name}の所持数を10減らす`} onClick={() => updateMaterialOwned(item.id, item.owned - 10)}>−10</button>}<button type="button" className="step-button" aria-label={`${item.name}の所持数を1減らす`} onClick={() => updateMaterialOwned(item.id, item.owned - 1)}>−</button><input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={ownedDraft[item.id] ?? String(item.owned)} onChange={(event) => handleOwnedInputChange(item.id, event.target.value)} onBlur={() => handleOwnedInputBlur(item.id)} /><button type="button" className="step-button" aria-label={`${item.name}の所持数を1増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 1)}>＋</button><button type="button" className="link-button" aria-label={`${item.name}の所持数を10増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 10)}>＋10</button><button type="button" className="link-button" aria-label={`${item.name}の所持数を100増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 100)}>＋100</button>{item.owned < item.required && <button type="button" className="link-button" onClick={() => updateMaterialOwned(item.id, item.required)}>最大</button>}{item.owned > 0 && <button type="button" className="link-button" onClick={() => updateMaterialOwned(item.id, 0)}>0</button>} / 必要 {item.required}</small>{equipmentUsingMaterial(item.name).length > 0 && <small>使われる装備 {equipmentUsingMaterial(item.name).length}件</small>}</div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>)}
       {page === 'equipment-sets' && (<section className="panel catalog-panel" id="equipment-sets">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
@@ -4085,7 +4173,7 @@ function App() {
       </section>)}
       {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{visibleBestSets.length} セット</span></div>
-        <p className="catalog-note">game8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。</p>
+        <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。</p>
         <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option></select></label><span>{visibleBestSets.length} 件表示</span></div>
         <div className="catalog-list">
           {visibleBestSets.map((set) => {
