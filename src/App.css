@@ -525,3 +525,25 @@
 .character-grid-images:has(> :nth-child(2)) .character-grid-image { width: 48px; height: 58px; }
 .character-grid-all { display: flex; align-items: center; justify-content: center; width: 64px; height: 78px; border-radius: 8px; background: #241f18; border: 1px solid #B8862E; color: #E8B84B; font-size: 28px; }
 .character-grid-name { text-align: center; line-height: 1.4; }
+
+.missing-materials {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.missing-materials summary {
+  cursor: pointer;
+  color: #f0bb56;
+}
+
+.missing-materials .requirements {
+  margin-top: 6px;
+}
+
+.nergigante-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 18px; padding: 22px 28px; border: 1px solid #6b5426; border-radius: 9px; background: radial-gradient(circle at 85% 30%, rgba(179, 120, 31, .30), transparent 25%), linear-gradient(115deg, #3a2c12, #241d10 60%, #2b2418); box-shadow: inset 0 0 0 1px rgba(232, 184, 75, .16), 0 12px 40px rgba(0, 0, 0, .45); }
+.nergigante-banner h3 { color: #fff6e5; margin: 8px 0 6px; font-size: clamp(20px, 2.5vw, 28px); line-height: 1.3; letter-spacing: .04em; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 700; }
+.nergigante-banner p { color: #c2b7a3; font-size: 14px; margin: 0; }
+.nergigante-banner .eyebrow { display: inline-block; padding-bottom: 8px; border-bottom: 2px solid #D9A83F; }
+.nergigante-emblem { color: #F6CE6B; font-size: 64px; opacity: .8; text-shadow: 0 0 24px rgba(245, 189, 82, .35); }
+@media (max-width: 700px) { .nergigante-banner { padding: 18px 20px; }.nergigante-emblem { font-size: 44px; } }
+@media (max-width: 390px) { .nergigante-emblem { display: none; } }
