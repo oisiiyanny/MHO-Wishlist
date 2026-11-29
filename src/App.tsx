@@ -118,7 +118,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'クルルヤックの鱗Ⅲ', required: 3 }, { name: 'クルルヤックの嘴Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'クルルヤックの鱗Ⅳ', required: 3 }, { name: 'クルルヤックの嘴Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-kulu-mail', name: 'クルルメイルⅠ', type: '防具・胴', skill: '弱点特効 Lv1', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-kulu-mail', name: 'クルルメイルⅠ', type: '防具・胴', skill: '弱点攻撃 Lv1', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの皮Ⅰ', required: 1 }] },
@@ -586,17 +586,17 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の甲殻Ⅲ', required: 3 }, { name: '火竜の鱗Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-rathalos-arm', name: 'レウスアームⅡ', type: '防具・腕', skill: '火耐性 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の翼膜Ⅱ', required: 2 }, { name: '火竜の逆鱗Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rathalos-arm', name: 'レウスアームⅡ', type: '防具・腕', skill: '威嚇 Lv1 / 火耐性 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の翼膜Ⅱ', required: 2 }, { name: '火竜の逆鱗Ⅱ', required: 2 }], upgrades: [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の鱗Ⅱ', required: 3 }, { name: '火竜の翼膜Ⅱ', required: 3 }, { name: '火竜の逆鱗Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の翼膜Ⅲ', required: 3 }, { name: '火竜の逆鱗Ⅲ', required: 3 }, { name: '火竜の鱗Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の翼膜Ⅲ', required: 3 }, { name: '火竜の逆鱗Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-rathalos-coil', name: 'レウスコイルⅡ', type: '防具・腰', skill: '弱点特効 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の翼膜Ⅱ', required: 2 }, { name: '火竜の尻尾Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rathalos-coil', name: 'レウスコイルⅡ', type: '防具・腰', skill: '破砕 Lv1 / 弱点攻撃 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の翼膜Ⅱ', required: 2 }, { name: '火竜の尻尾Ⅱ', required: 2 }], upgrades: [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の鱗Ⅱ', required: 3 }, { name: '火竜の翼膜Ⅱ', required: 3 }, { name: '火竜の尻尾Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の翼膜Ⅲ', required: 3 }, { name: '火竜の尻尾Ⅲ', required: 3 }, { name: '火竜の鱗Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の翼膜Ⅲ', required: 3 }, { name: '火竜の尻尾Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-rathalos-greaves', name: 'レウスグリーヴⅡ', type: '防具・脚', skill: '火耐性 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rathalos-greaves', name: 'レウスグリーヴⅡ', type: '防具・脚', skill: '火耐性 Lv1 / 破砕 Lv1', source: 'リオレウス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の甲殻Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
@@ -631,10 +631,10 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-legiana-helm', name: 'レイギエナヘルムⅢ', type: '防具・頭', skill: '氷耐性 Lv2 / 加護 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-legiana-mail', name: 'レイギエナメイルⅢ', type: '防具・胴', skill: '弱点特効 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-legiana-mail', name: 'レイギエナメイルⅢ', type: '防具・胴', skill: '弱点攻撃 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', type: '防具・腕', skill: '弱点特効 Lv1 / 加護 Lv1 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', type: '防具・腕', skill: '弱点攻撃 Lv1 / 加護 Lv1 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }] },
   ] },
   { id: 'catalog-legiana-coil', name: 'レイギエナコイルⅢ', type: '防具・腰', skill: '加護 Lv2 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
@@ -660,7 +660,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }, { name: 'オドガロンの尻尾Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }, { name: 'オドガロンの尻尾Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-odogaron-greaves', name: 'ガロングリーヴⅢ', type: '防具・脚', skill: '弱点特効 Lv1 / 復活 Lv1', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-odogaron-greaves', name: 'ガロングリーヴⅢ', type: '防具・脚', skill: '弱点攻撃 Lv1 / 復活 Lv1', source: 'オドガロン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }], upgrades: [
     { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'オドガロンの腱Ⅲ', required: 3 }] },
   ] },
@@ -1007,14 +1007,14 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種土砂竜の甲殻Ⅴ', required: 4 }, { name: '融光種土砂竜の背甲Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種土砂竜の甲殻Ⅵ', required: 4 }, { name: '融光種土砂竜の背甲Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-paolumu-coil', name: '融光種ウルムーコイルⅣ', type: '防具・腰', skill: '滞空 Lv3 / アイテム専門家 Lv1', source: '融光種パオウルムー（入手方法未確認）', materials: [{ name: '狩魂玉Ⅳ', required: 1 }, { name: '融光種浮空竜の毛皮Ⅳ', required: 3 }], upgrades: [
+  { id: 'catalog-rad-paolumu-coil', name: '融光種ウルムーコイルⅣ', type: '防具・腰', skill: '滞空 Lv3 / アイテム専門家 Lv1', source: '融光種パオウルムー（入手方法未確認）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の毛皮Ⅳ', required: 3 }], upgrades: [
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の毛皮Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種浮空竜の毛皮Ⅳ', required: 4 }] },
     { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種浮空竜の毛皮Ⅴ', required: 4 }] },
     { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種浮空竜の毛皮Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種浮空竜の毛皮Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-paolumu-greaves', name: '融光種ウルムーグリーヴⅣ', type: '防具・脚', skill: '滞空 Lv2 / 融光感知 Lv1 / 加護 Lv1', source: '融光種パオウルムー（入手方法未確認）', materials: [{ name: '狩魂玉Ⅳ', required: 1 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 3 }], upgrades: [
+  { id: 'catalog-rad-paolumu-greaves', name: '融光種ウルムーグリーヴⅣ', type: '防具・脚', skill: '滞空 Lv2 / 融光感知 Lv1 / 加護 Lv1', source: '融光種パオウルムー（入手方法未確認）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の鱗Ⅳ', required: 3 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 3 }], upgrades: [
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の鱗Ⅳ', required: 3 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種浮空竜の鱗Ⅳ', required: 4 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 4 }] },
     { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種浮空竜の鱗Ⅴ', required: 4 }, { name: '融光種ゴム質の甲殻Ⅴ', required: 4 }] },
@@ -3389,7 +3389,7 @@ function App() {
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
         <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。スキル名で検索すると、全部位からそのスキルを持つ装備を探せます。各装備の「比べる」を押すと、2つまで選んで並べて比べられます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
-        <div className="list-tools"><label>⌕ <input aria-label="スキルで検索" value={catalogSkillQuery} onChange={(event) => setCatalogSkillQuery(event.target.value)} placeholder="スキル名で検索（例：弱点特効）" /></label><span>スキルで探すと全部位から表示します</span></div>
+        <div className="list-tools"><label>⌕ <input aria-label="スキルで検索" value={catalogSkillQuery} onChange={(event) => setCatalogSkillQuery(event.target.value)} placeholder="スキル名で検索（例：弱点攻撃）" /></label><span>スキルで探すと全部位から表示します</span></div>
         <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part}（{count}）</button>))}</div>
         {compareIds.length > 0 && (
           <div className="compare-panel">
