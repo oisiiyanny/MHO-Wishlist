@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'MHO Wishlist',
         short_name: 'MHO Wishlist',
         description: 'モンスターハンターアウトランダーズの装備・素材・ウィッシュリスト管理',
-        theme_color: '#171510',
-        background_color: '#171510',
+        theme_color: '#0e120f',
+        background_color: '#0e120f',
         display: 'standalone',
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
