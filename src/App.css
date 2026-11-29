@@ -493,3 +493,13 @@
 .panel-action:hover { background: linear-gradient(135deg, #F9DC8A, #E8B84B); }
 .monster-image.radiant { border-color: #37B8B2; box-shadow: 0 0 14px rgba(111, 227, 220, .28); }
 .filter-buttons button.radiant-selected { color: #6FE3DC; border-color: #37B8B2; background: rgba(111, 227, 220, .12); }
+
+/* 最強装備ページのキャラクター画像グリッド (3列・タップで絞り込み) */
+.character-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.character-grid-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; background: #241f18; border: 1px solid #3a332a; border-radius: 10px; cursor: pointer; color: #e9e1d2; font-size: 12px; font-family: inherit; }
+.character-grid-cell.selected { border-color: #E8B84B; box-shadow: 0 0 0 1px #E8B84B, 0 0 12px rgba(232, 184, 75, .35); background: rgba(232, 184, 75, .12); }
+.character-grid-images { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 78px; }
+.character-grid-image { width: 64px; height: 78px; object-fit: cover; border-radius: 8px; background: #241f18; border: 1px solid #B8862E; box-shadow: 0 0 10px rgba(232, 184, 75, .18); flex-shrink: 0; }
+.character-grid-images:has(> :nth-child(2)) .character-grid-image { width: 48px; height: 58px; }
+.character-grid-all { display: flex; align-items: center; justify-content: center; width: 64px; height: 78px; border-radius: 8px; background: #241f18; border: 1px solid #B8862E; color: #E8B84B; font-size: 28px; }
+.character-grid-name { text-align: center; line-height: 1.4; }
