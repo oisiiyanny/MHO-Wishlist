@@ -2653,7 +2653,7 @@ function App() {
   const [showMaterialForm, setShowMaterialForm] = useState(false)
   const [equipmentQuery, setEquipmentQuery] = useState('')
   const [materialQuery, setMaterialQuery] = useState('')
-  const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete'>('all')
+  const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('all')
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
   const [actionMessage, setActionMessage] = useState<string | null>(null)
@@ -2663,7 +2663,10 @@ function App() {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
   const [authError, setAuthError] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const [showHuntDialog, setShowHuntDialog] = useState<{ monsterId: string; monsterName: string; materials: string[] } | null>(null)
+  const [showZeroRequiredDialog, setShowZeroRequiredDialog] = useState(false)
+  const [showDeleteSetDialog, setShowDeleteSetDialog] = useState<{ setId: string; setName: string; memberCount: number } | null>(null)
   const autoSaveReadyRef = useRef(false)
   const authUserEmailRef = useRef<string | null>(null)
   const firstAutoSaveRunRef = useRef(true)
@@ -2673,19 +2676,31 @@ function App() {
   const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [editingEquipment, setEditingEquipment] = useState<{ id: string; name: string; type: string } | null>(null)
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
+  const [ownedDraft, setOwnedDraft] = useState<Record<string, string>>({})
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogSkillQuery, setCatalogSkillQuery] = useState('')
+  const [catalogOnlyNotAdded, setCatalogOnlyNotAdded] = useState(false)
+  const [catalogSort, setCatalogSort] = useState<'none' | 'nameAsc'>('none')
   const [compareIds, setCompareIds] = useState<string[]>([])
   const [compareWeaponIds, setCompareWeaponIds] = useState<string[]>([])
-  const [catalogFilter, setCatalogFilter] = useState<'頭' | '胴' | '腕' | '腰' | '脚'>('頭')
+  const [catalogFilter, setCatalogFilter] = useState<'all' | '頭' | '胴' | '腕' | '腰' | '脚'>('頭')
   const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
+  const [materialCatalogSort, setMaterialCatalogSort] = useState<'none' | 'nameAsc'>('none')
+  const [materialCatalogOnlyNotRegistered, setMaterialCatalogOnlyNotRegistered] = useState(false)
   const [monsterCatalogQuery, setMonsterCatalogQuery] = useState('')
   const [monsterCatalogFilter, setMonsterCatalogFilter] = useState<'all' | '鳥竜種' | '牙竜種' | '獣竜種' | '飛竜種' | '魚竜種' | '古龍種'>('all')
   const [monsterFormFilter, setMonsterFormFilter] = useState<'all' | 'normal' | 'radiant'>('all')
   const [monsterWeaknessFilter, setMonsterWeaknessFilter] = useState<'all' | '火' | '水' | '雷' | '氷' | '龍'>('all')
   const [weaponCatalogQuery, setWeaponCatalogQuery] = useState('')
   const [weaponCatalogFilter, setWeaponCatalogFilter] = useState<'all' | '大剣' | '太刀' | '双剣' | 'ハンマー' | 'ランス' | 'チャージアックス' | 'ヘビィボウガン' | '弓'>('all')
+  const [weaponCatalogOnlyNotAdded, setWeaponCatalogOnlyNotAdded] = useState(false)
+  const [weaponCatalogSort, setWeaponCatalogSort] = useState<'none' | 'attack' | 'crit'>('none')
+  const [equipmentSort, setEquipmentSort] = useState<'none' | 'progressAsc' | 'progressDesc'>('none')
+  const [materialSort, setMaterialSort] = useState<'none' | 'missing' | 'required'>('none')
+  const [monsterSort, setMonsterSort] = useState<'none' | 'huntsDesc' | 'huntsAsc'>('none')
+  const [monsterOnlyHasEquipment, setMonsterOnlyHasEquipment] = useState(false)
+  const [weaponCatalogOnlyCritChanges, setWeaponCatalogOnlyCritChanges] = useState(false)
   const [bestSetCharacter, setBestSetCharacter] = useState('すべて')
   const backupInputRef = useRef<HTMLInputElement>(null)
 
@@ -2711,13 +2726,31 @@ function App() {
 
   const completedCount = equipment.filter((item) => item.progress === 100).length
   const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
+  const totalOwnedMaterials = materials.reduce((sum, item) => sum + item.owned, 0)
+  const totalRequiredMaterials = materials.reduce((sum, item) => sum + item.required, 0)
   const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
-  const visibleEquipment = equipment.filter((item) => `${item.name} ${item.type}`.toLowerCase().includes(equipmentQuery.toLowerCase().trim())).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100))
-  const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
-  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.skill.toLowerCase().includes(catalogSkillQuery.toLowerCase().trim())).filter((item) => catalogSkillQuery.trim() !== '' || item.type.endsWith(catalogFilter))
-  const catalogPartCounts = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).length }))
-  const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
-  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).filter((item) => monsterWeaknessFilter === 'all' || item.weakness.includes(monsterWeaknessFilter)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image }))
+  const totalMissingMaterials = materials.reduce((sum, item) => sum + Math.max(item.required - item.owned, 0), 0)
+  const totalMissingKinds = materials.filter((item) => item.owned < item.required).length
+  const totalHuntCount = Object.values(huntCounts).reduce((sum, count) => sum + count, 0)
+  const visibleEquipment = equipment.filter((item) => {
+    const query = equipmentQuery.toLowerCase().trim()
+    if (`${item.name} ${item.type}`.toLowerCase().includes(query)) return true
+    const catalogItem = catalogEquipment.find((entry) => entry.name === item.name)
+    return catalogItem !== undefined && catalogItem.skill.toLowerCase().includes(query)
+  }).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'pinned' ? pinnedEquipmentIds.includes(item.id) : equipmentFilter === 'craftable' ? canCraftEquipment(item.id) : equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100)).sort((a, b) => equipmentSort === 'progressAsc' ? a.progress - b.progress : equipmentSort === 'progressDesc' ? b.progress - a.progress : 0)
+  const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required)).sort((a, b) => materialSort === 'missing' ? Math.max(b.required - b.owned, 0) - Math.max(a.required - a.owned, 0) : materialSort === 'required' ? b.required - a.required : 0)
+  const zeroRequiredMaterials = materials.filter((item) => item.required === 0)
+  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.skill.toLowerCase().includes(catalogSkillQuery.toLowerCase().trim())).filter((item) => catalogSkillQuery.trim() !== '' || catalogFilter === 'all' || item.type.endsWith(catalogFilter)).filter((item) => !catalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).sort((a, b) => catalogSort === 'nameAsc' ? a.name.localeCompare(b.name, 'ja') : 0)
+  const catalogPartCounts = [{ part: 'all' as const, count: catalogEquipment.filter((item) => !catalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).length }, ...(['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).filter((item) => !catalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).length }))]
+  const catalogNotAddedCount = catalogEquipment.filter((item) => !equipment.some((equip) => equip.name === item.name)).length
+  const weaponTypeCounts = (['大剣', '太刀', '双剣', 'ハンマー', 'ランス', 'チャージアックス', 'ヘビィボウガン', '弓'] as const).map((type) => ({ type, count: catalogWeapons.filter((item) => item.weaponType === type).length }))
+  const weaponCatalogNotAddedCount = catalogWeapons.filter((item) => !equipment.some((equip) => equip.name === item.name)).length
+  const weaponCatalogCritChangesCount = catalogWeapons.filter((item) => item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit).length
+  const materialCategoryCounts = (['狩魂玉', 'モンスター素材', '採取素材'] as const).map((category) => ({ category, count: catalogMaterials.filter((item) => item.category === category).length }))
+  const materialCatalogNotRegisteredCount = catalogMaterials.filter((item) => !materials.some((material) => material.name === item.name)).length
+  const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter).filter((item) => !materialCatalogOnlyNotRegistered || !materials.some((material) => material.name === item.name)).sort((a, b) => materialCatalogSort === 'nameAsc' ? a.name.localeCompare(b.name, 'ja') : 0)
+  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).filter((item) => monsterWeaknessFilter === 'all' || item.weakness.includes(monsterWeaknessFilter)).filter((item) => !monsterOnlyHasEquipment || monsterHasEquipment(item.name)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image })).sort((a, b) => monsterSort === 'huntsDesc' ? (huntCounts[b.id] ?? 0) - (huntCounts[a.id] ?? 0) : monsterSort === 'huntsAsc' ? (huntCounts[a.id] ?? 0) - (huntCounts[b.id] ?? 0) : 0)
+  const monsterHasEquipmentCount = catalogMonsters.filter((item) => monsterHasEquipment(item.name)).length
   const nextHuntMonsters = catalogMonsters.map((monster) => {
     const matched = new Map<string, Material>()
     monster.materials.forEach((dropName) => {
@@ -2735,20 +2768,28 @@ function App() {
       }
     })
     return { monster, missingTotal, topMaterials }
-  }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 3)
+  }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
+  const fullyAddedBestSets = catalogBestSets.filter((set) => {
+    const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
+    return pieceNames.length > 0 && pieceNames.every((name) => equipment.some((equip) => equip.name === name))
+  }).length
   const catalogCompletion: { label: string; page: Page; done: number; total: number }[] = [
     { label: '装備図鑑', page: 'catalog', done: catalogEquipment.filter((item) => equipment.some((equip) => equip.name === item.name)).length, total: catalogEquipment.length },
     { label: '武器図鑑', page: 'weapon-catalog', done: catalogWeapons.filter((item) => equipment.some((equip) => equip.name === item.name)).length, total: catalogWeapons.length },
     { label: '素材図鑑', page: 'material-catalog', done: catalogMaterials.filter((item) => materials.some((material) => material.name === item.name)).length, total: catalogMaterials.length },
+    { label: '最強装備', page: 'best-equipment', done: fullyAddedBestSets, total: catalogBestSets.length },
   ]
   const pinnedEquipment = pinnedEquipmentIds.map((id) => equipment.find((item) => item.id === id)).filter((item): item is Equipment => Boolean(item))
-  const bestSetProgress = catalogBestSets.map((set) => {
+  const bestSetProgressAll = catalogBestSets.map((set) => {
     const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
     const done = pieceNames.filter((name) => equipment.some((equip) => equip.name === name)).length
-    return { set, done, total: pieceNames.length }
-  }).filter((entry) => entry.done > 0).sort((a, b) => b.done / b.total - a.done / a.total).slice(0, 5)
-  const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter)
+    const crafted = pieceNames.filter((name) => equipment.some((equip) => equip.name === name && equip.progress === 100)).length
+    return { set, done, total: pieceNames.length, crafted }
+  }).filter((entry) => entry.done > 0).sort((a, b) => b.done / b.total - a.done / a.total)
+  const bestSetProgress = bestSetProgressAll.slice(0, 5)
+  const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter).filter((item) => !weaponCatalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).filter((item) => !weaponCatalogOnlyCritChanges || (item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit)).sort((a, b) => weaponCatalogSort === 'attack' ? b.attack - a.attack : weaponCatalogSort === 'crit' ? Number(b.crit.replace('%', '')) - Number(a.crit.replace('%', '')) : 0)
   const visibleBestSets = catalogBestSets.filter((set) => bestSetCharacter === 'すべて' || set.character === bestSetCharacter)
+  const bestSetCharacterCount = (character: string) => character === 'すべて' ? catalogBestSets.length : catalogBestSets.filter((set) => set.character === character).length
 
   function addEquipment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -2782,6 +2823,20 @@ function App() {
     setMaterials((items) => items.map((item) => item.id === id ? { ...item, owned: Math.max(owned, 0) } : item))
   }
 
+  // 所持数の直接入力：空欄や数字でない入力は確定せず、フォーカスが外れたら元の値に戻る
+  function handleOwnedInputChange(id: string, raw: string) {
+    if (raw === '' || Number.isNaN(Number(raw))) {
+      setOwnedDraft((prev) => ({ ...prev, [id]: raw }))
+      return
+    }
+    setOwnedDraft((prev) => { const next = { ...prev }; delete next[id]; return next })
+    updateMaterialOwned(id, Number(raw))
+  }
+
+  function handleOwnedInputBlur(id: string) {
+    setOwnedDraft((prev) => { const next = { ...prev }; delete next[id]; return next })
+  }
+
   function togglePin(id: string) {
     setPinnedEquipmentIds((ids) => ids.includes(id) ? ids.filter((pinnedId) => pinnedId !== id) : [...ids, id])
   }
@@ -2791,6 +2846,13 @@ function App() {
     setPinnedEquipmentIds((ids) => ids.filter((pinnedId) => pinnedId !== id))
   }
   function removeMaterial(id: string) { setMaterials((items) => items.filter((item) => item.id !== id)) }
+
+  function removeZeroRequiredMaterials() {
+    const count = zeroRequiredMaterials.length
+    setMaterials((items) => items.filter((item) => item.required !== 0))
+    setShowZeroRequiredDialog(false)
+    setActionMessage(`${count}件の素材を削除しました。`)
+  }
   function getMaterial(id: string) { return materials.find((material) => material.id === id) }
 
   function createEquipmentSet(event: FormEvent<HTMLFormElement>) {
@@ -2807,10 +2869,14 @@ function App() {
   async function copySetToClipboard(set: EquipmentSet) {
     const members = setMembers(set)
     const missing = setMissingMaterials(set)
+    const craftedCount = members.filter((item) => item.progress === 100).length
+    const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
     const lines = [
       `【MHO Wishlist】${set.name}`,
+      `作成済み ${craftedCount}/${members.length}件`,
       ...members.map((item) => `・${item.name}（${item.type}）${item.progress === 100 ? ' 作成済み' : ` ${item.progress}%`}`),
       missing.length === 0 ? '不足素材: なし' : `不足素材: ${missing.map((entry) => `${entry.name} あと${entry.missing}個`).join('、')}`,
+      ...(missing.length === 0 ? [] : [`不足素材の合計 ${missingTotal}個（${missing.length}種類）`]),
     ]
     const text = lines.join('\n')
     try {
@@ -2831,8 +2897,101 @@ function App() {
     }
   }
 
+  // 最強装備セットの不足素材（生産素材だけを数える。コピーと同じ考え方）。
+  // ウィッシュリストにある部位はその装備の必要素材、まだない部位は図鑑の生産素材を使う。
+  function bestSetMissingMaterials(set: CatalogBestSet) {
+    const totals = new Map<string, number>()
+    set.pieces.forEach((piece) => {
+      const catalog = piece.kind === 'weapon'
+        ? catalogWeapons.find((item) => item.id === piece.catalogId)
+        : catalogEquipment.find((item) => item.id === piece.catalogId)
+      const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
+      if (wish) {
+        wish.requirements.forEach((requirement) => {
+          const material = materials.find((item) => item.id === requirement.materialId)
+          if (!material) return
+          totals.set(material.name, (totals.get(material.name) ?? 0) + requirement.required)
+        })
+        return
+      }
+      catalog?.materials.forEach((catalogMaterial) => {
+        totals.set(catalogMaterial.name, (totals.get(catalogMaterial.name) ?? 0) + catalogMaterial.required)
+      })
+    })
+    return [...totals.entries()].map(([name, required]) => {
+      const owned = materials.find((material) => material.name === name)?.owned ?? 0
+      return { name, missing: Math.max(required - owned, 0) }
+    }).filter((entry) => entry.missing > 0)
+  }
+
+  async function copyBestSetToClipboard(set: CatalogBestSet) {
+    const pieces = set.pieces.map((piece) => {
+      if (piece.kind === 'weapon') {
+        const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
+        const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
+        return { name: catalog?.name ?? piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, wish, catalog }
+      }
+      const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
+      const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
+      return { name: catalog?.name ?? piece.catalogId, part: catalog?.type ?? '', wish, catalog }
+    })
+    const craftedCount = pieces.filter((piece) => piece.wish?.progress === 100).length
+    // 不足素材は生産素材だけを数える（装備セットのコピーと同じ考え方）。
+    // ウィッシュリストにある部位はその装備の必要素材、まだない部位は図鑑の生産素材を使う。
+    const totals = new Map<string, number>()
+    pieces.forEach((piece) => {
+      if (piece.wish) {
+        piece.wish.requirements.forEach((requirement) => {
+          const material = materials.find((item) => item.id === requirement.materialId)
+          if (!material) return
+          totals.set(material.name, (totals.get(material.name) ?? 0) + requirement.required)
+        })
+        return
+      }
+      piece.catalog?.materials.forEach((catalogMaterial) => {
+        totals.set(catalogMaterial.name, (totals.get(catalogMaterial.name) ?? 0) + catalogMaterial.required)
+      })
+    })
+    const missing = [...totals.entries()].map(([name, required]) => {
+      const owned = materials.find((material) => material.name === name)?.owned ?? 0
+      return { name, missing: Math.max(required - owned, 0) }
+    }).filter((entry) => entry.missing > 0)
+    const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
+    const lines = [
+      `【MHO Wishlist】${set.name}`,
+      `作成済み ${craftedCount}/${pieces.length}件`,
+      ...pieces.map((piece) => `・${piece.name}（${piece.part}）${piece.wish ? (piece.wish.progress === 100 ? ' 作成済み' : ` ${piece.wish.progress}%`) : ' 未追加'}`),
+      missing.length === 0 ? '不足素材: なし' : `不足素材: ${missing.map((entry) => `${entry.name} あと${entry.missing}個`).join('、')}`,
+      ...(missing.length === 0 ? [] : [`不足素材の合計 ${missingTotal}個（${missing.length}種類）`]),
+    ]
+    const text = lines.join('\n')
+    try {
+      await navigator.clipboard.writeText(text)
+      setActionMessage(`「${set.name}」をコピーしました。`)
+    } catch {
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      document.body.appendChild(textarea)
+      textarea.select()
+      try {
+        document.execCommand('copy')
+        setActionMessage(`「${set.name}」をコピーしました。`)
+      } catch {
+        setActionMessage('コピーできませんでした。')
+      }
+      document.body.removeChild(textarea)
+    }
+  }
+
   function deleteEquipmentSet(setId: string) {
     setEquipmentSets((items) => items.filter((item) => item.id !== setId))
+  }
+
+  function confirmDeleteSet() {
+    if (!showDeleteSetDialog) return
+    deleteEquipmentSet(showDeleteSetDialog.setId)
+    setActionMessage(`${showDeleteSetDialog.setName}を削除しました。`)
+    setShowDeleteSetDialog(null)
   }
 
   function removeEquipmentFromSet(setId: string, equipmentId: string) {
@@ -2943,6 +3102,17 @@ function App() {
     setShowHuntDialog(null)
   }
 
+  function resetHuntCount() {
+    if (!showHuntDialog) return
+    setHuntCounts((counts) => {
+      const next = { ...counts }
+      delete next[showHuntDialog.monsterId]
+      return next
+    })
+    setShowHuntDialog(null)
+    setActionMessage(`${showHuntDialog.monsterName}の討伐回数をリセットしました。`)
+  }
+
   function confirmHunt() {
     if (!showHuntDialog) return
     const nextMaterials = [...materials]
@@ -2981,6 +3151,37 @@ function App() {
     if (!catalog) return
     const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
     addToWishlist(catalog.name, `武器・${catalog.weaponType}`, '⚔', catalog.materials, upgradeMaterials)
+  }
+
+  function addAllUsedByToWishlist(materialName: string) {
+    const names = equipmentUsingMaterial(materialName)
+    if (names.length === 0) return
+    // 注意: addCatalogToWishlist / addWeaponToWishlist を繰り返し呼ぶ方法では、
+    // クロージャの古い materials から計算されるため素材が残らない。
+    // addBestSetToWishlist と同じく、1つの配列にまとめてから一度だけ set する。
+    const nextMaterials = [...materials]
+    const newEntries: Equipment[] = []
+    names.forEach((name) => {
+      const baseName = name.replace(/（強化）$/, '')
+      if (equipment.some((item) => item.name === baseName) || newEntries.some((item) => item.name === baseName)) return
+      const catalog = catalogEquipment.find((item) => item.name === baseName)
+      if (catalog) {
+        const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+        const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
+        newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements })
+        return
+      }
+      const weapon = catalogWeapons.find((item) => item.name === baseName)
+      if (weapon) {
+        const upgradeMaterials = weapon.upgrades.flatMap((upgrade) => upgrade.materials)
+        const requirements = registerCatalogMaterials(nextMaterials, weapon.materials, upgradeMaterials)
+        newEntries.push({ id: crypto.randomUUID(), name: weapon.name, type: `武器・${weapon.weaponType}`, progress: 0, icon: '⚔', requirements })
+      }
+    })
+    if (newEntries.length === 0) return
+    setMaterials(nextMaterials)
+    setEquipment((items) => [...items, ...newEntries])
+    setActionMessage(`${newEntries.length}件の装備を追加しました。`)
   }
 
   function addBestSetToWishlist(setId: string) {
@@ -3039,6 +3240,26 @@ function App() {
     goToPage('monster-catalog')
   }
 
+  function jumpToMaterial(materialName: string) {
+    setMaterialQuery(materialName)
+    goToPage('material-catalog')
+  }
+
+  function dropStock(dropName: string) {
+    const matched = materials.filter((material) => material.name.startsWith(dropName))
+    return { owned: matched.reduce((sum, material) => sum + material.owned, 0), required: matched.reduce((sum, material) => sum + material.required, 0), found: matched.length > 0 }
+  }
+
+  function monsterHasEquipment(monsterName: string) {
+    return catalogEquipment.some((entry) => entry.source.split('（')[0].replace(/^融光種/, '') === monsterName)
+  }
+
+  function sumUpgradeMaterials(upgrades: { materials: CatalogMaterial[] }[]): CatalogMaterial[] {
+    const totals = new Map<string, number>()
+    upgrades.forEach((upgrade) => { upgrade.materials.forEach((material) => { totals.set(material.name, (totals.get(material.name) ?? 0) + material.required) }) })
+    return [...totals.entries()].map(([name, required]) => ({ name, required }))
+  }
+
   function jumpToCatalogEquipment(displayName: string) {
     const name = displayName.replace(/（強化）$/, '')
     const armor = catalogEquipment.find((item) => item.name === name)
@@ -3055,6 +3276,11 @@ function App() {
       setWeaponCatalogQuery(name)
       goToPage('weapon-catalog')
     }
+  }
+
+  function materialCategoryOf(materialName: string): string | null {
+    const entry = catalogMaterials.find((item) => item.name === materialName)
+    return entry ? entry.category : null
   }
 
   function equipmentUsingMaterial(materialName: string): string[] {
@@ -3254,7 +3480,9 @@ function App() {
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = `mho-wishlist-backup-${new Date().toISOString().slice(0, 10)}.json`
+    const now = new Date()
+    const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
+    link.download = `mho-wishlist-backup-${stamp}.json`
     link.click()
     URL.revokeObjectURL(url)
     setBackupMessage('バックアップを保存しました。')
@@ -3331,10 +3559,35 @@ function App() {
         <div className="dialog-overlay" onClick={cancelHunt}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>{showHuntDialog.monsterName}を討伐しましたか？</h3>
-            <p>落とす素材の所持数が1個ずつ増えます。{showHuntDialog.materials.join('、')}</p>
+            <p>落とす素材（{showHuntDialog.materials.length}種）の所持数が1個ずつ増えます。{showHuntDialog.materials.join('、')}</p>
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmHunt}>はい</button>
               <button className="dialog-button cancel" onClick={cancelHunt}>いいえ</button>
+            </div>
+            <p><button type="button" className="link-button" onClick={resetHuntCount}>討伐回数をリセットする</button></p>
+          </div>
+        </div>
+      )}
+      {showZeroRequiredDialog && (
+        <div className="dialog-overlay" onClick={() => setShowZeroRequiredDialog(false)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>必要数0の素材を削除しますか？</h3>
+            <p>必要数が0の素材{zeroRequiredMaterials.length}件を削除します。{zeroRequiredMaterials.slice(0, 5).map((item) => item.name).join('、')}{zeroRequiredMaterials.length > 5 ? '…' : ''}</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={removeZeroRequiredMaterials}>はい</button>
+              <button className="dialog-button cancel" onClick={() => setShowZeroRequiredDialog(false)}>いいえ</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showDeleteSetDialog && (
+        <div className="dialog-overlay" onClick={() => setShowDeleteSetDialog(null)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>{showDeleteSetDialog.setName}（{showDeleteSetDialog.memberCount}部位）を削除しますか？</h3>
+            <p>セットを削除しても、セットに入っている装備はウィッシュリストに残ります。</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmDeleteSet}>はい</button>
+              <button className="dialog-button cancel" onClick={() => setShowDeleteSetDialog(null)}>いいえ</button>
             </div>
           </div>
         </div>
@@ -3346,7 +3599,10 @@ function App() {
             <p>メールアドレスとパスワードで{authMode === 'login' ? 'ログイン' : '登録'}します。クラウド保存はログイン中の自分のデータだけに使えます。</p>
             <form onSubmit={submitAuth}>
               <input type="email" name="authEmail" placeholder="メールアドレス" required autoComplete="email" />
-              <input type="password" name="authPassword" placeholder="パスワード（6文字以上）" required minLength={6} autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} />
+              <div className="password-row">
+                <input type={showPassword ? 'text' : 'password'} name="authPassword" placeholder="パスワード（6文字以上）" required minLength={6} autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} />
+                <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示する'}>{showPassword ? '🙈' : '👁'}</button>
+              </div>
               {authError && <p className="dialog-error">{authError}</p>}
               <div className="dialog-actions">
                 <button type="submit" className="dialog-button confirm" disabled={authBusy}>{authBusy ? '処理中...' : authMode === 'login' ? 'ログイン' : '登録する'}</button>
@@ -3359,16 +3615,16 @@ function App() {
       )}
       <p className="sample-notice">SAMPLE DATA ・ 初期表示の装備・素材・数値はサンプルです。追加した項目はこのブラウザに保存されます。</p>
       {page === 'home' && (<><section className="welcome"><div><p className="eyebrow gold">HUNTER'S RECORD</p><h2>狩猟の準備を、<br />ここから始めよう。</h2><p>装備の目標も、素材の収集状況も、すべてここで管理。</p></div><div className="welcome-emblem">⚔</div></section>
-      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>登録素材の平均収集率</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span> 件</span></strong><small>必要素材を満たした装備</small></article></section>
+      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>所持 {totalOwnedMaterials} / 必要 {totalRequiredMaterials}・不足 あと{totalMissingMaterials}個</small></article><article className="stat-card" onClick={() => { setEquipmentFilter('craftable'); goToPage('equipment') }} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span>/{equipment.length}件</span></strong><small>必要素材を満たした装備</small></article><article className="stat-card" onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}><span className="stat-icon">✦</span><p>討伐回数</p><strong>{totalHuntCount}<span> 回</span></strong><small>モンスターを倒した回数</small></article></section>
       {nextHuntMonsters.length > 0 && (
         <section className="panel hunt-panel">
-          <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター</h3></div></div>
+          <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター（不足が多い順・上位5体）</h3></div></div>
           <p className="catalog-note">不足している素材を多く落とすモンスターです。討伐して素材を集めましょう。</p>
           <div className="hunt-list">
             {nextHuntMonsters.map(({ monster, missingTotal, topMaterials }) => (
-              <article className="hunt-row" key={monster.id} onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}>
-                <div><strong>{monster.name}</strong><small>{topMaterials.join('、')}</small></div>
-                <span className="hunt-total">不足 {missingTotal} 個</span>
+              <article className="hunt-row" key={monster.id} onClick={() => jumpToMonster(monster.name)} role="button" tabIndex={0}>
+                <div><strong>{monster.name}</strong><small>{topMaterials.join('、')}</small>{(huntCounts[monster.id] ?? 0) > 0 && <small>討伐 {huntCounts[monster.id]}回</small>}</div>
+                <span className="hunt-total">不足 {missingTotal} 個</span><button type="button" className="link-button" onClick={(event) => { event.stopPropagation(); requestHunt(monster.id) }}>討伐</button>
               </article>
             ))}
           </div>
@@ -3389,15 +3645,16 @@ function App() {
       {bestSetProgress.length > 0 && (
         <section className="panel best-progress-panel">
           <div className="panel-heading"><div><p className="eyebrow">BEST SETS</p><h3>最強装備の進捗</h3></div></div>
-          <p className="catalog-note">ウィッシュリストに入っている最強装備の部位の割合です。上位5セットまで表示します。タップすると最強装備に移動します。</p>
+          <p className="catalog-note">ウィッシュリストに入っている最強装備の部位の割合です。上位5セットまで表示します。タップすると最強装備に移動します。進行中 {bestSetProgressAll.length}/{catalogBestSets.length}セット</p>
           <div className="completion-list">
             {bestSetProgress.map((entry) => (
               <article className="completion-row" key={entry.set.id} onClick={() => goToPage('best-equipment')} role="button" tabIndex={0}>
-                <div className="completion-info"><strong>{entry.set.name}</strong><small>{entry.done} / {entry.total} 件（{Math.round((entry.done / entry.total) * 100)}%）</small></div>
+                <div className="completion-info"><strong>{entry.set.name}</strong><small>{entry.done} / {entry.total} 件（作成済み {entry.crafted}件・{Math.round((entry.done / entry.total) * 100)}%）</small></div>
                 <div className="completion-bar"><div className="completion-fill" style={{ width: `${(entry.done / entry.total) * 100}%` }} /></div>
               </article>
             ))}
           </div>
+          <button className="link-button" onClick={() => goToPage('best-equipment')}>最強装備を見る →</button>
         </section>
       )}
       {pinnedEquipment.length > 0 && (
@@ -3416,8 +3673,8 @@ function App() {
         {page === 'equipment' && (<section className="panel equipment-panel" id="equipment">
           <div className="panel-heading"><div><p className="eyebrow">YOUR GOALS</p><h3>ウィッシュリスト</h3></div><button className="panel-action" onClick={() => setShowEquipmentForm((value) => !value)}>+ 装備を追加</button></div>
           {showEquipmentForm && <form className="add-form" onSubmit={addEquipment}><input name="equipmentName" placeholder="装備名" required /><input name="equipmentType" placeholder="武器種・防具種" required /><input name="equipmentProgress" type="number" min="0" max="100" placeholder="進捗 (%)" required /><button type="submit">登録</button></form>}
-          <div className="list-tools"><label>⌕ <input aria-label="装備を検索" value={equipmentQuery} onChange={(event) => setEquipmentQuery(event.target.value)} placeholder="装備名・武器種で検索" /></label><span>{visibleEquipment.length} 件表示</span></div>
-          <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成</button></div>
+          <div className="list-tools"><label>⌕ <input aria-label="装備を検索" value={equipmentQuery} onChange={(event) => setEquipmentQuery(event.target.value)} placeholder="装備名・武器種・スキルで検索" /></label><span>{visibleEquipment.length} 件表示</span></div>
+          <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成（{equipment.filter((item) => item.progress < 100).length}件）</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成（{equipment.filter((item) => item.progress === 100).length}件）</button><button className={equipmentFilter === 'craftable' ? 'selected' : ''} onClick={() => setEquipmentFilter('craftable')}>作成可能（{equipment.filter((item) => canCraftEquipment(item.id)).length}件）</button><button className={equipmentFilter === 'pinned' ? 'selected' : ''} onClick={() => setEquipmentFilter('pinned')}>ピン留め中（{equipment.filter((item) => pinnedEquipmentIds.includes(item.id)).length}件）</button><label>並び替え <select aria-label="装備一覧の並び替え" value={equipmentSort} onChange={(event) => setEquipmentSort(event.target.value as 'none' | 'progressAsc' | 'progressDesc')}><option value="none">並び替えなし</option><option value="progressAsc">進捗が低い順</option><option value="progressDesc">進捗が高い順</option></select></label></div>
           <div className="equipment-list">
             {visibleEquipment.map((item) => (
 
@@ -3433,8 +3690,8 @@ function App() {
                     </form>
                   ) : (
                     <>
-                      <strong>{item.name}</strong>
-                      <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}</small>
+                      <button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}><strong>{item.name}</strong></button>
+                      <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}{canCraftEquipment(item.id) && ' ・ 作成可能'}</small>
                     </>
                   )}
                   <div className="requirements">
@@ -3457,6 +3714,7 @@ function App() {
                   <div className="progress-track">
                     <div className="progress-fill" style={{ width: `${item.progress}%` }} />
                   </div>
+                  {item.requirements.length > 0 && <small>進捗 {item.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length}/{item.requirements.length}件</small>}
                   <label className="inline-control">
                     進捗
                     <input aria-label={`${item.name}の進捗`} type="number" min="0" max="100" value={item.progress} onChange={(event) => updateEquipmentProgress(item.id, Number(event.target.value))} />
@@ -3505,7 +3763,7 @@ function App() {
             {visibleEquipment.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
           </div>
         </section>)}
-        {page === 'materials' && (<section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了</button></div><div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}>{editingMaterial?.id === item.id ? (
+        {page === 'materials' && (<section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span><button type="button" className="link-button" onClick={() => setMaterialFilter('missing')}>不足 あと{totalMissingMaterials}個（{totalMissingKinds}種類）</button></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて（{materials.length}件）</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中（{materials.filter((item) => item.owned < item.required).length}件）</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了（{materials.filter((item) => item.owned >= item.required).length}件）</button><label>並び替え <select aria-label="素材管理の並び替え" value={materialSort} onChange={(event) => setMaterialSort(event.target.value as 'none' | 'missing' | 'required')}><option value="none">並び替えなし</option><option value="missing">不足が多い順</option><option value="required">必要数が多い順</option></select></label></div>{zeroRequiredMaterials.length > 0 && (<div className="list-tools"><span>必要数0の素材が{zeroRequiredMaterials.length}件あります</span><button type="button" onClick={() => setShowZeroRequiredDialog(true)}>まとめて削除</button></div>)}<div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}>{editingMaterial?.id === item.id ? (
                   <form className="edit-form" onSubmit={saveMaterialEdit}>
                     <input name="editMaterialName" defaultValue={editingMaterial.name} placeholder="素材名" required />
                     <label>必要数 <input name="editMaterialRequired" type="number" min="1" defaultValue={editingMaterial.required} required /></label>
@@ -3513,7 +3771,7 @@ function App() {
                     <button type="button" onClick={() => setEditingMaterial(null)}>キャンセル</button>
                   </form>
                 ) : (
-                  <><div><strong>{item.name}</strong><small>所持 <button type="button" className="step-button" aria-label={`${item.name}の所持数を1減らす`} onClick={() => updateMaterialOwned(item.id, item.owned - 1)}>−</button><input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /><button type="button" className="step-button" aria-label={`${item.name}の所持数を1増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 1)}>＋</button> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
+                  <><div><button type="button" className="link-button" onClick={() => jumpToMaterial(item.name)}><strong>{item.name}</strong></button>{materialCategoryOf(item.name) && <small>{materialCategoryOf(item.name)}</small>}<small>所持 <button type="button" className="step-button" aria-label={`${item.name}の所持数を1減らす`} onClick={() => updateMaterialOwned(item.id, item.owned - 1)}>−</button><input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={ownedDraft[item.id] ?? String(item.owned)} onChange={(event) => handleOwnedInputChange(item.id, event.target.value)} onBlur={() => handleOwnedInputBlur(item.id)} /><button type="button" className="step-button" aria-label={`${item.name}の所持数を1増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 1)}>＋</button>{item.owned < item.required && <button type="button" className="link-button" onClick={() => updateMaterialOwned(item.id, item.required)}>最大</button>}{item.owned > 0 && <button type="button" className="link-button" onClick={() => updateMaterialOwned(item.id, 0)}>0</button>} / 必要 {item.required}</small>{equipmentUsingMaterial(item.name).length > 0 && <small>使われる装備 {equipmentUsingMaterial(item.name).length}件</small>}</div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>)}
       {page === 'equipment-sets' && (<section className="panel catalog-panel" id="equipment-sets">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
@@ -3541,18 +3799,19 @@ function App() {
           {equipmentSets.map((set) => {
             const members = setMembers(set)
             const missing = setMissingMaterials(set)
+            const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
             const availableToAdd = equipment.filter((item) => !set.equipmentIds.includes(item.id))
             return (
               <article className="catalog-row" key={set.id}>
                 <div className="catalog-info">
                   <strong>{set.name}</strong>
-                  <small>セット進捗: {setProgress(set)}%（{members.filter((item) => item.progress === 100).length}/{members.length} 完成）</small>
+                  <small>セット進捗: {setProgress(set)}%（作成済み {members.filter((item) => item.progress === 100).length}/{members.length}件）{missingTotal > 0 ? `・不足 あと${missingTotal}個（${missing.length}種類）` : ''}</small>
                   <div className="requirements">
                     {members.length === 0 ? (
                       <span className="requirement-empty">装備がありません</span>
                     ) : (
                       members.map((item) => (
-                        <span className="requirement" key={item.id}>{item.name} {item.progress}% <button type="button" className="remove-button" aria-label={`${item.name}をセットから外す`} onClick={() => removeEquipmentFromSet(set.id, item.id)}>×</button></span>
+                        <span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}>{item.name}</button> {item.progress}% <button type="button" className="remove-button" aria-label={`${item.name}をセットから外す`} onClick={() => removeEquipmentFromSet(set.id, item.id)}>×</button></span>
                       ))
                     )}
                   </div>
@@ -3580,7 +3839,7 @@ function App() {
                 </div>
                 <div className="catalog-actions">
                   <button type="button" className="catalog-add-button" onClick={() => { void copySetToClipboard(set) }}>コピーして共有</button>
-                  <button type="button" className="catalog-add-button" onClick={() => deleteEquipmentSet(set.id)}>セットを削除</button>
+                  <button type="button" className="catalog-add-button" onClick={() => setShowDeleteSetDialog({ setId: set.id, setName: set.name, memberCount: members.length })}>セットを削除</button>
                 </div>
               </article>
             )
@@ -3593,7 +3852,7 @@ function App() {
         <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。スキル名で検索すると、全部位からそのスキルを持つ装備を探せます。各装備の「比べる」を押すと、2つまで選んで並べて比べられます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
         <div className="list-tools"><label>⌕ <input aria-label="スキルで検索" value={catalogSkillQuery} onChange={(event) => setCatalogSkillQuery(event.target.value)} placeholder="スキル名で検索（例：弱点攻撃）" /></label><span>スキルで探すと全部位から表示します</span></div>
-        <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part}（{count}）</button>))}</div>
+        <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part === 'all' ? 'すべて' : part}（{count}）</button>))}<button className={catalogOnlyNotAdded ? 'selected' : ''} onClick={() => setCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{catalogNotAddedCount}件）</button><label>並び替え <select aria-label="装備図鑑の並び替え" value={catalogSort} onChange={(event) => setCatalogSort(event.target.value as 'none' | 'nameAsc')}><option value="none">並び替えなし</option><option value="nameAsc">名前順（あいうえお順）</option></select></label></div>
         {compareIds.length > 0 && (
           <div className="compare-panel">
             <div className="compare-heading"><strong>装備を比べる（{compareIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareIds([])}>クリア</button></div>
@@ -3603,13 +3862,19 @@ function App() {
                 const item = catalogEquipment.find((entry) => entry.id === id)
                 if (!item) return null
                 const maxDefense = item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1].defense : '—'
+                const lastUpgradeLabel = item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1].label : ''
+                const maxRarityNumbers = lastUpgradeLabel.match(/R(\d+)/g) ?? []
+                const maxRarity = maxRarityNumbers.length > 0 ? `R${Math.max(...maxRarityNumbers.map((part) => Number(part.slice(1))))}` : '—'
+                const upgradeMaterials = sumUpgradeMaterials(item.upgrades)
                 return (
                   <div className="compare-card" key={item.id}>
                     <strong>{item.name}</strong>
                     <small>{item.type} ・ スキル: {item.skill}</small>
                     <small>入手先: {item.source}</small>
                     <small>強化段階: {item.upgrades.length} / 最高防御力: {maxDefense}</small>
-                    <div className="requirements">必要素材:{item.materials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>
+                    <small>レアリティ: {maxRarity}</small>
+                    <div className="requirements">必要素材{item.materials.length > 0 ? `（${item.materials.length}種）` : '' }:{item.materials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>
+                    {upgradeMaterials.length > 0 && (<div className="requirements">強化素材の合計 {upgradeMaterials.reduce((total, material) => total + material.required, 0)}個（{upgradeMaterials.length}種類）:{upgradeMaterials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>)}
                   </div>
                 )
               })}
@@ -3623,10 +3888,11 @@ function App() {
               <article className="catalog-row" key={item.id}>
                 <div className="catalog-info">
                   <strong>{item.name}</strong>
-                  <small>{item.type} ・ スキル: {item.skill}</small>
+                  <small>{item.type} ・ スキル: {item.skill}{item.upgrades.length > 0 ? ' ・ 強化あり' : ''}</small>
                   <small>入手先: {item.source}</small>
+                  <small>最高防御力: {item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1].defense : '—'}</small>
                   <div className="requirements">
-                    必要素材:
+                    必要素材{item.materials.length > 0 ? `（${item.materials.length}種）` : ''}:
                     {item.materials.map((material) => (
                       <span className="requirement" key={material.name}>{material.name} {material.required}</span>
                     ))}
@@ -3665,12 +3931,13 @@ function App() {
       </section>)}
       {page === 'material-catalog' && (<section className="panel catalog-panel" id="material-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MATERIAL DATABASE</p><h3>素材図鑑</h3></div><span className="catalog-count">{visibleMaterialCatalog.length} 件</span></div>
-        <p className="catalog-note">素材の入手場所と、どの装備に使われるかがわかります。素材管理に追加すれば、自分の所持数と一緒に管理できます。「使われる装備」を押すと、その装備の図鑑に移動します。入手先のモンスター名を押すと、そのモンスターの図鑑に移動します。</p>
+        <p className="catalog-note">素材の入手場所と、どの装備に使われるかがわかります。素材管理に追加すれば、自分の所持数と一緒に管理できます。「使われる装備」を押すと、その装備の図鑑に移動します。入手先のモンスター名を押すと、そのモンスターの図鑑に移動します。「（強化）」は強化だけで使う装備です。</p>
         <div className="list-tools"><label>⌕ <input aria-label="素材図鑑を検索" value={materialCatalogQuery} onChange={(event) => setMaterialCatalogQuery(event.target.value)} placeholder="素材名・入手先で検索" /></label><span>{visibleMaterialCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={materialCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('all')}>すべて</button><button className={materialCatalogFilter === '狩魂玉' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('狩魂玉')}>狩魂玉</button><button className={materialCatalogFilter === 'モンスター素材' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('モンスター素材')}>モンスター素材</button><button className={materialCatalogFilter === '採取素材' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('採取素材')}>採取素材</button></div>
+        <div className="filter-buttons"><button className={materialCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('all')}>すべて（{catalogMaterials.length}）</button>{materialCategoryCounts.map(({ category, count }) => (<button key={category} className={materialCatalogFilter === category ? 'selected' : ''} onClick={() => setMaterialCatalogFilter(category)}>{category}（{count}）</button>))}<button className={materialCatalogOnlyNotRegistered ? 'selected' : ''} onClick={() => setMaterialCatalogOnlyNotRegistered((value) => !value)}>未登録だけ（{materialCatalogNotRegisteredCount}件）</button><label>並び替え <select aria-label="素材図鑑の並び替え" value={materialCatalogSort} onChange={(event) => setMaterialCatalogSort(event.target.value as 'none' | 'nameAsc')}><option value="none">並び替えなし</option><option value="nameAsc">名前順（あいうえお順）</option></select></label></div>
         <div className="catalog-list">
           {visibleMaterialCatalog.map((item) => {
             const alreadyAdded = materials.some((material) => material.name === item.name)
+            const registeredMaterial = materials.find((material) => material.name === item.name)
             const usedBy = equipmentUsingMaterial(item.name)
             const sourceMonster = catalogMonsters.find((monster) => monster.name === item.source.split('（')[0].replace(/^融光種/, ''))
             return (
@@ -3678,8 +3945,9 @@ function App() {
                 <div className="catalog-info">
                   <strong>{item.name}</strong>
                   <small>{item.category}</small>
+                  {registeredMaterial && <small>所持 {registeredMaterial.owned} / 必要 {registeredMaterial.required}</small>}
                   <small>入手先: {sourceMonster ? (<button type="button" className="link-button" onClick={() => jumpToMonster(sourceMonster.name)}>{item.source}</button>) : item.source}</small>
-                  <small>使われる装備: {usedBy.length > 0 ? usedBy.map((name, index) => (<span key={name}>{index > 0 && '、'}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>)) : '図鑑の装備には未登録'}</small>
+                  <small>使われる装備{usedBy.length > 0 ? `（${usedBy.length}件）` : ''}: {usedBy.length > 0 ? usedBy.map((name, index) => { const wishItem = equipment.find((equip) => equip.name === name.replace(/（強化）$/, '')); const craftable = wishItem ? canCraftEquipment(wishItem.id) : false; const catalogItem = catalogEquipment.find((item) => item.name === name.replace(/（強化）$/, '')); const weaponItem = catalogWeapons.find((item) => item.name === name.replace(/（強化）$/, '')); return (<span key={name}>{index > 0 && '、'}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button>{craftable && '（作成可能）'}{wishItem ? '（追加済み）' : catalogItem ? <button type="button" className="link-button" onClick={() => addCatalogToWishlist(catalogItem.id)}>＋追加</button> : weaponItem ? <button type="button" className="link-button" onClick={() => addWeaponToWishlist(weaponItem.id)}>＋追加</button> : ''}</span>) }) : '図鑑の装備には未登録'}{usedBy.length > 0 && (<button type="button" className="link-button" onClick={() => addAllUsedByToWishlist(item.name)}>まとめて追加</button>)}</small>
                 </div>
                 <button
                   type="button"
@@ -3697,11 +3965,11 @@ function App() {
       </section>)}
       {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の所持数が1個ずつ増えます。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の所持数が1個ずつ増えます。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種</button><button className={monsterFormFilter === 'radiant' ? 'selected radiant-selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種</button></div>
-        <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種</button></div>
-        <div className="filter-buttons"><button className={monsterWeaknessFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('all')}>すべて</button><button className={monsterWeaknessFilter === '火' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('火')}>火</button><button className={monsterWeaknessFilter === '水' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('水')}>水</button><button className={monsterWeaknessFilter === '雷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('雷')}>雷</button><button className={monsterWeaknessFilter === '氷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('氷')}>氷</button><button className={monsterWeaknessFilter === '龍' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('龍')}>龍</button></div>
+        <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'radiant' ? 'selected radiant-selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種（{catalogMonsters.filter((item) => item.radiant).length}種）</button><button className={monsterOnlyHasEquipment ? 'selected' : ''} onClick={() => setMonsterOnlyHasEquipment((value) => !value)}>装備があるだけ（{monsterHasEquipmentCount}種）</button></div>
+        <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種（{catalogMonsters.filter((item) => item.species === '鳥竜種').length}種）</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種（{catalogMonsters.filter((item) => item.species === '牙竜種').length}種）</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種（{catalogMonsters.filter((item) => item.species === '獣竜種').length}種）</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種（{catalogMonsters.filter((item) => item.species === '飛竜種').length}種）</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種（{catalogMonsters.filter((item) => item.species === '魚竜種').length}種）</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種（{catalogMonsters.filter((item) => item.species === '古龍種').length}種）</button></div>
+        <div className="filter-buttons"><button className={monsterWeaknessFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterWeaknessFilter === '火' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('火')}>火（{catalogMonsters.filter((item) => item.weakness.includes('火')).length}種）</button><button className={monsterWeaknessFilter === '水' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('水')}>水（{catalogMonsters.filter((item) => item.weakness.includes('水')).length}種）</button><button className={monsterWeaknessFilter === '雷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('雷')}>雷（{catalogMonsters.filter((item) => item.weakness.includes('雷')).length}種）</button><button className={monsterWeaknessFilter === '氷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('氷')}>氷（{catalogMonsters.filter((item) => item.weakness.includes('氷')).length}種）</button><button className={monsterWeaknessFilter === '龍' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('龍')}>龍（{catalogMonsters.filter((item) => item.weakness.includes('龍')).length}種）</button><label>並び替え <select aria-label="モンスター図鑑の並び替え" value={monsterSort} onChange={(event) => setMonsterSort(event.target.value as 'none' | 'huntsDesc' | 'huntsAsc')}><option value="none">並び替えなし</option><option value="huntsDesc">討伐回数が多い順</option><option value="huntsAsc">討伐回数が少ない順</option></select></label></div>
         <div className="catalog-list">
           {visibleMonsterCatalog.map((item) => (
             <article className="catalog-row" key={item.id}>
@@ -3709,10 +3977,10 @@ function App() {
                 <img className={monsterFormFilter === 'radiant' && item.radiant ? 'monster-image radiant' : 'monster-image'} src={item.image} alt={item.name} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
               )}
               <div className="catalog-info">
-                <strong>{item.displayName}{monsterFormFilter !== 'radiant' && item.radiant ? '（融光種あり）' : ''}</strong>
-                <small>{item.species} ・ 弱点属性: {item.weakness}</small>
+                <button type="button" className="link-button" onClick={() => { setCatalogSkillQuery(''); setCatalogQuery(item.name); setCatalogFilter('all'); goToPage('catalog') }}><strong>{item.displayName}</strong></button>{monsterFormFilter !== 'radiant' && item.radiant ? '（融光種あり）' : ''}
+                <small>{item.species} ・ 弱点属性: {item.weakness}{monsterHasEquipment(item.name) ? ' ・ 装備あり' : ''}</small>
                 <small>主なフィールド: {item.field}</small>
-                {item.materials.length > 0 && <small>落とす素材: {item.materials.join('、')}</small>}
+                {item.materials.length > 0 && <small>落とす素材（{item.materials.length}種）: {item.materials.map((dropName, index) => { const stock = dropStock(dropName); return (<span key={dropName}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToMaterial(dropName)}>{dropName}{stock.found ? `（所持 ${stock.owned} / 必要 ${stock.required}${stock.required > stock.owned ? `・不足 ${stock.required - stock.owned}個` : ''}）` : ''}</button></span>) })}</small>}
                 <small>{item.note}</small>
                 {(huntCounts[item.id] ?? 0) > 0 && <small>討伐回数: {huntCounts[item.id]}回</small>}
               </div>
@@ -3722,7 +3990,7 @@ function App() {
                   className="catalog-add-button"
                   onClick={() => requestHunt(item.id)}
                 >
-                  討伐して素材を入手
+                  討伐して素材を入手（{item.materials.length}種）
                 </button>
               )}
             </article>
@@ -3734,7 +4002,7 @@ function App() {
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
         <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。各武器の「比べる」を押すと、2つまで選んで並べて比べられます。会心率は生産時 → 最高レアの値で表示します（0%は「—」）。</p>
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて</button><button className={weaponCatalogFilter === '大剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('大剣')}>大剣</button><button className={weaponCatalogFilter === '太刀' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('太刀')}>太刀</button><button className={weaponCatalogFilter === '双剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('双剣')}>双剣</button><button className={weaponCatalogFilter === 'ハンマー' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ハンマー')}>ハンマー</button><button className={weaponCatalogFilter === 'ランス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ランス')}>ランス</button><button className={weaponCatalogFilter === 'チャージアックス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('チャージアックス')}>チャージアックス</button><button className={weaponCatalogFilter === 'ヘビィボウガン' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ヘビィボウガン')}>ヘビィボウガン</button><button className={weaponCatalogFilter === '弓' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('弓')}>弓</button></div>
+        <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて（{catalogWeapons.length}）</button>{weaponTypeCounts.map(({ type, count }) => (<button key={type} className={weaponCatalogFilter === type ? 'selected' : ''} onClick={() => setWeaponCatalogFilter(type)}>{type}（{count}）</button>))}<button className={weaponCatalogOnlyNotAdded ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{weaponCatalogNotAddedCount}件）</button><button className={weaponCatalogOnlyCritChanges ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCritChanges((value) => !value)}>会心率が変わるだけ（{weaponCatalogCritChangesCount}本）</button><label>並び替え <select aria-label="武器図鑑の並び替え" value={weaponCatalogSort} onChange={(event) => setWeaponCatalogSort(event.target.value as 'none' | 'attack' | 'crit')}><option value="none">並び替えなし</option><option value="attack">攻撃力が高い順</option><option value="crit">会心率が高い順</option></select></label></div>
         {compareWeaponIds.length > 0 && (
           <div className="compare-panel">
             <div className="compare-heading"><strong>武器を比べる（{compareWeaponIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareWeaponIds([])}>クリア</button></div>
@@ -3744,6 +4012,7 @@ function App() {
                 const item = catalogWeapons.find((entry) => entry.id === id)
                 if (!item) return null
                 const maxUpgrade = item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1] : null
+                const upgradeMaterials = sumUpgradeMaterials(item.upgrades)
                 return (
                   <div className="compare-card" key={item.id}>
                     <strong>{item.name}</strong>
@@ -3751,7 +4020,8 @@ function App() {
                     <small>生産: 攻撃{item.attack > 0 ? item.attack : '—'}・{item.element} ・ レアリティ: R{item.rarity}</small>
                     <small>会心率: {formatCritRange(item)}</small>
                     <small>強化段階: {item.upgrades.length}{maxUpgrade ? ` / 最高: 攻撃${maxUpgrade.attack}・${maxUpgrade.element}` : ''}</small>
-                    <div className="requirements">必要素材:{item.materials.length === 0 ? <span className="requirement-empty">未確認</span> : item.materials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>
+                    <div className="requirements">必要素材{item.materials.length > 0 ? `（${item.materials.length}種）` : '' }:{item.materials.length === 0 ? <span className="requirement-empty">未確認</span> : item.materials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>
+                    {upgradeMaterials.length > 0 && (<div className="requirements">強化素材の合計 {upgradeMaterials.reduce((total, material) => total + material.required, 0)}個（{upgradeMaterials.length}種類）:{upgradeMaterials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>)}
                   </div>
                 )
               })}
@@ -3768,8 +4038,10 @@ function App() {
                   <small>{item.weaponType} ・ {item.feature}</small>
                   <small>攻撃力: {item.attack > 0 ? item.attack : '—'} ・ 属性: {item.element} ・ レアリティ: R{item.rarity}</small>
                   <small>会心率: {formatCritRange(item)}</small>
+                  {item.upgrades.length > 0 && <small>強化段階: {item.upgrades.length}件</small>}
+                  <small>最高攻撃力: {item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1].attack : (item.attack > 0 ? item.attack : '—')}</small>
                   <div className="requirements">
-                    必要素材:
+                    必要素材{item.materials.length > 0 ? `（${item.materials.length}種）` : ''}:
                     {item.materials.length === 0 ? (
                       <span className="requirement-empty">未確認</span>
                     ) : (
@@ -3814,7 +4086,7 @@ function App() {
       {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{visibleBestSets.length} セット</span></div>
         <p className="catalog-note">game8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。</p>
-        <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて</option><option value="主人公">主人公</option><option value="エンショウ">エンショウ</option><option value="ブリックス">ブリックス</option><option value="ミドリ">ミドリ</option><option value="リュウノスケ">リュウノスケ</option><option value="クレス">クレス</option><option value="ラヤ">ラヤ</option><option value="アケニア">アケニア</option><option value="フォリオ">フォリオ</option><option value="ロード">ロード</option><option value="ペペ">ペペ</option><option value="ルカ">ルカ</option><option value="スティリア">スティリア</option><option value="マドレ">マドレ</option></select></label><span>{visibleBestSets.length} 件表示</span></div>
+        <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option></select></label><span>{visibleBestSets.length} 件表示</span></div>
         <div className="catalog-list">
           {visibleBestSets.map((set) => {
             const pieces = set.pieces.map((piece) => {
@@ -3826,26 +4098,32 @@ function App() {
               return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
             })
             const remaining = pieces.filter((piece) => !piece.added).length
+            const missing = bestSetMissingMaterials(set)
+            const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
             return (
               <article className="catalog-row" key={set.id}>
                 <div className="catalog-info">
                   <strong>{set.name}</strong>
                   <small>{set.attribute} ・ セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
                   <small>{set.note}</small>
+                  {missing.length > 0 && <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>}
                   <div className="requirements">
                     {pieces.map((piece) => (
-                      <span className="requirement" key={piece.key}>{piece.part}：{piece.name}{piece.added ? '（追加済み）' : ''}</span>
+                      <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? '（追加済み）' : ''}</span>
                     ))}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="catalog-add-button"
-                  onClick={() => addBestSetToWishlist(set.id)}
-                  disabled={remaining === 0}
-                >
-                  {remaining === 0 ? 'セット追加済み' : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
-                </button>
+                <div className="catalog-actions">
+                  <button
+                    type="button"
+                    className="catalog-add-button"
+                    onClick={() => addBestSetToWishlist(set.id)}
+                    disabled={remaining === 0}
+                  >
+                    {remaining === 0 ? 'セット追加済み' : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
+                  </button>
+                  <button type="button" className="catalog-add-button" onClick={() => { void copyBestSetToClipboard(set) }}>コピーして共有</button>
+                </div>
               </article>
             )
           })}
