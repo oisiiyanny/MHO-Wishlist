@@ -3093,6 +3093,10 @@ function App() {
     setMaterials((items) => items.map((item) => item.id === id ? { ...item, owned: Math.max(owned, 0) } : item))
   }
 
+  function incrementMaterialOwned(id: string) {
+    setMaterials((items) => items.map((item) => item.id === id ? { ...item, owned: item.owned + 1 } : item))
+  }
+
   // 所持数の直接入力：空欄や数字でない入力は確定せず、フォーカスが外れたら元の値に戻る
   function handleOwnedInputChange(id: string, raw: string) {
     if (raw === '' || Number.isNaN(Number(raw))) {
@@ -4052,6 +4056,7 @@ function App() {
           <div className="list-tools"><label>⌕ <input aria-label="装備を検索" value={equipmentQuery} onChange={(event) => setEquipmentQuery(event.target.value)} placeholder="装備名・武器種・スキルで検索" /></label><span>{visibleEquipment.length} 件表示</span></div>
           <div className="filter-buttons"><button className={equipmentKindFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentKindFilter === 'weapon' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('weapon')}>武器（{equipment.filter((item) => isWeaponEquipment(item)).length}件）</button><button className={equipmentKindFilter === 'armor' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('armor')}>防具（{equipment.filter((item) => !isWeaponEquipment(item)).length}件）</button></div>
           <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成（{equipment.filter((item) => item.progress < 100).length}件）</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成（{equipment.filter((item) => item.progress === 100).length}件）</button><button className={equipmentFilter === 'craftable' ? 'selected' : ''} onClick={() => setEquipmentFilter('craftable')}>作成可能（{equipment.filter((item) => canCraftEquipment(item.id)).length}件）</button><button className={equipmentFilter === 'pinned' ? 'selected' : ''} onClick={() => setEquipmentFilter('pinned')}>ピン留め中（{equipment.filter((item) => pinnedEquipmentIds.includes(item.id)).length}件）</button><label>並び替え <select aria-label="装備一覧の並び替え" value={equipmentSort} onChange={(event) => setEquipmentSort(event.target.value as 'none' | 'progressAsc' | 'progressDesc')}><option value="none">並び替えなし</option><option value="progressAsc">進捗が低い順</option><option value="progressDesc">進捗が高い順</option></select></label></div>
+          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。</p>
           <div className="equipment-list">
             {visibleEquipment.map((item) => (
 
@@ -4088,7 +4093,13 @@ function App() {
                         const isComplete = (material?.owned ?? 0) >= requirement.required
                         return (
                           <span className={isComplete ? 'requirement complete' : 'requirement missing'} key={requirement.materialId}>
-                            {material?.name ?? '削除済み素材'} {requirement.required}
+                            {material ? (
+                              <button type="button" className="requirement-button" title="押すと所持数が1増えます" aria-label={`${material.name}の所持数を1増やす`} onClick={() => incrementMaterialOwned(material.id)}>
+                                {material.name} {material.owned}/{requirement.required}
+                              </button>
+                            ) : (
+                              <>削除済み素材 {requirement.required}</>
+                            )}
                             <button type="button" aria-label="必要素材を削除" onClick={() => removeRequirement(item.id, requirement.materialId)}>×</button>
                           </span>
                         )
