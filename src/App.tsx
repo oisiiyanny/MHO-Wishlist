@@ -885,6 +885,62 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'クルルヤックの皮Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'クルルヤックの皮Ⅳ', required: 3 }] },
   ] },
+  { id: 'catalog-rad-riohart-helm', name: '融光種リオハートヘルムⅤ', type: '防具・頭', skill: '不屈の意志 Lv1 / 会心撃【属性】 Lv2 / 高圧ガード Lv1', source: '融光種桜火竜リオレイア（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅴ', required: 4 }, { name: '融光種桜火竜の堅殻Ⅴ', required: 4 }, { name: '融光種雌火竜の逆鱗Ⅴ', required: 4 }], upgrades: [
+    { label: 'R13（強化）', defense: '182', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅴ', required: 4 }, { name: '融光種桜火竜の堅殻Ⅴ', required: 4 }, { name: '融光種雌火竜の逆鱗Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅵ', required: 4 }, { name: '融光種桜火竜の堅殻Ⅵ', required: 4 }, { name: '融光種雌火竜の逆鱗Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-riohart-mail', name: '融光種リオハートメイルⅤ', type: '防具・胴', skill: '不屈の意志 Lv2 / 高圧ガード Lv1 / 会心撃【属性】 Lv1', source: '融光種桜火竜リオレイア（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅴ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅴ', required: 4 }], upgrades: [
+    { label: 'R13（強化）', defense: '182', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅴ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅵ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-riohart-arms', name: '融光種リオハートアームⅤ', type: '防具・腕', skill: '洞察 Lv2 / 不屈の意志 Lv1 / 高圧ガード Lv1', source: '融光種桜火竜リオレイア（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅴ', required: 4 }, { name: '融光種雌火竜の翼膜Ⅴ', required: 4 }], upgrades: [
+    { label: 'R13（強化）', defense: '182', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅴ', required: 4 }, { name: '融光種雌火竜の翼膜Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種桜火竜の上鱗Ⅵ', required: 4 }, { name: '融光種雌火竜の翼膜Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-reus-arms', name: '融光種レウスアームⅤ', type: '防具・腕', skill: '火属性ダメージUP Lv3 / 制圧回復 Lv1', source: '融光種リオレウス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の逆鱗Ⅴ', required: 4 }], upgrades: [
+    { label: 'R12（強化）', defense: '166', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の逆鱗Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の翼膜Ⅴ', required: 4 }, { name: '融光種火竜の逆鱗Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅵ', required: 4 }, { name: '融光種火竜の翼膜Ⅵ', required: 4 }, { name: '融光種火竜の逆鱗Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-reus-greaves', name: '融光種レウスグリーヴⅤ', type: '防具・脚', skill: '逆境 Lv1 / 火属性ダメージUP Lv2 / 会心撃【属性】 Lv1', source: '融光種リオレウス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
+    { label: 'R12（強化）', defense: '166', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-giena-helm', name: '融光種ギエナヘルムⅤ', type: '防具・頭', skill: '氷属性ダメージUP Lv3 / 加護 Lv1', source: '融光種レイギエナ（入手方法未確認）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種風漂竜の鱗Ⅴ', required: 4 }, { name: '融光種風漂竜の皮Ⅴ', required: 4 }], upgrades: [
+    { label: 'R12（強化）', defense: '166', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種風漂竜の鱗Ⅴ', required: 4 }, { name: '融光種風漂竜の皮Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種風漂竜の鱗Ⅴ', required: 4 }, { name: '融光種風漂竜の皮Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種風漂竜の鱗Ⅵ', required: 4 }, { name: '融光種風漂竜の皮Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-tzitzi-greaves', name: '融光種ツィツィグリーヴⅣ', type: '防具・脚', skill: '睡眠耐性 Lv1 / 水属性ダメージUP Lv3', source: '融光種ツィツィヤック（入手方法未確認）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種眩鳥の鱗Ⅳ', required: 3 }, { name: '融光種眩鳥の皮Ⅳ', required: 3 }], upgrades: [
+    { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種眩鳥の鱗Ⅴ', required: 4 }, { name: '融光種眩鳥の皮Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種眩鳥の鱗Ⅵ', required: 4 }, { name: '融光種眩鳥の皮Ⅵ', required: 4 }] },
+    { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種眩鳥の鱗Ⅵ', required: 4 }, { name: '融光種眩鳥の皮Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-jyura-arms', name: '融光種ジュラアームⅡ', type: '防具・腕', skill: '水属性ダメージUP Lv1（R8〜Lv2） / 体力回復 Lv1 / 狩人の第六感 Lv1（R10のみ）', source: '融光種ジュラトドス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種泥魚竜の甲殻Ⅱ', required: 2 }], upgrades: [
+    { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種泥魚竜の甲殻Ⅱ', required: 3 }] },
+    { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種泥魚竜の甲殻Ⅲ', required: 3 }] },
+    { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種泥魚竜の甲殻Ⅲ', required: 3 }] },
+    { label: 'R10（強化）', defense: '136', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種泥魚竜の甲殻Ⅳ', required: 3 }] },
+    { label: 'R11（強化）', defense: '149', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅳ', required: 4 }] },
+    { label: 'R12（強化）', defense: '163', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-rad-girros-coil', name: '融光種ギルオスコイルⅢ', type: '防具・腰', skill: '雷属性ダメージUP Lv1（R9〜Lv2） / 怖いもの無し Lv1 / 体力回復 Lv1', source: '融光種ドスギルオス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の牙Ⅲ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅲ', required: 3 }, { name: '融光種痺賊竜の尻尾Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の牙Ⅲ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅲ', required: 3 }, { name: '融光種痺賊竜の尻尾Ⅲ', required: 3 }] },
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の牙Ⅳ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅳ', required: 3 }, { name: '融光種痺賊竜の尻尾Ⅳ', required: 3 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の牙Ⅳ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅳ', required: 3 }, { name: '融光種痺賊竜の尻尾Ⅳ', required: 3 }] },
+    { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅴ', required: 4 }, { name: '融光種痺賊竜の牙Ⅴ', required: 4 }, { name: '融光種痺賊竜の頭巾殻Ⅴ', required: 4 }, { name: '融光種痺賊竜の尻尾Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }, { name: '融光種痺賊竜の頭巾殻Ⅵ', required: 4 }, { name: '融光種痺賊竜の尻尾Ⅵ', required: 4 }] },
+    { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }, { name: '融光種痺賊竜の頭巾殻Ⅵ', required: 4 }, { name: '融光種痺賊竜の尻尾Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-dianero-helm', name: 'ディアネロヘルムⅥ', type: '防具・頭', skill: '龍属性ダメージUP Lv2 / 怖いもの無し Lv1 / ガードテクニック Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '上質な黒巻き角Ⅵ', required: 4 }, { name: '角竜の骨髄Ⅵ', required: 4 }], upgrades: [
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '上質な黒巻き角Ⅵ', required: 4 }, { name: '角竜の骨髄Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-dianero-coil', name: 'ディアネロコイルⅥ', type: '防具・腰', skill: '龍属性ダメージUP Lv3 / 気絶耐性 Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }, { name: '角竜の尾甲Ⅵ', required: 4 }], upgrades: [
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }, { name: '角竜の尾甲Ⅵ', required: 4 }] },
+  ] },
 ]
 
 type CatalogMaterialInfo = { id: string; name: string; category: '狩魂玉' | 'モンスター素材' | '採取素材'; source: string }
@@ -942,7 +998,7 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   // --- 2026-11-28 追加：狩魂玉Ⅴ・ⅥとⅡ〜Ⅳ・新モンスター素材（102件） ---
   { id: 'catalog-mat-hunters-jade-5', name: '狩魂玉Ⅴ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅴ、遠征試練、調査ポイント交換、フィールド狩猟' },
   { id: 'catalog-mat-hunters-jade-6', name: '狩魂玉Ⅵ', category: '狩魂玉', source: '巣穴の狩猟 難易度Ⅵ、遠征試練、調査ポイント交換、フィールド狩猟' },
-  { id: 'catalog-mat-radiant-crystal', name: '輝光結晶', category: 'モンスター素材', source: 'ルガ・エアルダ' },
+  { id: 'catalog-mat-radiant-crystal', name: '輝光の結晶', category: 'モンスター素材', source: 'ルガ・エアルダ' },
   { id: 'catalog-mat-sharp-claw', name: '鋭い爪', category: 'モンスター素材', source: 'ジャグラス・シャムオス（剥ぎ取り）・調査ポイント交換' },
   { id: 'catalog-mat-monster-fluid', name: 'モンスターの体液', category: 'モンスター素材', source: '小型モンスター' },
   { id: 'catalog-mat-vespoid-shell', name: '大羽虫の甲殻', category: 'モンスター素材', source: '小型モンスター' },
@@ -1153,6 +1209,79 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-tzitzi-ya-ku-photophore-4', name: '眩鳥の発光膜Ⅳ', category: 'モンスター素材', source: 'ツィツィヤック（巣穴の狩猟）' },
   { id: 'catalog-mat-tzitzi-ya-ku-scale-4', name: 'ツィツィヤックの鱗Ⅳ', category: 'モンスター素材', source: 'ツィツィヤック（巣穴の狩猟）' },
 
+  { id: 'catalog-mat-radiant-jyura-scale-2', name: '融光種泥魚竜の鱗Ⅱ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-shell-2', name: '融光種泥魚竜の甲殻Ⅱ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-scale-3', name: '融光種泥魚竜の鱗Ⅲ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-shell-3', name: '融光種泥魚竜の甲殻Ⅲ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-scale-4', name: '融光種泥魚竜の鱗Ⅳ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-shell-4', name: '融光種泥魚竜の甲殻Ⅳ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-scale-5', name: '融光種泥魚竜の鱗Ⅴ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-shell-5', name: '融光種泥魚竜の甲殻Ⅴ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-scale-6', name: '融光種泥魚竜の鱗Ⅵ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-jyura-shell-6', name: '融光種泥魚竜の甲殻Ⅵ', category: 'モンスター素材', source: '融光種ジュラトドス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tobi-pelt-3', name: '融光種飛雷竜の毛皮Ⅲ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tobi-membrane-3', name: '融光種飛雷竜の皮膜Ⅲ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tobi-pelt-4', name: '融光種飛雷竜の毛皮Ⅳ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tobi-membrane-4', name: '融光種飛雷竜の皮膜Ⅳ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-legiana-hide-4', name: 'レイギエナの皮Ⅳ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-claw-4', name: 'レイギエナの爪Ⅳ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-radiant-tobi-pelt-5', name: '融光種飛雷竜の毛皮Ⅴ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tobi-membrane-5', name: '融光種飛雷竜の皮膜Ⅴ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-legiana-hide-5', name: 'レイギエナの皮Ⅴ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-claw-5', name: 'レイギエナの爪Ⅴ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-radiant-tobi-pelt-6', name: '融光種飛雷竜の毛皮Ⅵ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tobi-membrane-6', name: '融光種飛雷竜の皮膜Ⅵ', category: 'モンスター素材', source: '融光種トビカガチ（入手方法未確認）' },
+  { id: 'catalog-mat-legiana-hide-6', name: 'レイギエナの皮Ⅵ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-legiana-claw-6', name: 'レイギエナの爪Ⅵ', category: 'モンスター素材', source: 'レイギエナ（巣穴の狩猟）' },
+  { id: 'catalog-mat-radiant-pink-rathian-scale-5', name: '融光種桜火竜の上鱗Ⅴ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-pink-rathian-carapace-5', name: '融光種桜火竜の堅殻Ⅴ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathian-plate-5', name: '融光種雌火竜の逆鱗Ⅴ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathian-shell-5', name: '融光種雌火竜の甲殻Ⅴ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathian-wing-membrane-5', name: '融光種雌火竜の翼膜Ⅴ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-scale-5', name: '融光種火竜の鱗Ⅴ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-wing-membrane-5', name: '融光種火竜の翼膜Ⅴ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-plate-5', name: '融光種火竜の逆鱗Ⅴ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-shell-5', name: '融光種火竜の甲殻Ⅴ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-legiana-scale-5', name: '融光種風漂竜の鱗Ⅴ', category: 'モンスター素材', source: '融光種レイギエナ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-legiana-hide-5', name: '融光種風漂竜の皮Ⅴ', category: 'モンスター素材', source: '融光種レイギエナ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-pink-rathian-scale-6', name: '融光種桜火竜の上鱗Ⅵ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-pink-rathian-carapace-6', name: '融光種桜火竜の堅殻Ⅵ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathian-plate-6', name: '融光種雌火竜の逆鱗Ⅵ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathian-shell-6', name: '融光種雌火竜の甲殻Ⅵ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathian-wing-membrane-6', name: '融光種雌火竜の翼膜Ⅵ', category: 'モンスター素材', source: '融光種桜火竜リオレイア（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-scale-6', name: '融光種火竜の鱗Ⅵ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-wing-membrane-6', name: '融光種火竜の翼膜Ⅵ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-plate-6', name: '融光種火竜の逆鱗Ⅵ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-rathalos-shell-6', name: '融光種火竜の甲殻Ⅵ', category: 'モンスター素材', source: '融光種リオレウス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-legiana-scale-6', name: '融光種風漂竜の鱗Ⅵ', category: 'モンスター素材', source: '融光種レイギエナ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-legiana-hide-6', name: '融光種風漂竜の皮Ⅵ', category: 'モンスター素材', source: '融光種レイギエナ（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tzitzi-scale-4', name: '融光種眩鳥の鱗Ⅳ', category: 'モンスター素材', source: '融光種ツィツィヤック（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tzitzi-hide-4', name: '融光種眩鳥の皮Ⅳ', category: 'モンスター素材', source: '融光種ツィツィヤック（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tzitzi-scale-5', name: '融光種眩鳥の鱗Ⅴ', category: 'モンスター素材', source: '融光種ツィツィヤック（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tzitzi-hide-5', name: '融光種眩鳥の皮Ⅴ', category: 'モンスター素材', source: '融光種ツィツィヤック（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tzitzi-scale-6', name: '融光種眩鳥の鱗Ⅵ', category: 'モンスター素材', source: '融光種ツィツィヤック（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-tzitzi-hide-6', name: '融光種眩鳥の皮Ⅵ', category: 'モンスター素材', source: '融光種ツィツィヤック（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-scale-3', name: '融光種痺賊竜の鱗Ⅲ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-fang-3', name: '融光種痺賊竜の牙Ⅲ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-hood-3', name: '融光種痺賊竜の頭巾殻Ⅲ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-tail-3', name: '融光種痺賊竜の尻尾Ⅲ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-scale-4', name: '融光種痺賊竜の鱗Ⅳ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-fang-4', name: '融光種痺賊竜の牙Ⅳ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-hood-4', name: '融光種痺賊竜の頭巾殻Ⅳ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-tail-4', name: '融光種痺賊竜の尻尾Ⅳ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-scale-5', name: '融光種痺賊竜の鱗Ⅴ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-fang-5', name: '融光種痺賊竜の牙Ⅴ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-hood-5', name: '融光種痺賊竜の頭巾殻Ⅴ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-tail-5', name: '融光種痺賊竜の尻尾Ⅴ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-scale-6', name: '融光種痺賊竜の鱗Ⅵ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-fang-6', name: '融光種痺賊竜の牙Ⅵ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-hood-6', name: '融光種痺賊竜の頭巾殻Ⅵ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-radiant-girros-tail-6', name: '融光種痺賊竜の尻尾Ⅵ', category: 'モンスター素材', source: '融光種ドスギルオス（入手方法未確認）' },
+  { id: 'catalog-mat-black-diablos-carapace-6', name: '黒角竜の堅殻Ⅵ', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-black-diablos-horn-6', name: '上質な黒巻き角Ⅵ', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-marrow-6', name: '角竜の骨髄Ⅵ', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-fang-6', name: '角竜の牙Ⅵ', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-diablos-tail-shell-6', name: '角竜の尾甲Ⅵ', category: 'モンスター素材', source: '黒ディアブロス（巣穴の狩猟）' },
 ]
 
 type CatalogMonster = { id: string; name: string; species: string; weakness: string; field: string; radiant: boolean; materials: string[]; note: string; image: string; radiantImage?: string }
@@ -1198,9 +1327,9 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R7〜R8・Ⅲ（強化）', attack: '—', element: '—', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
     { label: 'R9〜R10・Ⅳ（強化）', attack: '—', element: '—', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
     { label: 'R11・Ⅴ（強化）', attack: '591', element: '—', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
-    { label: 'R12・Ⅴ（強化）', attack: '697', element: '—', materials: [{ name: '輝光結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
-    { label: 'R13・Ⅵ（強化）', attack: '812', element: '—', materials: [{ name: '輝光結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
-    { label: 'R14・Ⅵ（強化）', attack: '936', element: '火 468', materials: [{ name: '輝光結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '697', element: '—', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '812', element: '—', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '936', element: '火 468', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '鉄鉱石', required: 4 }] },
   ], upgradeNote: '' },
   { id: 'catalog-wpn-longsword', name: 'ボーンショテルⅠ', weaponType: '太刀', feature: '気刃ゲージを溜めて放つ大技。間合いと手数で攻める', attack: 101, element: '—', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
     { label: 'R4・Ⅰ（強化）', attack: '144', element: '睡眠 72', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
@@ -1239,6 +1368,55 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R6・Ⅱ（強化）', attack: '211', element: '火 105', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅱ', required: 2 }, { name: 'アンジャナフの牙Ⅱ', required: 2 }] },
     { label: 'R7・Ⅱ（強化）', attack: '274', element: '火 137', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの毛皮Ⅱ', required: 3 }, { name: 'アンジャナフの牙Ⅱ', required: 3 }] },
   ], upgradeNote: 'R8以降は未確認' },
+  { id: 'catalog-wpn-radiant-aqua-assault', name: '融光種アクアアサルトⅡ', weaponType: 'ヘビィボウガン', feature: '水属性のヘビィボウガン。主人公の最強装備（水属性）に使う。', attack: 210, element: '水 105', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種泥魚竜の鱗Ⅱ', required: 2 }, { name: '融光種泥魚竜の甲殻Ⅱ', required: 2 }], upgrades: [
+    { label: 'R7・Ⅲ（強化）', attack: '274', element: '水 137', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種泥魚竜の鱗Ⅱ', required: 3 }, { name: '融光種泥魚竜の甲殻Ⅱ', required: 3 }] },
+    { label: 'R8・Ⅲ（強化）', attack: '346', element: '水 173', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種泥魚竜の鱗Ⅲ', required: 3 }, { name: '融光種泥魚竜の甲殻Ⅲ', required: 3 }] },
+    { label: 'R9・Ⅳ（強化）', attack: '429', element: '水 215', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種泥魚竜の鱗Ⅲ', required: 3 }, { name: '融光種泥魚竜の甲殻Ⅲ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '521', element: '水 261', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種泥魚竜の鱗Ⅳ', required: 3 }, { name: '融光種泥魚竜の甲殻Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '624', element: '水 312', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種泥魚竜の鱗Ⅳ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅳ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '735', element: '水 368', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種泥魚竜の鱗Ⅴ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '857', element: '水 428', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種泥魚竜の鱗Ⅴ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '988', element: '水 494', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種泥魚竜の鱗Ⅵ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅵ', required: 4 }] },
+  ], upgradeNote: 'R8からは融光種ウォーターキャノンに改名します。' },
+  { id: 'catalog-wpn-radiant-kagachi-boar', name: '融光種カガチノシシⅢ', weaponType: 'ヘビィボウガン', feature: '雷属性のヘビィボウガン。主人公の最強装備（雷属性）に使う。', attack: 251, element: '雷 126', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8・Ⅲ（強化）', attack: '318', element: '雷 159', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
+    { label: 'R9・Ⅳ（強化）', attack: '394', element: '雷 197', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '479', element: '雷 240', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅳ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '573', element: '雷 286', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅳ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅳ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '676', element: '雷 338', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '787', element: '雷 394', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '908', element: '雷 454', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅵ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅵ', required: 4 }] },
+  ], upgradeNote: '' },
+  { id: 'catalog-wpn-rosettes', name: 'ロゼッテスⅢ', weaponType: 'ヘビィボウガン', feature: '氷属性のヘビィボウガン。主人公の最強装備（氷属性）に使う。通常種レイギエナの武器。', attack: 346, element: '氷 173', rarity: 8, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+    { label: 'R9・Ⅳ（強化）', attack: '429', element: '氷 215', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '521', element: '氷 261', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅳ', required: 3 }, { name: 'レイギエナの爪Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '624', element: '氷 312', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'レイギエナの皮Ⅳ', required: 4 }, { name: 'レイギエナの爪Ⅳ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '735', element: '氷 368', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: 'レイギエナの皮Ⅴ', required: 4 }, { name: 'レイギエナの爪Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '857', element: '氷 428', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'レイギエナの皮Ⅴ', required: 4 }, { name: 'レイギエナの爪Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '988', element: '氷 494', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'レイギエナの皮Ⅵ', required: 4 }, { name: 'レイギエナの爪Ⅵ', required: 4 }] },
+  ], upgradeNote: 'R10からはロゼッテス改に改名します。' },
+  { id: 'catalog-wpn-ryukotsu-cannon', name: '龍骨砲Ⅰ', weaponType: 'ヘビィボウガン', feature: '龍属性のヘビィボウガン。主人公の最強装備（龍属性）に使う。', attack: 111, element: '龍 55', rarity: 4, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '太古の大骨', required: 1 }], upgrades: [
+    { label: 'R5・Ⅱ（強化）', attack: '154', element: '龍 77', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }, { name: '太古の大骨', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '206', element: '龍 103', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }, { name: '太古の大骨', required: 2 }] },
+    { label: 'R7・Ⅲ（強化）', attack: '268', element: '龍 134', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '竜骨【小】', required: 3 }, { name: '太古の大骨', required: 3 }] },
+    { label: 'R8・Ⅲ（強化）', attack: '339', element: '龍 170', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '竜骨【小】', required: 3 }, { name: '太古の大骨', required: 3 }] },
+    { label: 'R9・Ⅳ（強化）', attack: '420', element: '龍 210', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '竜骨【小】', required: 3 }, { name: '太古の大骨', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '510', element: '龍 255', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '竜骨【小】', required: 3 }, { name: '太古の大骨', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '610', element: '龍 305', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '720', element: '龍 360', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '839', element: '龍 419', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '967', element: '龍 484', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
+  ], upgradeNote: '' },
+]
+
+type CatalogBestSet = { id: string; name: string; attribute: string; setSkill: string; note: string; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
+
+const catalogBestSets: CatalogBestSet[] = [
+  { id: 'best-set-fire', name: '主人公の最強装備・火属性', attribute: '火属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-heavybowgun' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-reus-arms' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-rad-reus-greaves' }] },
+  { id: 'best-set-water', name: '主人公の最強装備・水属性', attribute: '水属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-assault' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-tzitzi-coil' }, { kind: 'armor', catalogId: 'catalog-rad-tzitzi-greaves' }] },
+  { id: 'best-set-thunder', name: '主人公の最強装備・雷属性', attribute: '雷属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-kagachi-boar' }, { kind: 'armor', catalogId: 'catalog-kadachi-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-rad-girros-coil' }, { kind: 'armor', catalogId: 'catalog-ingot-greaves' }] },
+  { id: 'best-set-ice', name: '主人公の最強装備・氷属性', attribute: '氷属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-rosettes' }, { kind: 'armor', catalogId: 'catalog-rad-giena-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-chainmail-belt' }, { kind: 'armor', catalogId: 'catalog-highmetal-greaves' }] },
+  { id: 'best-set-dragon', name: '主人公の最強装備・龍属性', attribute: '龍属性', setSkill: '黒角竜の堅壁 / 桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-ryukotsu-cannon' }, { kind: 'armor', catalogId: 'catalog-dianero-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-arms' }, { kind: 'armor', catalogId: 'catalog-dianero-coil' }, { kind: 'armor', catalogId: 'catalog-bone-greaves' }] },
 ]
 
 function readStorage<T>(key: string, fallback: T) {
@@ -1393,14 +1571,12 @@ function App() {
     setActionMessage('素材を更新しました。')
   }
 
-  function addToWishlist(name: string, type: string, icon: string, catalogMaterials: CatalogMaterial[], extraMaterials: CatalogMaterial[] = []) {
-    if (equipment.some((item) => item.name === name)) {
-      setActionMessage('すでにウィッシュリストにあります。')
-      return
-    }
+  // 図鑑の必要素材と強化素材を素材管理に登録し、装備の必要素材（requirements）を返す。
+  // nextMaterials は呼び出し側が用意した配列で、登録結果がその場で反映される。
+  // セット追加のように複数装備を一度に追加するときも、同じ配列を使い回すことで素材の合算が正しく行われる。
+  function registerCatalogMaterials(nextMaterials: Material[], catalogMaterials: CatalogMaterial[], extraMaterials: CatalogMaterial[]): Requirement[] {
     // 図鑑の必要素材を、素材管理になければ所持数 0 で追加する。
     // すでにある素材は、今回の装備に必要な分だけ必要数を増やす（同じ素材を使う装備を複数追加したときに合計が合うように）。
-    const nextMaterials = [...materials]
     const requirements: Requirement[] = catalogMaterials.map((catalogMaterial) => {
       const index = nextMaterials.findIndex((material) => material.name === catalogMaterial.name)
       if (index >= 0) {
@@ -1425,6 +1601,16 @@ function App() {
       }
       nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 0, required: total })
     })
+    return requirements
+  }
+
+  function addToWishlist(name: string, type: string, icon: string, catalogMaterials: CatalogMaterial[], extraMaterials: CatalogMaterial[] = []) {
+    if (equipment.some((item) => item.name === name)) {
+      setActionMessage('すでにウィッシュリストにあります。')
+      return
+    }
+    const nextMaterials = [...materials]
+    const requirements = registerCatalogMaterials(nextMaterials, catalogMaterials, extraMaterials)
     setMaterials(nextMaterials)
     setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: 0, icon, requirements }])
     setActionMessage(`「${name}」をウィッシュリストに追加しました。`)
@@ -1442,6 +1628,38 @@ function App() {
     if (!catalog) return
     const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
     addToWishlist(catalog.name, `武器・${catalog.weaponType}`, '⚔', catalog.materials, upgradeMaterials)
+  }
+
+  function addBestSetToWishlist(setId: string) {
+    const set = catalogBestSets.find((item) => item.id === setId)
+    if (!set) return
+    // 注意: addWeaponToWishlist / addCatalogToWishlist を6回呼ぶ方法では、setMaterials が
+    // クロージャの古い materials から計算されるため、最後の1点分の素材しか残らない。
+    // そのため登録処理を共通化した registerCatalogMaterials を使い、6点分を1つの配列に
+    // まとめてから一度だけ setMaterials / setEquipment する。
+    const nextMaterials = [...materials]
+    const newEntries: Equipment[] = []
+    set.pieces.forEach((piece) => {
+      if (piece.kind === 'weapon') {
+        const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
+        if (!catalog) return
+        if (equipment.some((item) => item.name === catalog.name) || newEntries.some((item) => item.name === catalog.name)) return
+        const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+        const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
+        newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: `武器・${catalog.weaponType}`, progress: 0, icon: '⚔', requirements })
+        return
+      }
+      const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
+      if (!catalog) return
+      if (equipment.some((item) => item.name === catalog.name) || newEntries.some((item) => item.name === catalog.name)) return
+      const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+      const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
+      newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements })
+    })
+    if (newEntries.length === 0) return
+    setMaterials(nextMaterials)
+    setEquipment((items) => [...items, ...newEntries])
+    setActionMessage(`「${set.name}」の${newEntries.length}点をウィッシュリストに追加しました。`)
   }
 
   function addCatalogMaterialToMaterials(materialName: string) {
@@ -1617,7 +1835,7 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
       <p className="nav-label">MENU</p>
-      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#monster-catalog">🐉 <span>モンスター図鑑</span></a><a className="nav-item" href="#weapon-catalog">🗡 <span>武器図鑑</span></a><a className="nav-item" href="#equipment-sets">▤ <span>装備セット</span></a></nav>
+      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#monster-catalog">🐉 <span>モンスター図鑑</span></a><a className="nav-item" href="#weapon-catalog">🗡 <span>武器図鑑</span></a><a className="nav-item" href="#best-equipment">★ <span>最強装備</span></a><a className="nav-item" href="#equipment-sets">▤ <span>装備セット</span></a></nav>
       <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main" id="home">
@@ -1981,6 +2199,45 @@ function App() {
             )
           })}
           {visibleWeaponCatalog.length === 0 && <p className="empty-state">該当する武器はありません。</p>}
+        </div>
+      </section>
+      <section className="panel catalog-panel" id="best-equipment">
+        <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{catalogBestSets.length} セット</span></div>
+        <p className="catalog-note">game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。</p>
+        <div className="catalog-list">
+          {catalogBestSets.map((set) => {
+            const pieces = set.pieces.map((piece) => {
+              if (piece.kind === 'weapon') {
+                const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
+                return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
+              }
+              const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
+              return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
+            })
+            const remaining = pieces.filter((piece) => !piece.added).length
+            return (
+              <article className="catalog-row" key={set.id}>
+                <div className="catalog-info">
+                  <strong>{set.name}</strong>
+                  <small>{set.attribute} ・ セットスキル: {set.setSkill}</small>
+                  <small>{set.note}</small>
+                  <div className="requirements">
+                    {pieces.map((piece) => (
+                      <span className="requirement" key={piece.key}>{piece.part}：{piece.name}{piece.added ? '（追加済み）' : ''}</span>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="catalog-add-button"
+                  onClick={() => addBestSetToWishlist(set.id)}
+                  disabled={remaining === 0}
+                >
+                  {remaining === 0 ? 'セット追加済み' : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
+                </button>
+              </article>
+            )
+          })}
         </div>
       </section>
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
