@@ -1426,7 +1426,40 @@ function readStorage<T>(key: string, fallback: T) {
   } catch { return fallback }
 }
 
+type Page = 'home' | 'equipment' | 'materials' | 'equipment-sets' | 'catalog' | 'material-catalog' | 'monster-catalog' | 'weapon-catalog' | 'best-equipment'
+const pageNames: Record<Page, string> = { home: 'ホーム', equipment: '装備一覧', materials: '素材管理', 'equipment-sets': '装備セット', catalog: '装備図鑑', 'material-catalog': '素材図鑑', 'monster-catalog': 'モンスター図鑑', 'weapon-catalog': '武器図鑑', 'best-equipment': '最強装備' }
+const pageOrder: Page[] = ['home', 'equipment', 'materials', 'equipment-sets', 'catalog', 'material-catalog', 'monster-catalog', 'weapon-catalog', 'best-equipment']
+const navItems: { page: Page; icon: string; label: string }[] = [
+  { page: 'home', icon: '⌂', label: 'ホーム' },
+  { page: 'equipment', icon: '⚔', label: '装備一覧' },
+  { page: 'equipment', icon: '☆', label: 'ウィッシュリスト' },
+  { page: 'materials', icon: '◈', label: '素材管理' },
+  { page: 'catalog', icon: '📖', label: '装備図鑑' },
+  { page: 'material-catalog', icon: '◈', label: '素材図鑑' },
+  { page: 'monster-catalog', icon: '🐉', label: 'モンスター図鑑' },
+  { page: 'weapon-catalog', icon: '🗡', label: '武器図鑑' },
+  { page: 'best-equipment', icon: '★', label: '最強装備' },
+  { page: 'equipment-sets', icon: '▤', label: '装備セット' },
+]
+
 function App() {
+  const [page, setPage] = useState<Page>(() => {
+    const hash = window.location.hash.replace('#', '')
+    return (pageOrder as string[]).includes(hash) ? (hash as Page) : 'home'
+  })
+  function goToPage(next: Page) {
+    setPage(next)
+    window.history.pushState(null, '', `#${next}`)
+    window.scrollTo(0, 0)
+  }
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace('#', '')
+      if ((pageOrder as string[]).includes(hash)) setPage(hash as Page)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
   const [equipment, setEquipment] = useState<Equipment[]>(() => readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] })))
   const [materials, setMaterials] = useState<Material[]>(() => readStorage('mho-materials', sampleMaterials))
   const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
@@ -1835,11 +1868,11 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
       <p className="nav-label">MENU</p>
-      <nav><a className="nav-item active" href="#home">⌂ <span>ホーム</span></a><a className="nav-item" href="#equipment">⚔ <span>装備一覧</span></a><a className="nav-item" href="#equipment">☆ <span>ウィッシュリスト</span></a><a className="nav-item" href="#materials">◈ <span>素材管理</span></a><a className="nav-item" href="#catalog">📖 <span>装備図鑑</span></a><a className="nav-item" href="#material-catalog">◈ <span>素材図鑑</span></a><a className="nav-item" href="#monster-catalog">🐉 <span>モンスター図鑑</span></a><a className="nav-item" href="#weapon-catalog">🗡 <span>武器図鑑</span></a><a className="nav-item" href="#best-equipment">★ <span>最強装備</span></a><a className="nav-item" href="#equipment-sets">▤ <span>装備セット</span></a></nav>
-      <div className="sidebar-bottom"><a className="nav-item" href="#home">⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
+      <nav>{navItems.map((item) => (<a key={item.label} className={page === item.page ? 'nav-item active' : 'nav-item'} href={`#${item.page}`} onClick={(event) => { event.preventDefault(); goToPage(item.page) }}>{item.icon} <span>{item.label}</span></a>))}</nav>
+      <div className="sidebar-bottom"><a className={page === 'home' ? 'nav-item active' : 'nav-item'} href="#home" onClick={(event) => { event.preventDefault(); goToPage('home') }}>⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
-    <main className="main" id="home">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>ホーム</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && <><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button></>}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+    <main className="main">
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && <><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button></>}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
       {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
@@ -1880,10 +1913,9 @@ function App() {
         </div>
       )}
       <p className="sample-notice">SAMPLE DATA ・ 初期表示の装備・素材・数値はサンプルです。追加した項目はこのブラウザに保存されます。</p>
-      <section className="welcome"><div><p className="eyebrow gold">HUNTER'S RECORD</p><h2>狩猟の準備を、<br />ここから始めよう。</h2><p>装備の目標も、素材の収集状況も、すべてここで管理。</p></div><div className="welcome-emblem">⚔</div></section>
-      <section className="stats-grid"><article className="stat-card"><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card"><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card"><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>登録素材の平均収集率</small></article><article className="stat-card"><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span> 件</span></strong><small>必要素材を満たした装備</small></article></section>
-      <div className="content-grid">
-        <section className="panel equipment-panel" id="equipment">
+      {page === 'home' && (<><section className="welcome"><div><p className="eyebrow gold">HUNTER'S RECORD</p><h2>狩猟の準備を、<br />ここから始めよう。</h2><p>装備の目標も、素材の収集状況も、すべてここで管理。</p></div><div className="welcome-emblem">⚔</div></section>
+      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>登録素材の平均収集率</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span> 件</span></strong><small>必要素材を満たした装備</small></article></section></>)}
+        {page === 'equipment' && (<section className="panel equipment-panel" id="equipment">
           <div className="panel-heading"><div><p className="eyebrow">YOUR GOALS</p><h3>ウィッシュリスト</h3></div><button className="panel-action" onClick={() => setShowEquipmentForm((value) => !value)}>+ 装備を追加</button></div>
           {showEquipmentForm && <form className="add-form" onSubmit={addEquipment}><input name="equipmentName" placeholder="装備名" required /><input name="equipmentType" placeholder="武器種・防具種" required /><input name="equipmentProgress" type="number" min="0" max="100" placeholder="進捗 (%)" required /><button type="submit">登録</button></form>}
           <div className="list-tools"><label>⌕ <input aria-label="装備を検索" value={equipmentQuery} onChange={(event) => setEquipmentQuery(event.target.value)} placeholder="装備名・武器種で検索" /></label><span>{visibleEquipment.length} 件表示</span></div>
@@ -1973,8 +2005,8 @@ function App() {
             ))}
             {visibleEquipment.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
           </div>
-        </section>
-        <section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了</button></div><div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}>{editingMaterial?.id === item.id ? (
+        </section>)}
+        {page === 'materials' && (<section className="panel materials-panel" id="materials"><div className="panel-heading"><div><p className="eyebrow">MATERIAL STATUS</p><h3>不足素材</h3></div><button className="panel-action" onClick={() => setShowMaterialForm((value) => !value)}>+ 素材を追加</button></div>{showMaterialForm && <form className="add-form material-form" onSubmit={addMaterial}><input name="materialName" placeholder="素材名" required /><input name="materialOwned" type="number" min="0" placeholder="所持数" required /><input name="materialRequired" type="number" min="1" placeholder="必要数" required /><button type="submit">登録</button></form>}<div className="list-tools"><label>⌕ <input aria-label="素材を検索" value={materialQuery} onChange={(event) => setMaterialQuery(event.target.value)} placeholder="素材名で検索" /></label><span>{visibleMaterials.length} 件表示</span></div><div className="filter-buttons"><button className={materialFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialFilter('all')}>すべて</button><button className={materialFilter === 'missing' ? 'selected' : ''} onClick={() => setMaterialFilter('missing')}>不足中</button><button className={materialFilter === 'complete' ? 'selected' : ''} onClick={() => setMaterialFilter('complete')}>収集完了</button></div><div className="material-list">{visibleMaterials.map((item) => <article className="material-row" key={item.id}>{editingMaterial?.id === item.id ? (
                   <form className="edit-form" onSubmit={saveMaterialEdit}>
                     <input name="editMaterialName" defaultValue={editingMaterial.name} placeholder="素材名" required />
                     <label>必要数 <input name="editMaterialRequired" type="number" min="1" defaultValue={editingMaterial.required} required /></label>
@@ -1983,9 +2015,8 @@ function App() {
                   </form>
                 ) : (
                   <><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
-                )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>
-      </div>
-      <section className="panel catalog-panel" id="equipment-sets">
+                )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>)}
+      {page === 'equipment-sets' && (<section className="panel catalog-panel" id="equipment-sets">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
         <p className="catalog-note">武器と防具を1セットにまとめると、セット全体の進捗と、足りない素材の合計がわかります。</p>
         {showSetForm && (
@@ -2054,8 +2085,8 @@ function App() {
           })}
           {equipmentSets.length === 0 && <p className="empty-state">装備セットはまだありません。「+ セットを作る」から作れます。</p>}
         </div>
-      </section>
-      <section className="panel catalog-panel" id="catalog">
+      </section>)}
+      {page === 'catalog' && (<section className="panel catalog-panel" id="catalog">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
         <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。</p>
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
@@ -2097,8 +2128,8 @@ function App() {
           })}
           {visibleCatalog.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
         </div>
-      </section>
-      <section className="panel catalog-panel" id="material-catalog">
+      </section>)}
+      {page === 'material-catalog' && (<section className="panel catalog-panel" id="material-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MATERIAL DATABASE</p><h3>素材図鑑</h3></div><span className="catalog-count">{visibleMaterialCatalog.length} 件</span></div>
         <p className="catalog-note">素材の入手場所と、どの装備に使われるかがわかります。素材管理に追加すれば、自分の所持数と一緒に管理できます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="素材図鑑を検索" value={materialCatalogQuery} onChange={(event) => setMaterialCatalogQuery(event.target.value)} placeholder="素材名・入手先で検索" /></label><span>{visibleMaterialCatalog.length} 件表示</span></div>
@@ -2128,8 +2159,8 @@ function App() {
           })}
           {visibleMaterialCatalog.length === 0 && <p className="empty-state">該当する素材はありません。</p>}
         </div>
-      </section>
-      <section className="panel catalog-panel" id="monster-catalog">
+      </section>)}
+      {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
         <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
@@ -2152,8 +2183,8 @@ function App() {
           ))}
           {visibleMonsterCatalog.length === 0 && <p className="empty-state">該当するモンスターはありません。</p>}
         </div>
-      </section>
-      <section className="panel catalog-panel" id="weapon-catalog">
+      </section>)}
+      {page === 'weapon-catalog' && (<section className="panel catalog-panel" id="weapon-catalog">
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
         <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。</p>
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
@@ -2200,8 +2231,8 @@ function App() {
           })}
           {visibleWeaponCatalog.length === 0 && <p className="empty-state">該当する武器はありません。</p>}
         </div>
-      </section>
-      <section className="panel catalog-panel" id="best-equipment">
+      </section>)}
+      {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{catalogBestSets.length} セット</span></div>
         <p className="catalog-note">game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。</p>
         <div className="catalog-list">
@@ -2239,10 +2270,10 @@ function App() {
             )
           })}
         </div>
-      </section>
+      </section>)}
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
     </main>
-    <nav className="mobile-nav"><a className="active" href="#home"><span>⌂</span>ホーム</a><a href="#equipment"><span>⚔</span>装備</a><a href="#equipment"><span>☆</span>ウィッシュ</a><a href="#materials"><span>◈</span>素材</a></nav>
+    <nav className="mobile-nav">{navItems.map((item) => (<a key={item.label} className={page === item.page ? 'active' : ''} href={`#${item.page}`} onClick={(event) => { event.preventDefault(); goToPage(item.page) }}><span>{item.icon}</span>{item.label}</a>))}</nav>
   </div>
 }
 
