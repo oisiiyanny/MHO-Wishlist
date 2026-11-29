@@ -2676,6 +2676,7 @@ const characterImages: Record<string, string[]> = {
   'スティリア': ['https://monsterhunterwiki.org/images/c/c2/MHOutlanders-Stylia_Profile_Icon_001.webp'],
   'マドレ': ['https://monsterhunterwiki.org/images/8/8f/MHOutlanders-Madelyn_Profile_Icon_001.webp'],
   'フィーヤ': ['https://monsterhunterwiki.org/images/7/7e/MHOutlanders-Freya_Profile_Icon_001.webp'],
+  'ヘイズ': ['https://monsterhunterwiki.org/images/6/62/MHOutlanders-Haze_Profile_Icon_001.webp'],
 }
 
 const catalogBestSets: CatalogBestSet[] = [
@@ -4213,7 +4214,7 @@ function App() {
             </button>
           ))}
         </div>
-        <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option><option value="フィーヤ">フィーヤ（{bestSetCharacterCount('フィーヤ')}セット）</option></select></label>{bestSetCharacter !== 'すべて' && (<span className="character-filter-images">{(characterImages[bestSetCharacter] ?? []).map((src, index) => (
+        <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option><option value="フィーヤ">フィーヤ（{bestSetCharacterCount('フィーヤ')}セット）</option><option value="ヘイズ">ヘイズ（{bestSetCharacterCount('ヘイズ')}セット）</option></select></label>{bestSetCharacter !== 'すべて' && (<span className="character-filter-images">{(characterImages[bestSetCharacter] ?? []).map((src, index) => (
                       <img key={index} className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                     ))}</span>)}<span>{visibleBestSets.length} 件表示</span></div>
         <div className="catalog-list">
@@ -4261,6 +4262,7 @@ function App() {
               </article>
             )
           })}
+          {visibleBestSets.length === 0 && <p className="empty-state">このキャラクターの最強装備はまだありません。</p>}
         </div>
       </section>)}
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
