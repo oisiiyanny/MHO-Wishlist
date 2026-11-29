@@ -3,9 +3,24 @@
 // ここでは画面の状態（useState）を触らない。データを受け取り、新しいデータを返すだけ。
 
 export type Requirement = { materialId: string; required: number }
-export type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number }
+export type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number; bestSetCharacters?: string[] }
 export type Material = { id: string; name: string; owned: number; required: number }
 export type EquipmentSet = { id: string; name: string; equipmentIds: string[] }
+
+// 最強装備セットからウィッシュリストに追加された装備に、そのセットのキャラクターを記録する。
+// bestSetCharacters は任意項目。古いデータ（項目なし）でもそのまま読め、表示はなしになる。
+// 同じ装備が複数のキャラクターのセットに入っている場合は複数記録し、重複は除く。
+export function withBestSetCharacter(equip: Equipment, character: string): Equipment {
+  const current = bestSetCharactersOf(equip)
+  if (current.includes(character)) return equip
+  return { ...equip, bestSetCharacters: [...current, character] }
+}
+
+// 装備に記録された最強装備セットのキャラクター一覧を返す。
+// 項目がない古いデータや、壊れた値（配列以外）の場合は空配列を返す。
+export function bestSetCharactersOf(equip: Equipment): string[] {
+  return Array.isArray(equip.bestSetCharacters) ? equip.bestSetCharacters.filter((character): character is string => typeof character === 'string') : []
+}
 
 export function canCraft(equip: Equipment, materials: Material[]): boolean {
   if (equip.progress === 100) return false

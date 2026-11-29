@@ -220,6 +220,26 @@
   flex-shrink: 0;
 }
 
+/* ウィッシュリストの装備行に表示する、最強装備セットのキャラクターのポートレート。
+   .character-image（56×68）の半分ほどの小ささで、装備名の下に並べる。
+   主人公は男女2枚とも表示される。切れた画像は onError で非表示になる。 */
+.wishlist-character-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.wishlist-character-icon {
+  width: 28px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #241f18;
+  border: 1px solid #B8862E;
+  flex-shrink: 0;
+}
+
 .catalog-add-button {
   color: #F2C063;
   background: rgba(202, 144, 48, 0.13);
