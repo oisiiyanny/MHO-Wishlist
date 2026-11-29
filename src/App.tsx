@@ -2631,6 +2631,9 @@ function App() {
   const [authError, setAuthError] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
   const [showHuntDialog, setShowHuntDialog] = useState<{ monsterId: string; monsterName: string; materials: string[] } | null>(null)
+  const autoSaveReadyRef = useRef(false)
+  const authUserEmailRef = useRef<string | null>(null)
+  const firstAutoSaveRunRef = useRef(true)
   const [creatingEquipment, setCreatingEquipment] = useState<string | null>(null)
   const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
@@ -2639,6 +2642,7 @@ function App() {
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogSkillQuery, setCatalogSkillQuery] = useState('')
+  const [compareIds, setCompareIds] = useState<string[]>([])
   const [catalogFilter, setCatalogFilter] = useState<'頭' | '胴' | '腕' | '腰' | '脚'>('頭')
   const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
@@ -2658,6 +2662,15 @@ function App() {
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
     return onAuthStateChange((user) => setAuthUserEmail(user?.email ?? null))
   }, [])
+  useEffect(() => { authUserEmailRef.current = authUserEmail }, [authUserEmail])
+  useEffect(() => {
+    if (firstAutoSaveRunRef.current) { firstAutoSaveRunRef.current = false; return }
+    if (!authUserEmailRef.current || !autoSaveReadyRef.current) return
+    const timer = window.setTimeout(() => {
+      pushToSupabase({ equipment, materials, sets: equipmentSets }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
+    }, 2000)
+    return () => window.clearTimeout(timer)
+  }, [equipment, materials, equipmentSets])
 
   const completedCount = equipment.filter((item) => item.progress === 100).length
   const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
@@ -2844,6 +2857,14 @@ function App() {
     setMaterials(nextMaterials)
     setShowHuntDialog(null)
     setActionMessage(`${showHuntDialog.monsterName}を討伐しました。落とす素材の所持数が1増えました。`)
+  }
+
+  function toggleCompare(catalogId: string) {
+    setCompareIds((ids) => {
+      if (ids.includes(catalogId)) return ids.filter((id) => id !== catalogId)
+      if (ids.length >= 2) return [ids[1], catalogId]
+      return [...ids, catalogId]
+    })
   }
 
   function addWeaponToWishlist(catalogId: string) {
@@ -3060,6 +3081,7 @@ function App() {
   async function pushToCloud() {
     try {
       await pushToSupabase({ equipment, materials, sets: equipmentSets })
+      autoSaveReadyRef.current = true
       setSyncMessage('クラウドに保存しました。')
     } catch {
       setSyncMessage('クラウドへの保存に失敗しました。')
@@ -3069,6 +3091,7 @@ function App() {
   async function pullFromCloud() {
     try {
       const data = await pullFromSupabase()
+      autoSaveReadyRef.current = true
       if (!data) {
         setSyncMessage('クラウドに保存されたデータがありません。')
         return
@@ -3290,7 +3313,7 @@ function App() {
                     <button type="button" onClick={() => setEditingMaterial(null)}>キャンセル</button>
                   </form>
                 ) : (
-                  <><div><strong>{item.name}</strong><small>所持 <input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
+                  <><div><strong>{item.name}</strong><small>所持 <button type="button" className="step-button" aria-label={`${item.name}の所持数を1減らす`} onClick={() => updateMaterialOwned(item.id, item.owned - 1)}>−</button><input className="owned-input" aria-label={`${item.name}の所持数`} type="number" min="0" value={item.owned} onChange={(event) => updateMaterialOwned(item.id, Number(event.target.value))} /><button type="button" className="step-button" aria-label={`${item.name}の所持数を1増やす`} onClick={() => updateMaterialOwned(item.id, item.owned + 1)}>＋</button> / 必要 {item.required}</small></div><span className={item.owned >= item.required ? 'complete' : 'missing'}>{item.owned >= item.required ? '収集完了' : `あと ${item.required - item.owned} 個`}</span><button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingMaterial({ id: item.id, name: item.name, required: item.required })}>✎ 編集</button></>
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>)}
       {page === 'equipment-sets' && (<section className="panel catalog-panel" id="equipment-sets">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
@@ -3364,10 +3387,32 @@ function App() {
       </section>)}
       {page === 'catalog' && (<section className="panel catalog-panel" id="catalog">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
-        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。スキル名で検索すると、全部位からそのスキルを持つ装備を探せます。</p>
+        <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。スキル名で検索すると、全部位からそのスキルを持つ装備を探せます。各装備の「比べる」を押すと、2つまで選んで並べて比べられます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
         <div className="list-tools"><label>⌕ <input aria-label="スキルで検索" value={catalogSkillQuery} onChange={(event) => setCatalogSkillQuery(event.target.value)} placeholder="スキル名で検索（例：弱点特効）" /></label><span>スキルで探すと全部位から表示します</span></div>
         <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part}（{count}）</button>))}</div>
+        {compareIds.length > 0 && (
+          <div className="compare-panel">
+            <div className="compare-heading"><strong>装備を比べる（{compareIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareIds([])}>クリア</button></div>
+            {compareIds.length === 1 && <p className="compare-hint">もう1つ「比べる」を押すと並べて比べられます。</p>}
+            <div className="compare-grid">
+              {compareIds.map((id) => {
+                const item = catalogEquipment.find((entry) => entry.id === id)
+                if (!item) return null
+                const maxDefense = item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1].defense : '—'
+                return (
+                  <div className="compare-card" key={item.id}>
+                    <strong>{item.name}</strong>
+                    <small>{item.type} ・ スキル: {item.skill}</small>
+                    <small>入手先: {item.source}</small>
+                    <small>強化段階: {item.upgrades.length} / 最高防御力: {maxDefense}</small>
+                    <div className="requirements">必要素材:{item.materials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
         <div className="catalog-list">
           {visibleCatalog.map((item) => {
             const alreadyAdded = equipment.some((equip) => equip.name === item.name)
@@ -3392,14 +3437,23 @@ function App() {
                     </div>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className="catalog-add-button"
-                  onClick={() => addCatalogToWishlist(item.id)}
-                  disabled={alreadyAdded}
-                >
-                  {alreadyAdded ? '追加済み' : '+ ウィッシュリストに追加'}
-                </button>
+                <div className="catalog-actions">
+                  <button
+                    type="button"
+                    className="catalog-add-button"
+                    onClick={() => addCatalogToWishlist(item.id)}
+                    disabled={alreadyAdded}
+                  >
+                    {alreadyAdded ? '追加済み' : '+ ウィッシュリストに追加'}
+                  </button>
+                  <button
+                    type="button"
+                    className={compareIds.includes(item.id) ? 'compare-button selected' : 'compare-button'}
+                    onClick={() => toggleCompare(item.id)}
+                  >
+                    {compareIds.includes(item.id) ? '✓ 比べる' : '比べる'}
+                  </button>
+                </div>
               </article>
             )
           })}

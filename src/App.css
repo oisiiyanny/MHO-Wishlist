@@ -208,6 +208,14 @@
     width: 100%;
     padding: 10px;
   }
+  .catalog-actions {
+    width: 100%;
+  }
+
+  .compare-button {
+    width: 100%;
+    padding: 10px;
+  }
 }
 
 /* 編集フォーム */
@@ -410,3 +418,18 @@
 .dialog p.dialog-error { color: #e8a0a0; font-size: 13px; margin: 0 0 12px; }
 .dialog p.dialog-switch { font-size: 13px; margin: 16px 0 0; }
 .link-button { color: #f4c362; background: none; border: 0; padding: 0; font-size: 13px; cursor: pointer; text-decoration: underline; }
+
+.catalog-actions { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.compare-button { color: #d8cdb4; background: #2a261d; border: 1px solid #4b4233; border-radius: 4px; padding: 8px 10px; cursor: pointer; font-size: 11px; white-space: nowrap; }
+.compare-button:hover { border-color: #9b7132; }
+.compare-button.selected { color: #f4c362; background: rgba(202, 144, 48, 0.25); border-color: #9b7132; }
+.compare-panel { background: #1c1a16; border: 1px solid #4b4233; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.compare-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.compare-heading strong { color: #e9e1d2; font-size: 14px; }
+.compare-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+.compare-card { flex: 1 1 220px; background: #171510; border: 1px solid #4b4233; border-radius: 6px; padding: 10px; min-width: 0; }
+.compare-card strong { display: block; color: #e9e1d2; font-size: 14px; }
+.compare-card small { display: block; color: #8e8474; margin-top: 4px; font-size: 11px; }
+.compare-hint { color: #8e8474; font-size: 12px; margin: 0 0 10px; }
+.step-button { width: 26px; height: 26px; padding: 0; color: #eee5d5; background: #2a261d; border: 1px solid #4b4233; border-radius: 4px; font-size: 15px; line-height: 1; cursor: pointer; }
+.step-button:hover { border-color: #9b7132; }
