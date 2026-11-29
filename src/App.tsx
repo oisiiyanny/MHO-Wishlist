@@ -3774,6 +3774,20 @@ function App() {
           <button className="link-button" onClick={() => goToPage('best-equipment')}>最強装備を見る →</button>
         </section>
       )}
+      <section className="panel character-panel">
+        <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT BY CHARACTER</p><h3>キャラクターから最強装備を見る</h3></div></div>
+        <p className="catalog-note">キャラクターをタップすると、そのキャラクターの最強装備に移動します。</p>
+        <div className="character-grid" role="group" aria-label="キャラクターから最強装備を見る">
+          {Object.keys(characterImages).map((character) => (
+            <button key={character} type="button" className="character-grid-cell" onClick={() => { setBestSetCharacter(character); goToPage('best-equipment') }}>
+              <span className="character-grid-images">{(characterImages[character] ?? []).map((src, index) => (
+                <img key={index} className="character-grid-image" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+              ))}</span>
+              <span className="character-grid-name">{character}（{bestSetCharacterCount(character)}セット）</span>
+            </button>
+          ))}
+        </div>
+      </section>
       {pinnedEquipment.length > 0 && (
         <section className="panel pinned-panel">
           <div className="panel-heading"><div><p className="eyebrow">PINNED</p><h3>ピン留めした装備</h3></div></div>
