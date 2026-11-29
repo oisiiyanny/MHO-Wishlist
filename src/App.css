@@ -433,3 +433,10 @@
 .compare-hint { color: #8e8474; font-size: 12px; margin: 0 0 10px; }
 .step-button { width: 26px; height: 26px; padding: 0; color: #eee5d5; background: #2a261d; border: 1px solid #4b4233; border-radius: 4px; font-size: 15px; line-height: 1; cursor: pointer; }
 .step-button:hover { border-color: #9b7132; }
+
+.hunt-list { display: grid; }
+.hunt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #302c24; cursor: pointer; }
+.hunt-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.hunt-row strong { display: block; color: #e9e1d2; font-size: 14px; }
+.hunt-row small { display: block; color: #8e8474; margin-top: 4px; font-size: 11px; }
+.hunt-total { color: #e9a054; font-size: 12px; white-space: nowrap; }

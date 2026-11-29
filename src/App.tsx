@@ -2613,6 +2613,7 @@ function App() {
   const [equipment, setEquipment] = useState<Equipment[]>(() => readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] })))
   const [materials, setMaterials] = useState<Material[]>(() => readStorage('mho-materials', sampleMaterials))
   const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
+  const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
   const [showSetForm, setShowSetForm] = useState(false)
   const [newSetName, setNewSetName] = useState('')
   const [newSetSelected, setNewSetSelected] = useState<string[]>([])
@@ -2643,6 +2644,7 @@ function App() {
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogSkillQuery, setCatalogSkillQuery] = useState('')
   const [compareIds, setCompareIds] = useState<string[]>([])
+  const [compareWeaponIds, setCompareWeaponIds] = useState<string[]>([])
   const [catalogFilter, setCatalogFilter] = useState<'頭' | '胴' | '腕' | '腰' | '脚'>('頭')
   const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
@@ -2657,6 +2659,7 @@ function App() {
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
   useEffect(() => { window.localStorage.setItem('mho-materials', JSON.stringify(materials)) }, [materials])
   useEffect(() => { window.localStorage.setItem('mho-equipment-sets', JSON.stringify(equipmentSets)) }, [equipmentSets])
+  useEffect(() => { window.localStorage.setItem('mho-hunt-counts', JSON.stringify(huntCounts)) }, [huntCounts])
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
@@ -2667,10 +2670,10 @@ function App() {
     if (firstAutoSaveRunRef.current) { firstAutoSaveRunRef.current = false; return }
     if (!authUserEmailRef.current || !autoSaveReadyRef.current) return
     const timer = window.setTimeout(() => {
-      pushToSupabase({ equipment, materials, sets: equipmentSets }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
+      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [equipment, materials, equipmentSets])
+  }, [equipment, materials, equipmentSets, huntCounts])
 
   const completedCount = equipment.filter((item) => item.progress === 100).length
   const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
@@ -2681,6 +2684,24 @@ function App() {
   const catalogPartCounts = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).length }))
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
   const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image }))
+  const nextHuntMonsters = catalogMonsters.map((monster) => {
+    const matched = new Map<string, Material>()
+    monster.materials.forEach((dropName) => {
+      materials.forEach((material) => {
+        if (material.name.startsWith(dropName)) matched.set(material.id, material)
+      })
+    })
+    let missingTotal = 0
+    const topMaterials: string[] = []
+    matched.forEach((material) => {
+      const missing = Math.max(material.required - material.owned, 0)
+      if (missing > 0) {
+        missingTotal += missing
+        if (topMaterials.length < 3) topMaterials.push(`${material.name} あと${missing}個`)
+      }
+    })
+    return { monster, missingTotal, topMaterials }
+  }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 3)
   const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter)
   const visibleBestSets = catalogBestSets.filter((set) => bestSetCharacter === 'すべて' || set.character === bestSetCharacter)
 
@@ -2855,12 +2876,21 @@ function App() {
       }
     })
     setMaterials(nextMaterials)
+    setHuntCounts((counts) => ({ ...counts, [showHuntDialog.monsterId]: (counts[showHuntDialog.monsterId] ?? 0) + 1 }))
     setShowHuntDialog(null)
-    setActionMessage(`${showHuntDialog.monsterName}を討伐しました。落とす素材の所持数が1増えました。`)
+    setActionMessage(`${showHuntDialog.monsterName}を討伐しました。落とす素材の所持数が1増えました。（討伐回数: ${(huntCounts[showHuntDialog.monsterId] ?? 0) + 1}回）`)
   }
 
   function toggleCompare(catalogId: string) {
     setCompareIds((ids) => {
+      if (ids.includes(catalogId)) return ids.filter((id) => id !== catalogId)
+      if (ids.length >= 2) return [ids[1], catalogId]
+      return [...ids, catalogId]
+    })
+  }
+
+  function toggleWeaponCompare(catalogId: string) {
+    setCompareWeaponIds((ids) => {
       if (ids.includes(catalogId)) return ids.filter((id) => id !== catalogId)
       if (ids.length >= 2) return [ids[1], catalogId]
       return [...ids, catalogId]
@@ -3080,7 +3110,7 @@ function App() {
 
   async function pushToCloud() {
     try {
-      await pushToSupabase({ equipment, materials, sets: equipmentSets })
+      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts })
       autoSaveReadyRef.current = true
       setSyncMessage('クラウドに保存しました。')
     } catch {
@@ -3099,6 +3129,7 @@ function App() {
       setEquipment(data.equipment)
       setMaterials(data.materials)
       setEquipmentSets(data.sets)
+      setHuntCounts(data.huntCounts)
       setSyncMessage('クラウドから読み込みました。')
     } catch {
       setSyncMessage('クラウドからの読み込みに失敗しました。')
@@ -3106,7 +3137,7 @@ function App() {
   }
 
   function downloadBackup() {
-    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets }, null, 2)
+    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
@@ -3120,11 +3151,12 @@ function App() {
     const file = event.target.files?.[0]
     if (!file) return
     try {
-      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[] }
+      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number> }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
       setEquipment(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })))
       setMaterials(backup.materials)
       if (Array.isArray(backup.sets)) setEquipmentSets(backup.sets)
+      if (backup.huntCounts && typeof backup.huntCounts === 'object' && !Array.isArray(backup.huntCounts)) setHuntCounts(backup.huntCounts)
       setBackupMessage('バックアップを復元しました。')
     } catch {
       setBackupMessage('復元できませんでした。MHO Wishlistのバックアップファイルを選択してください。')
@@ -3213,7 +3245,21 @@ function App() {
       )}
       <p className="sample-notice">SAMPLE DATA ・ 初期表示の装備・素材・数値はサンプルです。追加した項目はこのブラウザに保存されます。</p>
       {page === 'home' && (<><section className="welcome"><div><p className="eyebrow gold">HUNTER'S RECORD</p><h2>狩猟の準備を、<br />ここから始めよう。</h2><p>装備の目標も、素材の収集状況も、すべてここで管理。</p></div><div className="welcome-emblem">⚔</div></section>
-      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>登録素材の平均収集率</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span> 件</span></strong><small>必要素材を満たした装備</small></article></section></>)}
+      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>登録素材の平均収集率</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span> 件</span></strong><small>必要素材を満たした装備</small></article></section>
+      {nextHuntMonsters.length > 0 && (
+        <section className="panel hunt-panel">
+          <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター</h3></div></div>
+          <p className="catalog-note">不足している素材を多く落とすモンスターです。討伐して素材を集めましょう。</p>
+          <div className="hunt-list">
+            {nextHuntMonsters.map(({ monster, missingTotal, topMaterials }) => (
+              <article className="hunt-row" key={monster.id} onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}>
+                <div><strong>{monster.name}</strong><small>{topMaterials.join('、')}</small></div>
+                <span className="hunt-total">不足 {missingTotal} 個</span>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}</>)}
         {page === 'equipment' && (<section className="panel equipment-panel" id="equipment">
           <div className="panel-heading"><div><p className="eyebrow">YOUR GOALS</p><h3>ウィッシュリスト</h3></div><button className="panel-action" onClick={() => setShowEquipmentForm((value) => !value)}>+ 装備を追加</button></div>
           {showEquipmentForm && <form className="add-form" onSubmit={addEquipment}><input name="equipmentName" placeholder="装備名" required /><input name="equipmentType" placeholder="武器種・防具種" required /><input name="equipmentProgress" type="number" min="0" max="100" placeholder="進捗 (%)" required /><button type="submit">登録</button></form>}
@@ -3509,6 +3555,7 @@ function App() {
                 <small>主なフィールド: {item.field}</small>
                 {item.materials.length > 0 && <small>落とす素材: {item.materials.join('、')}</small>}
                 <small>{item.note}</small>
+                {(huntCounts[item.id] ?? 0) > 0 && <small>討伐回数: {huntCounts[item.id]}回</small>}
               </div>
               {item.materials.length > 0 && (
                 <button
@@ -3526,9 +3573,31 @@ function App() {
       </section>)}
       {page === 'weapon-catalog' && (<section className="panel catalog-panel" id="weapon-catalog">
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
-        <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。</p>
+        <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。各武器の「比べる」を押すと、2つまで選んで並べて比べられます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて</button><button className={weaponCatalogFilter === '大剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('大剣')}>大剣</button><button className={weaponCatalogFilter === '太刀' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('太刀')}>太刀</button><button className={weaponCatalogFilter === '双剣' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('双剣')}>双剣</button><button className={weaponCatalogFilter === 'ハンマー' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ハンマー')}>ハンマー</button><button className={weaponCatalogFilter === 'ランス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ランス')}>ランス</button><button className={weaponCatalogFilter === 'チャージアックス' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('チャージアックス')}>チャージアックス</button><button className={weaponCatalogFilter === 'ヘビィボウガン' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('ヘビィボウガン')}>ヘビィボウガン</button><button className={weaponCatalogFilter === '弓' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('弓')}>弓</button></div>
+        {compareWeaponIds.length > 0 && (
+          <div className="compare-panel">
+            <div className="compare-heading"><strong>武器を比べる（{compareWeaponIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareWeaponIds([])}>クリア</button></div>
+            {compareWeaponIds.length === 1 && <p className="compare-hint">もう1つ「比べる」を押すと並べて比べられます。</p>}
+            <div className="compare-grid">
+              {compareWeaponIds.map((id) => {
+                const item = catalogWeapons.find((entry) => entry.id === id)
+                if (!item) return null
+                const maxUpgrade = item.upgrades.length > 0 ? item.upgrades[item.upgrades.length - 1] : null
+                return (
+                  <div className="compare-card" key={item.id}>
+                    <strong>{item.name}</strong>
+                    <small>{item.weaponType} ・ {item.feature}</small>
+                    <small>生産: 攻撃{item.attack > 0 ? item.attack : '—'}・{item.element} ・ レアリティ: R{item.rarity}</small>
+                    <small>強化段階: {item.upgrades.length}{maxUpgrade ? ` / 最高: 攻撃${maxUpgrade.attack}・${maxUpgrade.element}` : ''}</small>
+                    <div className="requirements">必要素材:{item.materials.length === 0 ? <span className="requirement-empty">未確認</span> : item.materials.map((material) => (<span className="requirement" key={material.name}>{material.name} {material.required}</span>))}</div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
         <div className="catalog-list">
           {visibleWeaponCatalog.map((item) => {
             const alreadyAdded = equipment.some((equip) => equip.name === item.name)
@@ -3558,14 +3627,23 @@ function App() {
                     </div>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className="catalog-add-button"
-                  onClick={() => addWeaponToWishlist(item.id)}
-                  disabled={alreadyAdded}
-                >
-                  {alreadyAdded ? '追加済み' : '+ ウィッシュリストに追加'}
-                </button>
+                <div className="catalog-actions">
+                  <button
+                    type="button"
+                    className="catalog-add-button"
+                    onClick={() => addWeaponToWishlist(item.id)}
+                    disabled={alreadyAdded}
+                  >
+                    {alreadyAdded ? '追加済み' : '+ ウィッシュリストに追加'}
+                  </button>
+                  <button
+                    type="button"
+                    className={compareWeaponIds.includes(item.id) ? 'compare-button selected' : 'compare-button'}
+                    onClick={() => toggleWeaponCompare(item.id)}
+                  >
+                    {compareWeaponIds.includes(item.id) ? '✓ 比べる' : '比べる'}
+                  </button>
+                </div>
               </article>
             )
           })}
