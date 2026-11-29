@@ -2652,6 +2652,26 @@ const catalogWeapons: CatalogWeapon[] = [
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
 
+// キャラクターのポートレート画像 (Monster Hunter Wiki の Profile Icon)。
+// 出典: https://monsterhunterwiki.org/wiki/MHOutlanders/Image_Gallery#Characters
+// 主人公だけ男女2枚 (001=男性, 002=女性)。他のキャラクターは各1枚。
+const characterImages: Record<string, string[]> = {
+  '主人公': ['https://monsterhunterwiki.org/images/0/0c/MHOutlanders-Fated_Adventurer_Profile_Icon_001.webp', 'https://monsterhunterwiki.org/images/6/68/MHOutlanders-Fated_Adventurer_Profile_Icon_002.webp'],
+  'エンショウ': ['https://monsterhunterwiki.org/images/5/5a/MHOutlanders-Pyro_Profile_Icon_001.webp'],
+  'ブリックス': ['https://monsterhunterwiki.org/images/3/35/MHOutlanders-Luxheart_Profile_Icon_001.webp'],
+  'ミドリ': ['https://monsterhunterwiki.org/images/7/70/MHOutlanders-Midori_Profile_Icon_001.webp'],
+  'リュウノスケ': ['https://monsterhunterwiki.org/images/9/91/MHOutlanders-Ryunosuke_Profile_Icon_001.webp'],
+  'クレス': ['https://monsterhunterwiki.org/images/5/5d/MHOutlanders-Keres_Profile_Icon_001.webp'],
+  'ラヤ': ['https://monsterhunterwiki.org/images/1/1f/MHOutlanders-Raya_Profile_Icon_001.webp'],
+  'アケニア': ['https://monsterhunterwiki.org/images/7/7e/MHOutlanders-Arkaya_Profile_Icon_001.webp'],
+  'フォリオ': ['https://monsterhunterwiki.org/images/b/b7/MHOutlanders-Ouyang_Varen_Profile_Icon_001.webp'],
+  'ロード': ['https://monsterhunterwiki.org/images/c/c3/MHOutlanders-Rhodes_Profile_Icon_001.webp'],
+  'ペペ': ['https://monsterhunterwiki.org/images/e/e4/MHOutlanders-Pepper_Profile_Icon_001.webp'],
+  'ルカ': ['https://monsterhunterwiki.org/images/1/1f/MHOutlanders-Luka_Profile_Icon_001.webp'],
+  'スティリア': ['https://monsterhunterwiki.org/images/c/c2/MHOutlanders-Stylia_Profile_Icon_001.webp'],
+  'マドレ': ['https://monsterhunterwiki.org/images/8/8f/MHOutlanders-Madelyn_Profile_Icon_001.webp'],
+}
+
 const catalogBestSets: CatalogBestSet[] = [
   { id: 'best-set-fire', name: '主人公の最強装備・火属性', character: '主人公', attribute: '火属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-heavybowgun' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-reus-arms' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-rad-reus-greaves' }] },
   { id: 'best-set-water', name: '主人公の最強装備・水属性', character: '主人公', attribute: '水属性', setSkill: '桜火竜の暴走', note: 'game8の「主人公の最強装備」（2026-11-29時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-assault' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-tzitzi-coil' }, { kind: 'armor', catalogId: 'catalog-rad-tzitzi-greaves' }] },
@@ -4173,8 +4193,10 @@ function App() {
       </section>)}
       {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{visibleBestSets.length} セット</span></div>
-        <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。</p>
-        <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option></select></label><span>{visibleBestSets.length} 件表示</span></div>
+        <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。キャラクターの画像は Monster Hunter Wiki の Profile Icon（Image Gallery の Characters）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => setBestSetCharacter(event.target.value)}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option></select></label>{bestSetCharacter !== 'すべて' && (<span className="character-filter-images">{(characterImages[bestSetCharacter] ?? []).map((src, index) => (
+                      <img key={index} className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                    ))}</span>)}<span>{visibleBestSets.length} 件表示</span></div>
         <div className="catalog-list">
           {visibleBestSets.map((set) => {
             const pieces = set.pieces.map((piece) => {
@@ -4191,7 +4213,12 @@ function App() {
             return (
               <article className="catalog-row" key={set.id}>
                 <div className="catalog-info">
-                  <strong>{set.name}</strong>
+                  <div className="character-title">
+                    {(characterImages[set.character] ?? []).map((src, index) => (
+                      <img key={index} className="character-image" src={src} alt={set.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : set.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                    ))}
+                    <strong>{set.name}</strong>
+                  </div>
                   <small>{set.attribute} ・ セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
                   <small>{set.note}</small>
                   {missing.length > 0 && <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>}
