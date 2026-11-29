@@ -1271,7 +1271,7 @@ function App() {
   const [editingEquipment, setEditingEquipment] = useState<{ id: string; name: string; type: string } | null>(null)
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
   const [catalogQuery, setCatalogQuery] = useState('')
-  const [catalogFilter, setCatalogFilter] = useState<'all' | '頭' | '胴' | '腕' | '腰' | '脚'>('all')
+  const [catalogFilter, setCatalogFilter] = useState<'頭' | '胴' | '腕' | '腰' | '脚'>('頭')
   const [materialCatalogQuery, setMaterialCatalogQuery] = useState('')
   const [materialCatalogFilter, setMaterialCatalogFilter] = useState<'all' | '狩魂玉' | 'モンスター素材' | '採取素材'>('all')
   const [monsterCatalogQuery, setMonsterCatalogQuery] = useState('')
@@ -1290,7 +1290,8 @@ function App() {
   const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
   const visibleEquipment = equipment.filter((item) => `${item.name} ${item.type}`.toLowerCase().includes(equipmentQuery.toLowerCase().trim())).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100))
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required))
-  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => catalogFilter === 'all' || item.type.endsWith(catalogFilter))
+  const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.type.endsWith(catalogFilter))
+  const catalogPartCounts = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).length }))
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
   const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image }))
   const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter)
@@ -1839,8 +1840,8 @@ function App() {
       <section className="panel catalog-panel" id="catalog">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
         <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。</p>
-        <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・部位・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={catalogFilter === 'all' ? 'selected' : ''} onClick={() => setCatalogFilter('all')}>すべて</button><button className={catalogFilter === '頭' ? 'selected' : ''} onClick={() => setCatalogFilter('頭')}>頭</button><button className={catalogFilter === '胴' ? 'selected' : ''} onClick={() => setCatalogFilter('胴')}>胴</button><button className={catalogFilter === '腕' ? 'selected' : ''} onClick={() => setCatalogFilter('腕')}>腕</button><button className={catalogFilter === '腰' ? 'selected' : ''} onClick={() => setCatalogFilter('腰')}>腰</button><button className={catalogFilter === '脚' ? 'selected' : ''} onClick={() => setCatalogFilter('脚')}>脚</button></div>
+        <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
+        <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part}（{count}）</button>))}</div>
         <div className="catalog-list">
           {visibleCatalog.map((item) => {
             const alreadyAdded = equipment.some((equip) => equip.name === item.name)
