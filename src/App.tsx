@@ -2651,6 +2651,7 @@ function App() {
   const [monsterCatalogQuery, setMonsterCatalogQuery] = useState('')
   const [monsterCatalogFilter, setMonsterCatalogFilter] = useState<'all' | '鳥竜種' | '牙竜種' | '獣竜種' | '飛竜種' | '魚竜種' | '古龍種'>('all')
   const [monsterFormFilter, setMonsterFormFilter] = useState<'all' | 'normal' | 'radiant'>('all')
+  const [monsterWeaknessFilter, setMonsterWeaknessFilter] = useState<'all' | '火' | '水' | '雷' | '氷' | '龍'>('all')
   const [weaponCatalogQuery, setWeaponCatalogQuery] = useState('')
   const [weaponCatalogFilter, setWeaponCatalogFilter] = useState<'all' | '大剣' | '太刀' | '双剣' | 'ハンマー' | 'ランス' | 'チャージアックス' | 'ヘビィボウガン' | '弓'>('all')
   const [bestSetCharacter, setBestSetCharacter] = useState('すべて')
@@ -2683,7 +2684,7 @@ function App() {
   const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.skill.toLowerCase().includes(catalogSkillQuery.toLowerCase().trim())).filter((item) => catalogSkillQuery.trim() !== '' || item.type.endsWith(catalogFilter))
   const catalogPartCounts = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).length }))
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter)
-  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image }))
+  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).filter((item) => monsterWeaknessFilter === 'all' || item.weakness.includes(monsterWeaknessFilter)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image }))
   const nextHuntMonsters = catalogMonsters.map((monster) => {
     const matched = new Map<string, Material>()
     monster.materials.forEach((dropName) => {
@@ -2702,6 +2703,11 @@ function App() {
     })
     return { monster, missingTotal, topMaterials }
   }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 3)
+  const catalogCompletion: { label: string; page: Page; done: number; total: number }[] = [
+    { label: '装備図鑑', page: 'catalog', done: catalogEquipment.filter((item) => equipment.some((equip) => equip.name === item.name)).length, total: catalogEquipment.length },
+    { label: '武器図鑑', page: 'weapon-catalog', done: catalogWeapons.filter((item) => equipment.some((equip) => equip.name === item.name)).length, total: catalogWeapons.length },
+    { label: '素材図鑑', page: 'material-catalog', done: catalogMaterials.filter((item) => materials.some((material) => material.name === item.name)).length, total: catalogMaterials.length },
+  ]
   const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter)
   const visibleBestSets = catalogBestSets.filter((set) => bestSetCharacter === 'すべて' || set.character === bestSetCharacter)
 
@@ -2750,6 +2756,33 @@ function App() {
     setNewSetSelected([])
     setShowSetForm(false)
     setActionMessage(`装備セット「${name}」を作りました。`)
+  }
+
+  async function copySetToClipboard(set: EquipmentSet) {
+    const members = setMembers(set)
+    const missing = setMissingMaterials(set)
+    const lines = [
+      `【MHO Wishlist】${set.name}`,
+      ...members.map((item) => `・${item.name}（${item.type}）${item.progress === 100 ? ' 作成済み' : ` ${item.progress}%`}`),
+      missing.length === 0 ? '不足素材: なし' : `不足素材: ${missing.map((entry) => `${entry.name} あと${entry.missing}個`).join('、')}`,
+    ]
+    const text = lines.join('\n')
+    try {
+      await navigator.clipboard.writeText(text)
+      setActionMessage('セットの内容をコピーしました。')
+    } catch {
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      document.body.appendChild(textarea)
+      textarea.select()
+      try {
+        document.execCommand('copy')
+        setActionMessage('セットの内容をコピーしました。')
+      } catch {
+        setActionMessage('コピーできませんでした。')
+      }
+      document.body.removeChild(textarea)
+    }
   }
 
   function deleteEquipmentSet(setId: string) {
@@ -2943,6 +2976,24 @@ function App() {
     }
     setMaterials((items) => [...items, { id: crypto.randomUUID(), name: materialName, owned: 0, required: 1 }])
     setActionMessage(`「${materialName}」を素材管理に追加しました。`)
+  }
+
+  function jumpToCatalogEquipment(displayName: string) {
+    const name = displayName.replace(/（強化）$/, '')
+    const armor = catalogEquipment.find((item) => item.name === name)
+    if (armor) {
+      setCatalogSkillQuery('')
+      setCatalogQuery(name)
+      setCatalogFilter(armor.type.endsWith('頭') ? '頭' : armor.type.endsWith('胴') ? '胴' : armor.type.endsWith('腕') ? '腕' : armor.type.endsWith('腰') ? '腰' : '脚')
+      goToPage('catalog')
+      return
+    }
+    const weapon = catalogWeapons.find((item) => item.name === name)
+    if (weapon) {
+      setWeaponCatalogFilter('all')
+      setWeaponCatalogQuery(name)
+      goToPage('weapon-catalog')
+    }
   }
 
   function equipmentUsingMaterial(materialName: string): string[] {
@@ -3259,7 +3310,19 @@ function App() {
             ))}
           </div>
         </section>
-      )}</>)}
+      )}
+      <section className="panel completion-panel">
+        <div className="panel-heading"><div><p className="eyebrow">COLLECTION RATE</p><h3>図鑑コンプリート率</h3></div></div>
+        <p className="catalog-note">図鑑からウィッシュリスト・素材管理に入れた割合です。タップするとその図鑑に移動します。</p>
+        <div className="completion-list">
+          {catalogCompletion.map((entry) => (
+            <article className="completion-row" key={entry.label} onClick={() => goToPage(entry.page)} role="button" tabIndex={0}>
+              <div className="completion-info"><strong>{entry.label}</strong><small>{entry.done} / {entry.total} 件（{entry.total > 0 ? Math.round((entry.done / entry.total) * 100) : 0}%）</small></div>
+              <div className="completion-bar"><div className="completion-fill" style={{ width: `${entry.total > 0 ? (entry.done / entry.total) * 100 : 0}%` }} /></div>
+            </article>
+          ))}
+        </div>
+      </section></>)}
         {page === 'equipment' && (<section className="panel equipment-panel" id="equipment">
           <div className="panel-heading"><div><p className="eyebrow">YOUR GOALS</p><h3>ウィッシュリスト</h3></div><button className="panel-action" onClick={() => setShowEquipmentForm((value) => !value)}>+ 装備を追加</button></div>
           {showEquipmentForm && <form className="add-form" onSubmit={addEquipment}><input name="equipmentName" placeholder="装備名" required /><input name="equipmentType" placeholder="武器種・防具種" required /><input name="equipmentProgress" type="number" min="0" max="100" placeholder="進捗 (%)" required /><button type="submit">登録</button></form>}
@@ -3363,7 +3426,7 @@ function App() {
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>)}
       {page === 'equipment-sets' && (<section className="panel catalog-panel" id="equipment-sets">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
-        <p className="catalog-note">武器と防具を1セットにまとめると、セット全体の進捗と、足りない素材の合計がわかります。</p>
+        <p className="catalog-note">武器と防具を1セットにまとめると、セット全体の進捗と、足りない素材の合計がわかります。各セットの「コピーして共有」を押すと、セットの内容と不足素材をテキストでコピーできます。</p>
         {showSetForm && (
           <form className="add-form" onSubmit={createEquipmentSet}>
             <input aria-label="セット名" value={newSetName} onChange={(event) => setNewSetName(event.target.value)} placeholder="セット名（例: プケプケ一式）" required />
@@ -3424,7 +3487,10 @@ function App() {
                     </form>
                   )}
                 </div>
-                <button type="button" className="catalog-add-button" onClick={() => deleteEquipmentSet(set.id)}>セットを削除</button>
+                <div className="catalog-actions">
+                  <button type="button" className="catalog-add-button" onClick={() => { void copySetToClipboard(set) }}>コピーして共有</button>
+                  <button type="button" className="catalog-add-button" onClick={() => deleteEquipmentSet(set.id)}>セットを削除</button>
+                </div>
               </article>
             )
           })}
@@ -3508,7 +3574,7 @@ function App() {
       </section>)}
       {page === 'material-catalog' && (<section className="panel catalog-panel" id="material-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MATERIAL DATABASE</p><h3>素材図鑑</h3></div><span className="catalog-count">{visibleMaterialCatalog.length} 件</span></div>
-        <p className="catalog-note">素材の入手場所と、どの装備に使われるかがわかります。素材管理に追加すれば、自分の所持数と一緒に管理できます。</p>
+        <p className="catalog-note">素材の入手場所と、どの装備に使われるかがわかります。素材管理に追加すれば、自分の所持数と一緒に管理できます。「使われる装備」を押すと、その装備の図鑑に移動します。</p>
         <div className="list-tools"><label>⌕ <input aria-label="素材図鑑を検索" value={materialCatalogQuery} onChange={(event) => setMaterialCatalogQuery(event.target.value)} placeholder="素材名・入手先で検索" /></label><span>{visibleMaterialCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={materialCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('all')}>すべて</button><button className={materialCatalogFilter === '狩魂玉' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('狩魂玉')}>狩魂玉</button><button className={materialCatalogFilter === 'モンスター素材' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('モンスター素材')}>モンスター素材</button><button className={materialCatalogFilter === '採取素材' ? 'selected' : ''} onClick={() => setMaterialCatalogFilter('採取素材')}>採取素材</button></div>
         <div className="catalog-list">
@@ -3521,7 +3587,7 @@ function App() {
                   <strong>{item.name}</strong>
                   <small>{item.category}</small>
                   <small>入手先: {item.source}</small>
-                  <small>使われる装備: {usedBy.length > 0 ? usedBy.join('、') : '図鑑の装備には未登録'}</small>
+                  <small>使われる装備: {usedBy.length > 0 ? usedBy.map((name, index) => (<span key={name}>{index > 0 && '、'}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>)) : '図鑑の装備には未登録'}</small>
                 </div>
                 <button
                   type="button"
@@ -3539,10 +3605,11 @@ function App() {
       </section>)}
       {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の所持数が1個ずつ増えます。まだ素材管理にない素材は所持数1で登録されます。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の所持数が1個ずつ増えます。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種</button><button className={monsterFormFilter === 'radiant' ? 'selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種</button></div>
+        <div className="filter-buttons"><button className={monsterWeaknessFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('all')}>すべて</button><button className={monsterWeaknessFilter === '火' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('火')}>火</button><button className={monsterWeaknessFilter === '水' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('水')}>水</button><button className={monsterWeaknessFilter === '雷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('雷')}>雷</button><button className={monsterWeaknessFilter === '氷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('氷')}>氷</button><button className={monsterWeaknessFilter === '龍' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('龍')}>龍</button></div>
         <div className="catalog-list">
           {visibleMonsterCatalog.map((item) => (
             <article className="catalog-row" key={item.id}>

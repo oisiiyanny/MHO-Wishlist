@@ -440,3 +440,11 @@
 .hunt-row strong { display: block; color: #e9e1d2; font-size: 14px; }
 .hunt-row small { display: block; color: #8e8474; margin-top: 4px; font-size: 11px; }
 .hunt-total { color: #e9a054; font-size: 12px; white-space: nowrap; }
+
+.completion-list { display: grid; gap: 12px; }
+.completion-row { display: flex; align-items: center; gap: 16px; cursor: pointer; }
+.completion-info { min-width: 180px; }
+.completion-info strong { display: block; color: #e9e1d2; font-size: 14px; }
+.completion-info small { display: block; color: #8e8474; margin-top: 4px; font-size: 11px; }
+.completion-bar { flex: 1; height: 8px; border-radius: 4px; background: #2a261d; overflow: hidden; }
+.completion-fill { height: 100%; background: #d49a38; border-radius: 4px; }
