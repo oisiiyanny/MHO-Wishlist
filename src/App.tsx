@@ -2246,6 +2246,10 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-rathian-spike-6', name: '雌火竜の棘Ⅵ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
   { id: 'catalog-mat-rathian-wing-membrane-5', name: '雌火竜の翼膜Ⅴ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
   { id: 'catalog-mat-rathian-wing-membrane-6', name: '雌火竜の翼膜Ⅵ', category: 'モンスター素材', source: 'リオレイア（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyuratodus-scale-5', name: 'ジュラトドスの鱗Ⅴ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyuratodus-scale-6', name: 'ジュラトドスの鱗Ⅵ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyuratodus-shell-5', name: 'ジュラトドスの甲殻Ⅴ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
+  { id: 'catalog-mat-jyuratodus-shell-6', name: 'ジュラトドスの甲殻Ⅵ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
 
 ]
 
@@ -2542,6 +2546,33 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '818', element: '火 409', crit: '5.7%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '惨爪竜の鱗Ⅴ', required: 4 }, { name: '惨爪竜の硬筋Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '944', element: '火 472', crit: '6.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '惨爪竜の鱗Ⅵ', required: 4 }, { name: '惨爪竜の硬筋Ⅵ', required: 4 }] },
   ], upgradeNote: 'R8から火属性が解放されます。' },
+  { id: 'catalog-wpn-radiant-wyvern-blade-leaf', name: '融光種飛竜刀Ⅰ', weaponType: '太刀', feature: '毒属性の太刀。', attack: 98, element: '毒 49', crit: '3.6%', rarity: 3, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種雌火竜の鱗Ⅰ', required: 1 }, { name: '融光種雌火竜の甲殻Ⅰ', required: 1 }], upgrades: [
+    { label: 'R4・Ⅰ（強化）', attack: '140', element: '毒 70', crit: '4.0%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種雌火竜の鱗Ⅰ', required: 1 }, { name: '融光種雌火竜の甲殻Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅰ（強化）', attack: '195', element: '毒 98', crit: '4.4%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種雌火竜の鱗Ⅰ', required: 2 }, { name: '融光種雌火竜の甲殻Ⅰ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '261', element: '毒 131', crit: '4.8%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種雌火竜の鱗Ⅱ', required: 2 }, { name: '融光種雌火竜の甲殻Ⅱ', required: 2 }] },
+    { label: 'R7・Ⅱ（強化）', attack: '339', element: '毒 170', crit: '5.2%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種雌火竜の鱗Ⅱ', required: 3 }, { name: '融光種雌火竜の甲殻Ⅱ', required: 3 }] },
+    { label: 'R8・Ⅲ（強化）', attack: '430', element: '毒 215', crit: '5.6%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種雌火竜の鱗Ⅲ', required: 3 }, { name: '融光種雌火竜の甲殻Ⅲ', required: 3 }] },
+    { label: 'R9・Ⅲ（強化）', attack: '532', element: '毒 266', crit: '6.0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種雌火竜の鱗Ⅲ', required: 3 }, { name: '融光種雌火竜の甲殻Ⅲ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '647', element: '毒 324', crit: '6.4%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種雌火竜の鱗Ⅳ', required: 3 }, { name: '融光種雌火竜の甲殻Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅳ（強化）', attack: '774', element: '毒 387', crit: '6.8%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種雌火竜の鱗Ⅳ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅳ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '912', element: '毒 456', crit: '7.2%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種雌火竜の鱗Ⅴ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅴ（強化）', attack: '1063', element: '毒 532', crit: '7.6%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種雌火竜の鱗Ⅴ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅴ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '1226', element: '毒 613', crit: '8.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種雌火竜の鱗Ⅵ', required: 4 }, { name: '融光種雌火竜の甲殻Ⅵ', required: 4 }] },
+  ], upgradeNote: 'R8からは融光種飛竜刀に改名します。' },
+  { id: 'catalog-wpn-aqua-hammer', name: 'アクアハンマーⅠ', weaponType: 'ハンマー', feature: '水属性のハンマー。', attack: 54, element: '水 27', crit: '0%', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3・Ⅰ（強化）', attack: '78', element: '水 39', crit: '0%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
+    { label: 'R4・Ⅰ（強化）', attack: '111', element: '水 55', crit: '0%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの鱗Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅱ（強化）', attack: '154', element: '水 77', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ジュラトドスの鱗Ⅱ', required: 2 }, { name: 'ジュラトドスの甲殻Ⅱ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '206', element: '水 103', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ジュラトドスの鱗Ⅱ', required: 2 }, { name: 'ジュラトドスの甲殻Ⅱ', required: 2 }] },
+    { label: 'R7・Ⅲ（強化）', attack: '268', element: '水 134', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ジュラトドスの鱗Ⅲ', required: 3 }, { name: 'ジュラトドスの甲殻Ⅲ', required: 3 }] },
+    { label: 'R8・Ⅲ（強化）', attack: '339', element: '水 170', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ジュラトドスの鱗Ⅲ', required: 3 }, { name: 'ジュラトドスの甲殻Ⅲ', required: 3 }] },
+    { label: 'R9・Ⅳ（強化）', attack: '420', element: '水 210', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ジュラトドスの鱗Ⅳ', required: 3 }, { name: 'ジュラトドスの甲殻Ⅳ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '510', element: '水 255', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ジュラトドスの鱗Ⅳ', required: 3 }, { name: 'ジュラトドスの甲殻Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '610', element: '水 305', crit: '0%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ジュラトドスの鱗Ⅴ', required: 4 }, { name: 'ジュラトドスの甲殻Ⅴ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '720', element: '水 360', crit: '0%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: 'ジュラトドスの鱗Ⅴ', required: 4 }, { name: 'ジュラトドスの甲殻Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '839', element: '水 419', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ジュラトドスの鱗Ⅵ', required: 4 }, { name: 'ジュラトドスの甲殻Ⅵ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '967', element: '水 484', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ジュラトドスの鱗Ⅵ', required: 4 }, { name: 'ジュラトドスの甲殻Ⅵ', required: 4 }] },
+  ], upgradeNote: 'R7からはウォーターバッシュに改名します。' },
 ]
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
