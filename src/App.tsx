@@ -3070,15 +3070,17 @@ function App() {
   const [characterPage, setCharacterPage] = useState(() => characterFromHash(window.location.hash.replace('#', '')))
   const [bestSetCharacter, setBestSetCharacter] = useState(() => characterFromHash(window.location.hash.replace('#', '')) || 'すべて')
   const [bestSetBuild, setBestSetBuild] = useState('すべて')
+  const [bestSetWeaponTypeFilter, setBestSetWeaponTypeFilter] = useState('大剣')
   function goToPage(next: Page) {
     setPage(next)
     window.history.pushState(null, '', `#${next}`)
     window.scrollTo(0, 0)
   }
-  function goToCharacter(character: string) {
+  function goToCharacter(character: string, weaponType?: string) {
     setCharacterPage(character)
     setBestSetCharacter(character)
     setBestSetBuild('すべて')
+    if (weaponType) { setBestSetWeaponTypeFilter(weaponType) }
     setPage('character')
     window.history.pushState(null, '', `#character/${encodeURIComponent(character)}`)
     window.scrollTo(0, 0)
@@ -3263,21 +3265,36 @@ function App() {
   const nergiganteStatus = getNergiganteEventStatus(new Date())
   const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter).filter((item) => !weaponCatalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).filter((item) => !weaponCatalogOnlyCritChanges || (item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit)).sort((a, b) => weaponCatalogSort === 'attack' ? b.attack - a.attack : weaponCatalogSort === 'attackAsc' ? a.attack - b.attack : weaponCatalogSort === 'maxAttack' ? maxWeaponAttack(b) - maxWeaponAttack(a) : weaponCatalogSort === 'maxAttackAsc' ? maxWeaponAttack(a) - maxWeaponAttack(b) : weaponCatalogSort === 'crit' ? Number(b.crit.replace('%', '')) - Number(a.crit.replace('%', '')) : 0)
   const bestSetBuildOrder = ['おすすめ', '対通常種', '連撃/不屈', '溜め強化/不屈', 'ジャスガ/破砕', '回避強化/不屈', '弁当好き/不屈（対通常種）', '溜め/不屈', '回避/不屈', '一撃貫通/不屈', 'サポ特化/連撃', '溜め強射/不屈', 'サポート', '火属性特化', '雷属性特化', '水属性特化', '氷属性特化', '龍属性特化', '雷属性特化/サポ', '火属性特化/サポ', '火属性特化/サポ（対融光種）', '龍属性特化/サポ', '大剣・溜め強化/不屈', '太刀・抜刀/不屈', '双剣・連撃/不屈', 'ランス・溜め強化/不屈', 'ハンマー・溜め強化/不屈', '弓・溜め強射/不屈', 'ヘビィボウガン・リロード/不屈', 'チャージアックス・連撃強化/不屈', '大剣・火属性特化', '大剣・雷属性特化', '大剣・水属性特化', '大剣・氷属性特化', '大剣・龍属性特化', '太刀・火属性特化', '太刀・雷属性特化', '太刀・水属性特化', '太刀・氷属性特化', '太刀・龍属性特化', '双剣・火属性特化', '双剣・雷属性特化', '双剣・水属性特化', '双剣・氷属性特化', '双剣・龍属性特化', 'ランス・火属性特化', 'ランス・雷属性特化', 'ランス・水属性特化', 'ランス・氷属性特化', 'ランス・龍属性特化', 'ハンマー・火属性特化', 'ハンマー・雷属性特化', 'ハンマー・水属性特化', 'ハンマー・氷属性特化', 'ハンマー・龍属性特化', '弓・火属性特化', '弓・雷属性特化', '弓・水属性特化', '弓・氷属性特化', '弓・龍属性特化', 'ヘビィボウガン・火属性特化', 'ヘビィボウガン・雷属性特化', 'ヘビィボウガン・水属性特化', 'ヘビィボウガン・氷属性特化', 'ヘビィボウガン・龍属性特化', 'チャージアックス・火属性特化', 'チャージアックス・雷属性特化', 'チャージアックス・水属性特化', 'チャージアックス・氷属性特化', 'チャージアックス・龍属性特化']
-  const bestSetBuilds = bestSetCharacter === 'すべて' ? [] : [...new Set(catalogBestSets.filter((set) => set.character === bestSetCharacter).map((set) => set.build ?? 'おすすめ'))].sort((a, b) => bestSetBuildOrder.indexOf(a) - bestSetBuildOrder.indexOf(b))
-  const bestSetBuildCount = (build: string) => catalogBestSets.filter((set) => set.character === bestSetCharacter && (set.build ?? 'おすすめ') === build).length
-  const visibleBestSets = catalogBestSets.filter((set) => (bestSetCharacter === 'すべて' || set.character === bestSetCharacter) && (bestSetBuild === 'すべて' || (set.build ?? 'おすすめ') === bestSetBuild))
-  const bestSetCharacterCount = (character: string) => character === 'すべて' ? catalogBestSets.length : catalogBestSets.filter((set) => set.character === character).length
   const bestSetWeaponType = (set: CatalogBestSet) => {
     const weaponPiece = set.pieces.find((piece) => piece.kind === 'weapon')
     const catalog = catalogWeapons.find((item) => item.id === weaponPiece?.catalogId)
     return catalog?.weaponType ?? ''
   }
+  // 主人公の武器種の一覧（武器図鑑の並び順）。
+  const protagonistWeaponTypes = [...new Set(catalogBestSets.filter((set) => set.character === '主人公').map((set) => bestSetWeaponType(set)).filter((weaponType) => weaponType !== ''))].sort((a, b) => ['大剣', '太刀', '双剣', 'ハンマー', 'ランス', 'チャージアックス', 'ヘビィボウガン', '弓'].indexOf(a) - ['大剣', '太刀', '双剣', 'ハンマー', 'ランス', 'チャージアックス', 'ヘビィボウガン', '弓'].indexOf(b))
+  // 主人公のときだけ武器種で絞り込む（「すべて」なら絞り込まない）。
+  const weaponFilteredSets = catalogBestSets.filter((set) => (bestSetCharacter === 'すべて' || set.character === bestSetCharacter) && (bestSetCharacter !== '主人公' || bestSetWeaponTypeFilter === 'すべて' || bestSetWeaponType(set) === bestSetWeaponTypeFilter))
+  const bestSetBuilds = bestSetCharacter === 'すべて' ? [] : [...new Set(weaponFilteredSets.map((set) => set.build ?? 'おすすめ'))].sort((a, b) => bestSetBuildOrder.indexOf(a) - bestSetBuildOrder.indexOf(b))
+  const bestSetBuildCount = (build: string) => weaponFilteredSets.filter((set) => (set.build ?? 'おすすめ') === build).length
+  const visibleBestSets = weaponFilteredSets.filter((set) => (bestSetBuild === 'すべて' || (set.build ?? 'おすすめ') === bestSetBuild))
+  const bestSetCharacterCount = (character: string) => character === 'すべて' ? catalogBestSets.length : catalogBestSets.filter((set) => set.character === character).length
   const protagonistBestSetsByWeaponType = bestSetCharacter === '主人公' ? visibleBestSets.reduce<Array<{ weaponType: string; sets: CatalogBestSet[] }>>((groups, set) => {
     const weaponType = bestSetWeaponType(set)
     const group = groups.find((entry) => entry.weaponType === weaponType)
     if (group) { group.sets.push(set) } else { groups.push({ weaponType, sets: [set] }) }
     return groups
   }, []) : []
+  // 主人公の武器種のタブ。1つの武器種だけ表示する（「すべて」なら全部）。
+  const renderProtagonistWeaponTypeFilter = () => (
+    <div className="filter-buttons" role="group" aria-label="武器種で絞り込む">
+      <button type="button" className={bestSetWeaponTypeFilter === 'すべて' ? 'selected' : ''} onClick={() => { setBestSetWeaponTypeFilter('すべて'); setBestSetBuild('すべて') }}>すべて（{bestSetCharacterCount('主人公')}セット）</button>
+      {protagonistWeaponTypes.map((weaponType) => (
+        <button key={weaponType} type="button" className={bestSetWeaponTypeFilter === weaponType ? 'selected' : ''} onClick={() => { setBestSetWeaponTypeFilter(weaponType); setBestSetBuild('すべて') }}>{weaponType}（{catalogBestSets.filter((set) => set.character === '主人公' && bestSetWeaponType(set) === weaponType).length}セット）</button>
+      ))}
+    </div>
+  )
+  // グリッドに表示するキャラクターの一覧。主人公は武器種ごとに分ける。
+  const characterGridEntries = Object.keys(characterImages).flatMap((character) => character === '主人公' ? protagonistWeaponTypes.map((weaponType) => ({ key: `主人公・${weaponType}`, character: '主人公', weaponType, label: `主人公・${weaponType}`, count: catalogBestSets.filter((set) => set.character === '主人公' && bestSetWeaponType(set) === weaponType).length, selected: bestSetCharacter === '主人公' && bestSetWeaponTypeFilter === weaponType })) : [{ key: character, character, weaponType: '', label: character, count: bestSetCharacterCount(character), selected: bestSetCharacter === character }])
   // キャラクターページに表示する情報。武器種は主人公だけ「全武器種」、
   // 他のキャラクターは最強装備セットの attribute から取る。属性・レア度・役割は
   // 確認できたキャラクター（フィーヤ・スティリア・ヘイズ）だけ表示する。
@@ -4318,12 +4335,12 @@ function App() {
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT BY CHARACTER</p><h3>キャラクターから最強装備を見る</h3></div></div>
         <p className="catalog-note">キャラクターをタップすると、そのキャラクターのページに移動します。</p>
         <div className="character-grid" role="group" aria-label="キャラクターから最強装備を見る">
-          {Object.keys(characterImages).map((character) => (
-            <button key={character} type="button" className="character-grid-cell" onClick={() => goToCharacter(character)}>
-              <span className="character-grid-images">{(characterImages[character] ?? []).map((src, index) => (
-                <img key={index} className="character-grid-image" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+          {characterGridEntries.map((entry) => (
+            <button key={entry.key} type="button" className="character-grid-cell" onClick={() => goToCharacter(entry.character, entry.weaponType)} title={`${entry.label}のページを見る`}>
+              <span className="character-grid-images">{(characterImages[entry.character] ?? []).map((src, index) => (
+                <img key={index} className="character-grid-image" src={src} alt={entry.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : entry.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
               ))}</span>
-              <span className="character-grid-name">{character}（{bestSetCharacterCount(character)}セット）</span>
+              <span className="character-grid-name">{entry.label}（{entry.count}セット）</span>
             </button>
           ))}
         </div>
@@ -4775,7 +4792,7 @@ function App() {
         </div>
       </section>)}
       {page === 'character' && (<section className="panel catalog-panel" id="character">
-        <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
+        <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage === '主人公' && bestSetWeaponTypeFilter !== 'すべて' ? `主人公・${bestSetWeaponTypeFilter}` : characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
         <p><button type="button" className="link-button" onClick={() => goToPage('best-equipment')}>← 最強装備に戻る</button></p>
         {(characterFullBodyImages[characterPage] ?? []).length > 0 ? (
           <div className="character-fullbody-images">
@@ -4798,9 +4815,10 @@ function App() {
           </div>
         )}
         <p className="catalog-note">全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        {characterPage === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
           <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
-            <button type="button" className={bestSetBuild === 'すべて' ? 'selected' : ''} onClick={() => setBestSetBuild('すべて')}>すべて（{bestSetCharacterCount(characterPage)}セット）</button>
+            <button type="button" className={bestSetBuild === 'すべて' ? 'selected' : ''} onClick={() => setBestSetBuild('すべて')}>すべて（{weaponFilteredSets.length}セット）</button>
             {bestSetBuilds.map((build) => (
               <button key={build} type="button" className={bestSetBuild === build ? 'selected' : ''} onClick={() => setBestSetBuild(build)}>{build}（{bestSetBuildCount(build)}セット）</button>
             ))}
@@ -4825,12 +4843,12 @@ function App() {
         <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。キャラクターの画像は Monster Hunter Wiki の Profile Icon（Image Gallery の Characters）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。キャラクターのアイコンを押すと、そのキャラクターのページに移動します。</p>
         <div className="character-grid" role="group" aria-label="キャラクターのページに移動">
           <button type="button" className={bestSetCharacter === 'すべて' ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => { setBestSetCharacter('すべて'); setBestSetBuild('すべて') }} aria-pressed={bestSetCharacter === 'すべて'}><span className="character-grid-all">★</span><span className="character-grid-name">すべて（{bestSetCharacterCount('すべて')}セット）</span></button>
-          {Object.keys(characterImages).map((character) => (
-            <button key={character} type="button" className={bestSetCharacter === character ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => goToCharacter(character)} aria-pressed={bestSetCharacter === character} title={`${character}のページを見る`}>
-              <span className="character-grid-images">{(characterImages[character] ?? []).map((src, index) => (
-                <img key={index} className="character-grid-image" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+          {characterGridEntries.map((entry) => (
+            <button key={entry.key} type="button" className={entry.selected ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => goToCharacter(entry.character, entry.weaponType)} aria-pressed={entry.selected} title={`${entry.label}のページを見る`}>
+              <span className="character-grid-images">{(characterImages[entry.character] ?? []).map((src, index) => (
+                <img key={index} className="character-grid-image" src={src} alt={entry.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : entry.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
               ))}</span>
-              <span className="character-grid-name">{character}（{bestSetCharacterCount(character)}セット）</span>
+              <span className="character-grid-name">{entry.label}（{entry.count}セット）</span>
             </button>
           ))}
         </div>
@@ -4839,9 +4857,10 @@ function App() {
                         <img className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                       </button>
                     ))}</span>)}<span>{visibleBestSets.length} 件表示</span></div>
+        {bestSetCharacter === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
           <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
-            <button type="button" className={bestSetBuild === 'すべて' ? 'selected' : ''} onClick={() => setBestSetBuild('すべて')}>すべて（{bestSetCharacterCount(bestSetCharacter)}セット）</button>
+            <button type="button" className={bestSetBuild === 'すべて' ? 'selected' : ''} onClick={() => setBestSetBuild('すべて')}>すべて（{weaponFilteredSets.length}セット）</button>
             {bestSetBuilds.map((build) => (
               <button key={build} type="button" className={bestSetBuild === build ? 'selected' : ''} onClick={() => setBestSetBuild(build)}>{build}（{bestSetBuildCount(build)}セット）</button>
             ))}
