@@ -2917,6 +2917,23 @@ const characterInfo: Record<string, { weaponType?: string; element?: string; rar
   'ヘイズ': { weaponType: '双剣', element: '雷', rarity: 'SSR', role: '支援' },
 }
 
+// おすすめ絵装と心得（gamebird の各キャラクターの「おすすめ絵装」記事、2026-11-30時点）。
+// 記事がないキャラクターは載せない。データは esou-data.md の内容だけを使うこと。
+type CharacterEsou = { core: string; sets: string; tips: string[]; source: string }
+const characterEsou: Record<string, CharacterEsou> = {
+  '主人公': { core: 'クシャルダオラ（火属性ならルガ・エアルダ）', sets: '武器と同じ属性4セット＋鋼龍の嵐威2セット（火：灼炎／水：水御／雷：湧雷／氷：氷霜／龍：破竜）', tips: ['武器を持ち替えたら4セットも同じ属性にそろえる。', '破壊済みの部位を攻め続けると効果を活かしやすい。', '会心率90%が目安。'], source: 'https://tori-game.com/shujinkouesou/' },
+  'エンショウ': { core: '融光種アンジャナフ（破壊済み部位を狙うならクシャルダオラ、溜めにくい相手にはディアブロス亜種、控えの奥義目的なら融光種リオレイア亜種・共鳴4セット）', sets: '破竜4セット＋猛力2セット（別案：破竜4セット＋鋼龍の嵐威2セット）', tips: ['奥義でモンスターを制圧した後に溜め斬りで追撃する。', '相手の隙に大剣の一撃を入れる。', '龍属性ダメージ＋112.5%が目安。'], source: 'https://tori-game.com/enshouesou/' },
+  'ミドリ': { core: 'ルガ・エアルダ（破壊済み部位を狙うならクシャルダオラ、代用：融光種リオレイア）', sets: '灼炎4セット＋武技2セット（共鳴2セットも可。別案：灼炎4セット＋鋼龍の嵐威2セット）', tips: ['肉質の柔らかい部位を狙い、灼炎4セットを維持する。', '会心率90%が目安。', '通常種の周回には抜刀一閃型も候補。'], source: 'https://tori-game.com/midoriesou/' },
+  'クレス': { core: 'リオレイア亜種（自分で攻めるなら融光種オドガロン）', sets: '武技4セット＋共鳴2セット／破竜2セット', tips: ['奥義はモンスターのダウン中など味方が集中できる場面で使う。', '鬼人化中に連撃を重ねる。', '会心率75%が目安。'], source: 'https://tori-game.com/kuresuesou/' },
+  'アケニア': { core: '支援型＝融光種ジュラトドス／メイン型＝ディアブロス亜種', sets: '支援型＝守護4セット＋破竜2セット／メイン型＝破竜4セット＋守護2セット', tips: ['支援型は奥義チャージ効率を先に整え、味方が攻めたい場面で奥義を使う。', 'メイン型はスキル3の貫突の後、長押しの百裂突きで闘志をため、闘志3つで貫岩フィニッシュを狙う。', 'ジャストガードの反撃でも闘志がたまる。'], source: 'https://tori-game.com/akeniaesou/' },
+  'ロード': { core: 'レイギエナ（溜めを多用するなら融光種ラドバルキン、破壊済みの頭を狙うならクシャルダオラ・S0限定）', sets: '氷霜4セット＋猛力2セット（別案：氷霜4セット＋鋼龍の嵐威2セット。特典解放前は氷霜4セットのみ）', tips: ['氷霜4セットの効果が続く間にスチームスマッシュを当てる。', 'ローラー溜めで位置を調整しながら頭を狙う。', '氷属性ダメージ＋112.5%が目安。'], source: 'https://tori-game.com/rodoesou/' },
+  'ペペ': { core: '融光種パオウルムー（破壊済み部位を狙うならクシャルダオラ、代用：ボルボロス）', sets: '水御4セット＋導き2セット（別案：水御4セット＋鋼龍の嵐威2セット）', tips: ['スキル2で飛び上がり、空中で通常射撃を当ててからスキル3につなげる。', '奥義後の隙に射撃を重ねる。', '水属性ダメージ100%が目安。'], source: 'https://tori-game.com/pepeesou/' },
+  'ルカ': { core: '融光種トビカガチ（S0で破壊済み部位を狙うならクシャルダオラ）', sets: '湧雷4セット＋武技2セット（共鳴2セットも可。別案：湧雷4セット＋鋼龍の嵐威2セット）', tips: ['通常射撃でも貫通で湧雷を重ねられる。', '射撃を当てるたびに雷属性ダメージが5%上乗せされ、最大5回。', '雷鳴中の会心率の上げすぎに注意。', '汎用には溜め強射型も候補。'], source: 'https://tori-game.com/lukaesou/' },
+  'スティリア': { core: 'レイギエナ（1凸ならクシャルダオラ、支援目的ならアンジャナフ）', sets: '氷霜4セット＋恩恵2セット（特典解放前は氷霜4セットのみ）', tips: ['氷弓で攻撃を続けて氷霜を維持する。', '1凸なら拡散矢が使える。', '奥義で味方を強化する。', '銘刻70以降は氷属性ダメージ100%が目安。'], source: 'https://tori-game.com/sutiriaesou/' },
+  'フィーヤ': { core: '融光種リオレウス（溜めにくい相手にはリオレイア、奥義で味方を支えるならリオレウス）', sets: '灼炎4セット＋導き2セット（特典解放前は灼炎4セットのみ）', tips: ['弱点部位に攻撃を当ててから溜め斬りで追撃する。', '溜めスキルで火属性ダメージが15秒間10%上がる。', '隙の少ない相手にはリオレイアで抜刀攻撃、奥義は味方が合わせられる場面で使う。', '火属性ダメージ120%（銘刻70）が目安。'], source: 'https://tori-game.com/fiiyaesou/' },
+  'ヘイズ': { core: '支援型＝アンジャナフ／メイン型＝トビカガチ（通常種。別候補：融光種ドスギルオス）', sets: '支援型＝恩恵4セット＋武技2セット／メイン型＝湧雷4セット＋武技2セット', tips: ['サブ運用では味方の大技に奥義を合わせる。', 'メイン運用では奥義の後に赤牙連斬りを続け、狩印の爆発による12ヒットを狙う。'], source: 'https://tori-game.com/heizuesou/' },
+}
+
 // そのキャラクターの最強装備セットで使われている武器種の一覧。
 function characterSetWeaponTypes(character: string): string[] {
   return [...new Set(catalogBestSets.filter((set) => set.character === character).map((set) => set.attribute))]
@@ -3380,6 +3397,43 @@ function App() {
           <button type="button" className="catalog-add-button" onClick={() => { void copyBestSetToClipboard(set) }}>コピーして共有</button>
         </div>
       </article>
+    )
+  }
+
+  const renderCharacterEsou = (character: string) => {
+    const esou = characterEsou[character]
+    if (!esou) {
+      return (
+        <>
+          <section className="character-esou">
+            <h4 className="best-set-weapon-heading">おすすめ絵装</h4>
+            <p className="empty-state">このキャラクターのおすすめ絵装はまだありません。</p>
+          </section>
+          <section className="character-esou">
+            <h4 className="best-set-weapon-heading">心得</h4>
+            <p className="empty-state">このキャラクターの心得はまだありません。</p>
+          </section>
+        </>
+      )
+    }
+    return (
+      <>
+        <section className="character-esou">
+          <h4 className="best-set-weapon-heading">おすすめ絵装</h4>
+          <div className="character-esou-lines">
+            <p><strong>コア絵装：</strong>{esou.core}</p>
+            <p><strong>セット絵装：</strong>{esou.sets}</p>
+          </div>
+          <p className="catalog-note">2セット目は百錬の証の特典が必要な場合があります。</p>
+          <p className="catalog-note"><a href={esou.source} target="_blank" rel="noopener">出典：gamebird</a></p>
+        </section>
+        <section className="character-esou">
+          <h4 className="best-set-weapon-heading">心得</h4>
+          <ul className="character-tips">
+            {esou.tips.map((tip) => (<li key={tip}>{tip}</li>))}
+          </ul>
+        </section>
+      </>
     )
   }
 
@@ -4851,6 +4905,7 @@ function App() {
           </div>
         )}
         <p className="catalog-note">全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        {renderCharacterEsou(characterPage)}
         {characterPage === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
           <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
