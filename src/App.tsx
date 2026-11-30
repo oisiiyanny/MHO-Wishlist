@@ -5,17 +5,12 @@ import { applyCancelCraft, applyCraft, bestSetCharactersOf, canCancel, canCraft,
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, signInWithEmail, signOut, signUpWithEmail } from './lib/supabase'
 
-const sampleEquipment: Equipment[] = [
-  { id: 'sample-fire', name: '火属性・双剣', type: '双剣', progress: 85, icon: '🔥', requirements: [{ materialId: 'sample-scale', required: 20 }] },
-  { id: 'sample-water', name: '水属性・弓', type: '弓', progress: 60, icon: '💧', requirements: [{ materialId: 'sample-ore', required: 15 }] },
-  { id: 'sample-thunder', name: '雷属性・太刀', type: '太刀', progress: 35, icon: '⚡', requirements: [{ materialId: 'sample-bug', required: 10 }] },
-]
+// デフォルトのサンプル装備・素材はなし（2026-11-30に相棒の要望で削除）。
+// はじめて開いたときはウィッシュリストも素材管理も空っぽで表示される。
+// readStorage の第2引数として使うため、空の配列のまま残しておく。
+const sampleEquipment: Equipment[] = []
 
-const sampleMaterials: Material[] = [
-  { id: 'sample-scale', name: '竜の上鱗', owned: 12, required: 20 },
-  { id: 'sample-ore', name: '獄炎石', owned: 5, required: 15 },
-  { id: 'sample-bug', name: '雷光虫', owned: 8, required: 10 },
-]
+const sampleMaterials: Material[] = []
 
 type CatalogMaterial = { name: string; required: number }
 type CatalogEquipmentUpgrade = { label: string; defense: string; materials: CatalogMaterial[] }
@@ -4295,7 +4290,6 @@ function App() {
           </div>
         </div>
       )}
-      <p className="sample-notice">SAMPLE DATA ・ 初期表示の装備・素材・数値はサンプルです。追加した項目はこのブラウザに保存されます。</p>
       {page === 'home' && (<><section className="welcome"><div><p className="eyebrow gold">HUNTER'S RECORD</p><h2>狩猟の準備を、<br />ここから始めよう。</h2><p>装備の目標も、素材の収集状況も、すべてここで管理。</p></div><div className="welcome-emblem">⚔</div></section>
       {nergiganteStatus.state !== 'ended' && (
         <section className="nergigante-banner" role="status">
