@@ -4822,11 +4822,11 @@ function App() {
       </section>)}
       {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{visibleBestSets.length} セット</span></div>
-        <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。キャラクターの画像は Monster Hunter Wiki の Profile Icon（Image Gallery の Characters）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
-        <div className="character-grid" role="group" aria-label="キャラクターで絞り込む">
+        <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。キャラクターの画像は Monster Hunter Wiki の Profile Icon（Image Gallery の Characters）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。キャラクターのアイコンを押すと、そのキャラクターのページに移動します。</p>
+        <div className="character-grid" role="group" aria-label="キャラクターのページに移動">
           <button type="button" className={bestSetCharacter === 'すべて' ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => { setBestSetCharacter('すべて'); setBestSetBuild('すべて') }} aria-pressed={bestSetCharacter === 'すべて'}><span className="character-grid-all">★</span><span className="character-grid-name">すべて（{bestSetCharacterCount('すべて')}セット）</span></button>
           {Object.keys(characterImages).map((character) => (
-            <button key={character} type="button" className={bestSetCharacter === character ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => { setBestSetCharacter(character); setBestSetBuild('すべて') }} aria-pressed={bestSetCharacter === character}>
+            <button key={character} type="button" className={bestSetCharacter === character ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => goToCharacter(character)} aria-pressed={bestSetCharacter === character} title={`${character}のページを見る`}>
               <span className="character-grid-images">{(characterImages[character] ?? []).map((src, index) => (
                 <img key={index} className="character-grid-image" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
               ))}</span>
