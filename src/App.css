@@ -607,3 +607,9 @@
 .filter-buttons select {
   max-width: 100%;
 }
+
+/* スキル図鑑の開閉行 */
+.skill-entry { padding: 12px 0; border-bottom: 1px solid #2e3a2f; }
+.skill-entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.skill-entry summary { cursor: pointer; color: #e9e1d2; font-size: 14px; font-weight: 700; }
+.skill-entry .requirements { margin-top: 10px; }
