@@ -620,3 +620,23 @@
 .skill-entry:last-child { border-bottom: 0; padding-bottom: 0; }
 .skill-entry summary { cursor: pointer; color: #e9e1d2; font-size: 14px; font-weight: 700; }
 .skill-entry .requirements { margin-top: 10px; }
+
+/* スキルシミュレーターの部位選択 */
+.simulator-part { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.simulator-part label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; }
+.simulator-part select { max-width: 100%; color: #dccfbc; background: #12150f; border: 1px solid #3d4a3a; border-radius: 3px; padding: 5px; font-size: 12px; }
+.simulator-part small { color: #b8ab8d; font-size: 11px; }
+
+/* ホームの全体検索 */
+.global-search-panel { margin-bottom: 14px; }
+.global-search-group { margin-top: 12px; }
+.global-search-group h4 { margin: 0 0 6px; font-size: 14px; color: #F6CE6B; }
+
+/* 武器図鑑の性能表 */
+.weapon-stats { margin-top: 10px; }
+.weapon-stats summary { cursor: pointer; color: #e9e1d2; font-size: 13px; font-weight: 700; }
+.weapon-stats-table-wrap { overflow-x: auto; margin-top: 8px; }
+.weapon-stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.weapon-stats-table th, .weapon-stats-table td { border: 1px solid #3a342a; padding: 5px 8px; text-align: left; white-space: nowrap; }
+.weapon-stats-table th { color: #F6CE6B; }
+@media (max-width: 700px) { .weapon-stats-table { font-size: 12px; } .weapon-stats-table th, .weapon-stats-table td { padding: 4px 6px; } }

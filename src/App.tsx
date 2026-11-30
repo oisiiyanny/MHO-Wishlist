@@ -3049,9 +3049,9 @@ function getNergiganteEventStatus(now: Date): NergiganteEventStatus {
   return { state: 'before', daysLeft, hoursLeft }
 }
 
-type Page = 'home' | 'equipment' | 'materials' | 'equipment-sets' | 'catalog' | 'skill-catalog' | 'material-catalog' | 'monster-catalog' | 'weapon-catalog' | 'best-equipment' | 'character'
-const pageNames: Record<Page, string> = { home: 'ホーム', equipment: '装備一覧', materials: '素材管理', 'equipment-sets': '装備セット', catalog: '装備図鑑', 'skill-catalog': 'スキル図鑑', 'material-catalog': '素材図鑑', 'monster-catalog': 'モンスター図鑑', 'weapon-catalog': '武器図鑑', 'best-equipment': '最強装備', character: 'キャラクター' }
-const pageOrder: Page[] = ['home', 'equipment', 'materials', 'equipment-sets', 'catalog', 'skill-catalog', 'material-catalog', 'monster-catalog', 'weapon-catalog', 'best-equipment']
+type Page = 'home' | 'equipment' | 'materials' | 'equipment-sets' | 'catalog' | 'skill-catalog' | 'skill-simulator' | 'material-catalog' | 'monster-catalog' | 'weapon-catalog' | 'best-equipment' | 'character'
+const pageNames: Record<Page, string> = { home: 'ホーム', equipment: '装備一覧', materials: '素材管理', 'equipment-sets': '装備セット', catalog: '装備図鑑', 'skill-catalog': 'スキル図鑑', 'skill-simulator': 'スキルシミュレーター', 'material-catalog': '素材図鑑', 'monster-catalog': 'モンスター図鑑', 'weapon-catalog': '武器図鑑', 'best-equipment': '最強装備', character: 'キャラクター' }
+const pageOrder: Page[] = ['home', 'equipment', 'materials', 'equipment-sets', 'catalog', 'skill-catalog', 'skill-simulator', 'material-catalog', 'monster-catalog', 'weapon-catalog', 'best-equipment']
 const navItems: { page: Page; icon: string; label: string }[] = [
   { page: 'home', icon: '⌂', label: 'ホーム' },
   { page: 'equipment', icon: '⚔', label: '装備一覧' },
@@ -3059,6 +3059,7 @@ const navItems: { page: Page; icon: string; label: string }[] = [
   { page: 'materials', icon: '◈', label: '素材管理' },
   { page: 'catalog', icon: '📖', label: '装備図鑑' },
   { page: 'skill-catalog', icon: '✦', label: 'スキル図鑑' },
+  { page: 'skill-simulator', icon: '⚗', label: 'スキルシミュレーター' },
   { page: 'material-catalog', icon: '◈', label: '素材図鑑' },
   { page: 'monster-catalog', icon: '🐉', label: 'モンスター図鑑' },
   { page: 'weapon-catalog', icon: '🗡', label: '武器図鑑' },
@@ -3155,6 +3156,8 @@ function App() {
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogSkillQuery, setCatalogSkillQuery] = useState('')
   const [skillCatalogQuery, setSkillCatalogQuery] = useState('')
+  const [simulatorSelection, setSimulatorSelection] = useState<Record<'頭' | '胴' | '腕' | '腰' | '脚', string>>({ 頭: '', 胴: '', 腕: '', 腰: '', 脚: '' })
+  const [globalSearchQuery, setGlobalSearchQuery] = useState('')
   const [catalogOnlyNotAdded, setCatalogOnlyNotAdded] = useState(false)
   const [catalogSort, setCatalogSort] = useState<'none' | 'nameAsc' | 'defenseDesc' | 'defenseAsc'>('none')
   const [compareIds, setCompareIds] = useState<string[]>([])
@@ -3234,6 +3237,36 @@ function App() {
     return [...bySkill.entries()].map(([skillName, items]) => ({ skillName, items })).sort((a, b) => a.skillName.localeCompare(b.skillName, 'ja'))
   })()
   const visibleSkillCatalog = skillCatalogEntries.filter((entry) => entry.skillName.toLowerCase().includes(skillCatalogQuery.toLowerCase().trim()))
+  // スキルシミュレーター: 部位ごとの装備一覧と、選んだ装備の合計スキル。
+  // スキルの集計はスキル図鑑と同じく skill 文字列を ' / ' で分割し、' Lv' より前をスキル名、
+  // 'Lv' のあとの数字をレベルとして、同じスキル名のレベルを合計する。
+  const simulatorParts = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, items: catalogEquipment.filter((item) => item.type.endsWith(part)) }))
+  const simulatorSelectedItems = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, item: catalogEquipment.find((entry) => entry.id === simulatorSelection[part]) ?? null }))
+  const simulatorTotalSkills = (() => {
+    const totals = new Map<string, number>()
+    simulatorSelectedItems.forEach(({ item }) => {
+      if (!item || item.skill === '—') return
+      item.skill.split(' / ').forEach((skillPart) => {
+        const lvIndex = skillPart.indexOf(' Lv')
+        if (lvIndex < 0) return
+        const skillName = skillPart.slice(0, lvIndex).trim()
+        const level = parseInt(skillPart.slice(lvIndex + 3), 10)
+        if (skillName === '' || !Number.isFinite(level)) return
+        totals.set(skillName, (totals.get(skillName) ?? 0) + level)
+      })
+    })
+    return [...totals.entries()].map(([skillName, level]) => ({ skillName, level })).sort((a, b) => a.skillName.localeCompare(b.skillName, 'ja'))
+  })()
+  // 全体検索: 装備・武器・素材・モンスター・スキルをまとめて検索する。空のときは結果なし。
+  const globalSearchTerm = globalSearchQuery.toLowerCase().trim()
+  const globalSearchResults = globalSearchTerm === '' ? null : {
+    equipment: catalogEquipment.filter((item) => item.name.toLowerCase().includes(globalSearchTerm)),
+    weapons: catalogWeapons.filter((item) => item.name.toLowerCase().includes(globalSearchTerm)),
+    materials: catalogMaterials.filter((item) => item.name.toLowerCase().includes(globalSearchTerm)),
+    monsters: catalogMonsters.filter((item) => item.name.toLowerCase().includes(globalSearchTerm)),
+    skills: skillCatalogEntries.filter((entry) => entry.skillName.toLowerCase().includes(globalSearchTerm)),
+  }
+  const globalSearchTotal = globalSearchResults ? globalSearchResults.equipment.length + globalSearchResults.weapons.length + globalSearchResults.materials.length + globalSearchResults.monsters.length + globalSearchResults.skills.length : 0
   const visibleCatalog = catalogEquipment.filter((item) => `${item.name} ${item.type} ${item.source}`.toLowerCase().includes(catalogQuery.toLowerCase().trim())).filter((item) => item.skill.toLowerCase().includes(catalogSkillQuery.toLowerCase().trim())).filter((item) => catalogSkillQuery.trim() !== '' || catalogFilter === 'all' || item.type.endsWith(catalogFilter)).filter((item) => !catalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).sort((a, b) => {
     if (catalogSort === 'nameAsc') return a.name.localeCompare(b.name, 'ja')
     if (catalogSort === 'defenseDesc' || catalogSort === 'defenseAsc') {
@@ -3785,6 +3818,24 @@ function App() {
     if (!catalog) return
     const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
     addToWishlist(catalog.name, catalog.type, '🛡', catalog.materials, upgradeMaterials)
+  }
+
+  // スキルシミュレーターで選んだ装備をまとめてウィッシュリストに追加する。
+  // addBestSetToWishlist と同じく、素材は1つの配列にまとめてから一度だけ set する。
+  function addSimulatorToWishlist() {
+    const selected = (['頭', '胴', '腕', '腰', '脚'] as const).map((part) => catalogEquipment.find((entry) => entry.id === simulatorSelection[part])).filter((item): item is CatalogEquipment => Boolean(item))
+    const targets = selected.filter((item) => !equipment.some((equip) => equip.name === item.name))
+    if (targets.length === 0) { setActionMessage('選んだ装備はすべて追加済みです。'); return }
+    const nextMaterials = [...materials]
+    const newEntries: Equipment[] = []
+    targets.forEach((catalog) => {
+      const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+      const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
+      newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements })
+    })
+    setMaterials(nextMaterials)
+    setEquipment((items) => [...items, ...newEntries])
+    setActionMessage(`シミュレーターで選んだ${newEntries.length}点をウィッシュリストに追加しました。`)
   }
 
   function requestHunt(monsterId: string) {
@@ -4360,6 +4411,60 @@ function App() {
           <div className="nergigante-emblem">✦</div>
         </section>
       )}
+      <section className="panel global-search-panel">
+        <div className="panel-heading"><div><p className="eyebrow">GLOBAL SEARCH</p><h3>全体検索</h3></div></div>
+        <div className="list-tools"><label>⌕ <input aria-label="全体検索" value={globalSearchQuery} onChange={(event) => setGlobalSearchQuery(event.target.value)} placeholder="装備・武器・素材・モンスター・スキルを検索" /></label></div>
+        {globalSearchResults !== null && (
+          <div className="global-search-results">
+            {globalSearchTotal === 0 && <p className="empty-state">該当するものはありません。</p>}
+            {globalSearchResults.equipment.length > 0 && (
+              <div className="global-search-group">
+                <h4>装備（{globalSearchResults.equipment.length}件）</h4>
+                <div className="requirements">
+                  {globalSearchResults.equipment.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}>{item.name}</button></span>))}
+                </div>
+                {globalSearchResults.equipment.length > 5 && <button type="button" className="link-button" onClick={() => { setCatalogSkillQuery(''); setCatalogFilter('all'); setCatalogQuery(globalSearchTerm); goToPage('catalog') }}>もっと見る →</button>}
+              </div>
+            )}
+            {globalSearchResults.weapons.length > 0 && (
+              <div className="global-search-group">
+                <h4>武器（{globalSearchResults.weapons.length}件）</h4>
+                <div className="requirements">
+                  {globalSearchResults.weapons.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => { setWeaponCatalogFilter('all'); setWeaponCatalogQuery(item.name); goToPage('weapon-catalog') }}>{item.name}</button></span>))}
+                </div>
+                {globalSearchResults.weapons.length > 5 && <button type="button" className="link-button" onClick={() => { setWeaponCatalogFilter('all'); setWeaponCatalogQuery(globalSearchTerm); goToPage('weapon-catalog') }}>もっと見る →</button>}
+              </div>
+            )}
+            {globalSearchResults.materials.length > 0 && (
+              <div className="global-search-group">
+                <h4>素材（{globalSearchResults.materials.length}件）</h4>
+                <div className="requirements">
+                  {globalSearchResults.materials.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => { setMaterialCatalogQuery(item.name); goToPage('material-catalog') }}>{item.name}</button></span>))}
+                </div>
+                {globalSearchResults.materials.length > 5 && <button type="button" className="link-button" onClick={() => { setMaterialCatalogQuery(globalSearchTerm); goToPage('material-catalog') }}>もっと見る →</button>}
+              </div>
+            )}
+            {globalSearchResults.monsters.length > 0 && (
+              <div className="global-search-group">
+                <h4>モンスター（{globalSearchResults.monsters.length}件）</h4>
+                <div className="requirements">
+                  {globalSearchResults.monsters.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => jumpToMonster(item.name)}>{item.name}</button></span>))}
+                </div>
+                {globalSearchResults.monsters.length > 5 && <button type="button" className="link-button" onClick={() => { setMonsterCatalogFilter('all'); setMonsterFormFilter('all'); setMonsterWeaknessFilter('all'); setMonsterCatalogQuery(globalSearchTerm); goToPage('monster-catalog') }}>もっと見る →</button>}
+              </div>
+            )}
+            {globalSearchResults.skills.length > 0 && (
+              <div className="global-search-group">
+                <h4>スキル（{globalSearchResults.skills.length}件）</h4>
+                <div className="requirements">
+                  {globalSearchResults.skills.slice(0, 5).map((entry) => (<span className="requirement" key={entry.skillName}><button type="button" className="link-button" onClick={() => { setSkillCatalogQuery(entry.skillName); goToPage('skill-catalog') }}>{entry.skillName}</button></span>))}
+                </div>
+                {globalSearchResults.skills.length > 5 && <button type="button" className="link-button" onClick={() => { setSkillCatalogQuery(globalSearchTerm); goToPage('skill-catalog') }}>もっと見る →</button>}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
       <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>所持 {totalOwnedMaterials} / 必要 {totalRequiredMaterials}・不足 あと{totalMissingMaterials}個</small></article><article className="stat-card" onClick={() => { setEquipmentFilter('craftable'); goToPage('equipment') }} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span>/{equipment.length}件</span></strong><small>必要素材を満たした装備</small></article><article className="stat-card" onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}><span className="stat-icon">✦</span><p>討伐回数</p><strong>{totalHuntCount}<span> 回</span></strong><small>モンスターを倒した回数</small></article></section>
       {nextHuntMonsters.length > 0 && (
         <section className="panel hunt-panel">
@@ -4839,6 +4944,20 @@ function App() {
                       {item.upgradeNote !== '' && <span className="requirement-empty">{item.upgradeNote}</span>}
                     </div>
                   )}
+                  <details className="weapon-stats">
+                    <summary>性能表を見る</summary>
+                    <div className="weapon-stats-table-wrap">
+                      <table className="weapon-stats-table">
+                        <thead><tr><th>レアリティ</th><th>攻撃力</th><th>属性</th><th>会心率</th></tr></thead>
+                        <tbody>
+                          <tr><td>R{item.rarity}（生産）</td><td>{item.attack > 0 ? item.attack : '—'}</td><td>{item.element}</td><td>{formatCrit(item.crit)}</td></tr>
+                          {item.upgrades.map((upgrade) => (
+                            <tr key={upgrade.label}><td>{upgrade.label.replace('（強化）', '')}</td><td>{upgrade.attack}</td><td>{upgrade.element}</td><td>{formatCrit(upgrade.crit)}</td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
                 </div>
                 <div className="catalog-actions">
                   <button
@@ -4880,6 +4999,34 @@ function App() {
           ))}
           {visibleSkillCatalog.length === 0 && <p className="empty-state">該当するスキルはありません。</p>}
         </div>
+      </section>)}
+      {page === 'skill-simulator' && (<section className="panel catalog-panel" id="skill-simulator">
+        <div className="panel-heading"><div><p className="eyebrow">SKILL SIMULATOR</p><h3>スキルシミュレーター</h3></div></div>
+        <p className="catalog-note">頭・胴・腕・腰・脚を1部位ずつ選ぶと、5部位のスキルを合計して表示します。選んだ装備はまとめてウィッシュリストに追加できます（生産素材と強化素材も素材管理に登録されます）。</p>
+        <div className="simulator-selects">
+          {simulatorParts.map(({ part, items }) => {
+            const selected = catalogEquipment.find((entry) => entry.id === simulatorSelection[part])
+            return (
+              <div className="simulator-part" key={part}>
+                <label>{part} <select aria-label={`${part}の装備を選ぶ`} value={simulatorSelection[part]} onChange={(event) => setSimulatorSelection((selection) => ({ ...selection, [part]: event.target.value }))}><option value="">— 選んでいません —</option>{items.map((item) => (<option key={item.id} value={item.id}>{item.name}</option>))}</select></label>
+                {selected && <small>{selected.skill}</small>}
+              </div>
+            )
+          })}
+        </div>
+        <div className="panel-heading"><div><h3>合計スキル</h3></div></div>
+        {simulatorTotalSkills.length > 0 ? (
+          <div className="requirements">
+            {simulatorTotalSkills.map((entry) => (<span className="requirement" key={entry.skillName}>{entry.skillName} Lv{entry.level}</span>))}
+          </div>
+        ) : (
+          <p className="empty-state">装備を選ぶと、ここに合計スキルが表示されます。</p>
+        )}
+        <div className="filter-buttons">
+          <button type="button" className="catalog-add-button" onClick={addSimulatorToWishlist} disabled={simulatorSelectedItems.filter((entry) => entry.item !== null).length === 0}>この5部位をウィッシュリストに追加</button>
+          <button type="button" className="compare-button" onClick={() => setSimulatorSelection({ 頭: '', 胴: '', 腕: '', 腰: '', 脚: '' })}>クリア</button>
+        </div>
+        <p className="catalog-note">スキルレベルは生産時の表記で計算しています。強化でレベルが上がるスキルもあります。</p>
       </section>)}
       {page === 'character' && (<section className="panel catalog-panel" id="character">
         <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage === '主人公' && bestSetWeaponTypeFilter !== 'すべて' ? `主人公・${bestSetWeaponTypeFilter}` : characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
