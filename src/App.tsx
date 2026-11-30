@@ -791,10 +791,16 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'マカライト鉱石', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'マカライト鉱石', required: 3 }] },
   ] },
-  { id: 'catalog-ingot-greaves', name: 'インゴットグリーヴⅡ', type: '防具・脚', skill: '防御力UP Lv1 / 雷属性攻撃強化 Lv1', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }], upgrades: [
+  { id: 'catalog-ingot-greaves', name: 'インゴットグリーヴⅡ', type: '防具・脚', skill: '防護 Lv1 / 雷属性ダメージUP Lv1（R9〜Lv2） / 怖いもの無し Lv1（R7〜）', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'マカライト鉱石', required: 3 }] },
+    { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'マカライト鉱石', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'マカライト鉱石', required: 3 }] },
+    { label: 'R10（強化）', defense: '136', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'マカライト鉱石', required: 3 }] },
+    { label: 'R11（強化）', defense: '149', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'マカライト鉱石', required: 4 }] },
+    { label: 'R12（強化）', defense: '163', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'マカライト鉱石', required: 4 }] },
+    { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'マカライト鉱石', required: 4 }] },
+    { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'マカライト鉱石', required: 4 }] },
   ] },
   // --- ドスジャグラス装備の不足部位 ---
   { id: 'catalog-jagras-helm', name: 'ジャグラスヘルムⅠ', type: '防具・頭', skill: '気絶耐性 Lv1', source: 'ドスジャグラス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗Ⅰ', required: 1 }, { name: '賊竜のたてがみⅠ', required: 1 }], upgrades: [
@@ -982,7 +988,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'カンタロスの甲殻', required: 3 }, { name: 'カンタロスの羽', required: 3 }] },
     { label: 'R10（強化）', defense: '136', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'カンタロスの甲殻', required: 3 }, { name: 'カンタロスの羽', required: 3 }] },
   ] },
-  { id: 'catalog-rad-girros-helm', name: '融光種ギルオスヘルムⅢ', type: '防具・頭', skill: '連撃強化 Lv1（R10〜Lv2） / 融光感知 Lv1 / 麻痺耐性 Lv1', source: '融光種ドスギルオス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅲ', required: 1 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 2 }, { name: '融光種痺賊竜の牙Ⅲ', required: 2 }, { name: '融光種痺賊竜の頭巾殻Ⅲ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-girros-helm', name: '融光種ギルオスヘルムⅢ', type: '防具・頭', skill: '連撃強化 Lv1（R9〜Lv2） / 融光感知 Lv1 / 麻痺耐性 Lv1', source: '融光種ドスギルオス（入手方法未確認）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の牙Ⅲ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅲ', required: 3 }], upgrades: [
     { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の牙Ⅲ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の牙Ⅳ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅳ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の牙Ⅳ', required: 3 }, { name: '融光種痺賊竜の頭巾殻Ⅳ', required: 3 }] },
@@ -3017,6 +3023,7 @@ const catalogBestSets: CatalogBestSet[] = [
   { id: 'best-set-protagonist-chargeblade-thunder', name: '主人公の最強装備（チャージアックス・雷属性特化）', character: '主人公', attribute: 'チャージアックス', setSkill: 'ドスギルオスの統率', note: 'gamewithのチャージアックス最強装備ページの「対融光種用の雷属性特化構成」（雷属性特化、2026-11-30時点）をもとにしています。', build: 'チャージアックス・雷属性特化', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-kagachino-kaina' }, { kind: 'armor', catalogId: 'catalog-kadachi-helm' }, { kind: 'armor', catalogId: 'catalog-rad-garon-mail' }, { kind: 'armor', catalogId: 'catalog-rad-girros-arms' }, { kind: 'armor', catalogId: 'catalog-rad-girros-coil' }, { kind: 'armor', catalogId: 'catalog-ingot-greaves' }] },
   { id: 'best-set-protagonist-chargeblade-water', name: '主人公の最強装備（チャージアックス・水属性特化）', character: '主人公', attribute: 'チャージアックス', setSkill: '桜火竜の暴走', note: 'gamewithのチャージアックス最強装備ページの「対融光種用の水属性特化構成」（水属性特化、2026-11-30時点）をもとにしています。', build: 'チャージアックス・水属性特化', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-mudflow-shieldaxe' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-tzitzi-coil' }, { kind: 'armor', catalogId: 'catalog-rad-tzitzi-greaves' }] },
   { id: 'best-set-protagonist-chargeblade-ice', name: '主人公の最強装備（チャージアックス・氷属性特化）', character: '主人公', attribute: 'チャージアックス', setSkill: '', note: 'gamewithのチャージアックス最強装備ページの「対融光種用の氷属性特化構成」（氷属性特化、2026-11-30時点）をもとにしています。', build: 'チャージアックス・氷属性特化', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-gigafrost' }, { kind: 'armor', catalogId: 'catalog-rad-giena-helm' }, { kind: 'armor', catalogId: 'catalog-rad-garon-mail' }, { kind: 'armor', catalogId: 'catalog-giena-arm' }, { kind: 'armor', catalogId: 'catalog-kulu-coil' }, { kind: 'armor', catalogId: 'catalog-highmetal-greaves' }] },
+  { id: 'best-set-haze-thunder', name: 'ヘイズの最強装備（雷属性特化）', character: 'ヘイズ', build: '雷属性特化', attribute: '双剣', setSkill: 'ドスギルオスの統率 / 惨爪竜の激動', note: 'game8.coのヘイズ最強装備ページの「Elemental Damage Up Builds」（雷属性特化、2026-11-30時点）をもとにしています。武器の日本語名はgamewith.jpで確認しました。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-duel-desterio' }, { kind: 'armor', catalogId: 'catalog-rad-girros-helm' }, { kind: 'armor', catalogId: 'catalog-rad-girros-mail' }, { kind: 'armor', catalogId: 'catalog-rad-garon-arms' }, { kind: 'armor', catalogId: 'catalog-rad-garon-coil' }, { kind: 'armor', catalogId: 'catalog-ingot-greaves' }] },
 ]
 
 function readStorage<T>(key: string, fallback: T) {
