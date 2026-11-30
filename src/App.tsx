@@ -3394,6 +3394,7 @@ function App() {
     const remaining = pieces.filter((piece) => !piece.added).length
     const allCrafted = pieces.length > 0 && pieces.every((piece) => piece.added && piece.progress === 100)
     const missing = bestSetMissingMaterials(set)
+    const dropMonsters = bestSetMissingDropMonsters(missing)
     const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
     return (
       <article className="catalog-row" key={set.id}>
@@ -3408,14 +3409,29 @@ function App() {
           <small>{set.note}</small>
           {missing.length > 0 && <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>}
           {missing.length > 0 ? (
-            <details className="missing-materials">
-              <summary>不足素材を見る（{missing.length}種類）</summary>
-              <div className="requirements">
-                {missing.map((entry) => (
-                  <span className="requirement missing" key={entry.name}>{entry.name} ×{entry.missing}</span>
-                ))}
-              </div>
-            </details>
+            <>
+              <details className="missing-materials">
+                <summary>不足素材を見る（{missing.length}種類）</summary>
+                <div className="requirements">
+                  {missing.map((entry) => (
+                    <span className="requirement missing" key={entry.name}>{entry.name} ×{entry.missing}</span>
+                  ))}
+                </div>
+              </details>
+              {dropMonsters.length > 0 && (
+                <details className="missing-materials">
+                  <summary>不足素材を落とすモンスター（上位5体）</summary>
+                  <div className="hunt-list">
+                    {dropMonsters.map(({ monster, drops, missingTotal, missingKinds }) => (
+                      <article className="hunt-row" key={monster.id} onClick={() => jumpToMonster(monster.name)} role="button" tabIndex={0}>
+                        <div><strong>{monster.name}</strong><small>{drops.map((drop) => `${drop.name} あと${drop.missing}個`).join('、')}</small></div>
+                        <span className="hunt-total">不足 {missingTotal} 個（{missingKinds}種類）</span>
+                      </article>
+                    ))}
+                  </div>
+                </details>
+              )}
+            </>
           ) : (
             <small>不足素材: なし</small>
           )}
@@ -3657,6 +3673,16 @@ function App() {
       const owned = materials.find((material) => material.name === name)?.owned ?? 0
       return { name, missing: Math.max(required - owned, 0) }
     }).filter((entry) => entry.missing > 0)
+  }
+
+  // セットの不足素材を落とすモンスターを、不足個数の合計が多い順に並べる（上位5体）。
+  // 落とす素材の名前は素材名の接頭辞（ティア違いを含む）で照合する（ホームの次に狩るべきモンスターと同じ）。
+  function bestSetMissingDropMonsters(missing: { name: string; missing: number }[]) {
+    return catalogMonsters.map((monster) => {
+      const drops = missing.filter((entry) => monster.materials.some((dropName) => entry.name.startsWith(dropName)))
+      const missingTotal = drops.reduce((sum, entry) => sum + entry.missing, 0)
+      return { monster, drops, missingTotal, missingKinds: drops.length }
+    }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
   }
 
   async function copyBestSetToClipboard(set: CatalogBestSet) {
