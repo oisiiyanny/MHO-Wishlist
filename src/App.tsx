@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCraft, bestSetCharactersOf, canCancel, canCraft, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, withBestSetCharacter } from './lib/mho'
+import { applyCancelCraft, applyCraft, bestSetCharactersOf, canCancel, canCraft, copiesRegisteredOf, craftedCountOf, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, signInWithEmail, signOut, signUpWithEmail } from './lib/supabase'
 
@@ -3084,6 +3084,67 @@ function characterFromHash(hash: string): string {
   return name in characterImages ? name : ''
 }
 
+// 必要数＝その装備のウィッシュリストへの追加元である最強装備セットの
+// キャラクターの人数（重複なし）。1つの防具・武器は1人のキャラ分しか
+// 使えない。セット経由で追加されていない装備（図鑑から直接追加など）は
+// 1個。同じキャラの複数ビルドは bestSetCharacters の重複除去で1人と数える。
+// 図鑑全体で使うキャラの人数ではない（主人公のセットだけ追加した場合、
+// 融光種リオハートヘルムⅤでも必要数は1個）。
+const equipmentNeededCount = (item: Equipment): number => neededCountOf(item)
+
+// 旧データの移行：人数分作成の対応前に保存されたデータは、素材を1個分しか
+// 登録しておらず、作成済みの装備も個数の記録がない。必要数×1個分の素材に
+// なるよう不足分を追加し、作成済みは1個分として数える。
+// copiesRegistered が既に必要数と等しい装備は何もしないため、どの端末で
+// 何回呼んでも同じ結果になる。手入力の進捗（作成ボタンを使わず100%にした
+// もの）は、作成前の進捗が残っているものだけ進捗を戻す。
+function migrateCopyCounts(storedEquipment: Equipment[], storedMaterials: Material[]): { equipment: Equipment[]; materials: Material[] } {
+  const nextMaterials = [...storedMaterials]
+  const addRequired = (materialName: string, amount: number) => {
+    if (amount <= 0) return
+    const index = nextMaterials.findIndex((material) => material.name === materialName)
+    if (index >= 0) nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + amount }
+    else nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 0, required: amount })
+  }
+  const nextEquipment = storedEquipment.map((item) => {
+    const needed = equipmentNeededCount(item)
+    const registered = copiesRegisteredOf(item)
+    const crafted = craftedCountOf(item)
+    const requirements = item.requirements ?? []
+    let next = item
+    if (registered < needed) {
+      const extra = needed - registered
+      const catalog = catalogEquipment.find((entry) => entry.name === item.name) ?? catalogWeapons.find((entry) => entry.name === item.name)
+      if (catalog) {
+        catalog.materials.forEach((catalogMaterial) => addRequired(catalogMaterial.name, catalogMaterial.required * extra))
+        const upgradeTotals = new Map<string, number>()
+        catalog.upgrades.forEach((upgrade) => upgrade.materials.forEach((catalogMaterial) => upgradeTotals.set(catalogMaterial.name, (upgradeTotals.get(catalogMaterial.name) ?? 0) + catalogMaterial.required)))
+        upgradeTotals.forEach((total, materialName) => addRequired(materialName, total * extra))
+      } else {
+        requirements.forEach((requirement) => {
+          const material = storedMaterials.find((material) => material.id === requirement.materialId)
+          if (material) addRequired(material.name, requirement.required * extra)
+        })
+      }
+      next = { ...next, copiesRegistered: needed }
+    }
+    if (item.craftedCount === undefined || item.copiesRegistered === undefined) {
+      next = { ...next, craftedCount: crafted, copiesRegistered: next.copiesRegistered ?? registered }
+    }
+    if (item.preCraftProgress !== undefined && crafted < needed) {
+      const expected = Math.round((crafted / needed) * 100)
+      if (next.progress !== expected) next = { ...next, progress: expected }
+    }
+    return next
+  })
+  return { equipment: nextEquipment, materials: nextMaterials }
+}
+
+// 保存された装備を読み込む（requirements がない古いデータはサンプルのもので補う）。
+function readStoredEquipment(): Equipment[] {
+  return readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] }))
+}
+
 function App() {
   const [page, setPage] = useState<Page>(() => {
     const hash = window.location.hash.replace('#', '')
@@ -3126,8 +3187,8 @@ function App() {
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
-  const [equipment, setEquipment] = useState<Equipment[]>(() => readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] })))
-  const [materials, setMaterials] = useState<Material[]>(() => readStorage('mho-materials', sampleMaterials))
+  const [equipment, setEquipment] = useState<Equipment[]>(() => migrateCopyCounts(readStoredEquipment(), readStorage('mho-materials', sampleMaterials)).equipment)
+  const [materials, setMaterials] = useState<Material[]>(() => migrateCopyCounts(readStoredEquipment(), readStorage('mho-materials', sampleMaterials)).materials)
   const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
   const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
   const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => readStorage<string[]>('mho-pinned-equipment', []))
@@ -3222,11 +3283,26 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds])
 
+  // 人数分作成の表示・判定用ヘルパー。必要数は追加した最強装備セットのキャラの人数。
+  const isEquipmentComplete = (item: Equipment): boolean => craftedCountOf(item) >= equipmentNeededCount(item)
+  const remainingCopiesOf = (item: Equipment): number => Math.max(equipmentNeededCount(item) - craftedCountOf(item), 0)
+  // 必要数が1個の装備は今まで通り何も表示しない。
+  const copiesLabelOf = (item: Equipment): string => {
+    const needed = equipmentNeededCount(item)
+    return needed > 1 ? ` ・ 必要数 ${needed}個 ・ 作成済み ${craftedCountOf(item)}/${needed}個` : ''
+  }
+  const wishStatusLabel = (wish: Equipment | undefined): string => {
+    if (!wish) return ' 未追加'
+    const needed = equipmentNeededCount(wish)
+    if (needed > 1) return ` 作成済み ${craftedCountOf(wish)}/${needed}個`
+    return wish.progress === 100 ? ' 作成済み' : ` ${wish.progress}%`
+  }
+
   const completedCount = equipment.filter((item) => item.progress === 100).length
   const collectionRate = materials.length ? Math.round(materials.reduce((total, item) => total + Math.min(item.owned / item.required, 1), 0) / materials.length * 100) : 0
   const totalOwnedMaterials = materials.reduce((sum, item) => sum + item.owned, 0)
   const totalRequiredMaterials = materials.reduce((sum, item) => sum + item.required, 0)
-  const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
+  const craftableEquipment = equipment.filter((item) => canCraftEquipment(item.id)).length
   const todayGoal = (() => {
     const incomplete = equipment.filter((item) => item.progress < 100)
     if (incomplete.length > 0) return incomplete.reduce((best, item) => (item.progress > best.progress ? item : best), incomplete[0])
@@ -3236,7 +3312,7 @@ function App() {
   const totalMissingKinds = materials.filter((item) => item.owned < item.required).length
   const totalHuntCount = Object.values(huntCounts).reduce((sum, count) => sum + count, 0)
   const isWeaponEquipment = (item: Equipment) => item.type.startsWith('武器') || (['大剣', '太刀', '双剣', 'ハンマー', 'ランス', 'チャージアックス', 'ヘビィボウガン', '弓'] as readonly string[]).includes(item.type) || catalogWeapons.some((entry) => entry.name === item.name)
-  const missingMaterialCount = (item: Equipment) => item.requirements.reduce((sum, requirement) => sum + Math.max(requirement.required - (getMaterial(requirement.materialId)?.owned ?? 0), 0), 0)
+  const missingMaterialCount = (item: Equipment) => { const remaining = remainingCopiesOf(item); return item.requirements.reduce((sum, requirement) => sum + Math.max(requirement.required * remaining - (getMaterial(requirement.materialId)?.owned ?? 0), 0), 0) }
   const visibleEquipment = equipment.filter((item) => {
     const query = equipmentQuery.toLowerCase().trim()
     if (`${item.name} ${item.type}`.toLowerCase().includes(query)) return true
@@ -3407,7 +3483,7 @@ function App() {
   const bestSetProgressAll = catalogBestSets.map((set) => {
     const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
     const done = pieceNames.filter((name) => equipment.some((equip) => equip.name === name)).length
-    const crafted = pieceNames.filter((name) => equipment.some((equip) => equip.name === name && equip.progress === 100)).length
+    const crafted = pieceNames.filter((name) => equipment.some((equip) => equip.name === name && isEquipmentComplete(equip))).length
     return { set, done, total: pieceNames.length, crafted }
   }).filter((entry) => entry.done > 0).sort((a, b) => b.done / b.total - a.done / a.total)
   const bestSetProgress = bestSetProgressAll.slice(0, 5)
@@ -3466,14 +3542,14 @@ function App() {
       if (piece.kind === 'weapon') {
         const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
         const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
-        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress }
+        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
       }
       const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
       const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
-      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress }
+      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
     })
     const remaining = pieces.filter((piece) => !piece.added).length
-    const allCrafted = pieces.length > 0 && pieces.every((piece) => piece.added && piece.progress === 100)
+    const allCrafted = pieces.length > 0 && pieces.every((piece) => piece.added && piece.crafted >= piece.needed)
     const missing = bestSetMissingMaterials(set)
     const dropMonsters = bestSetMissingDropMonsters(missing)
     const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
@@ -3518,7 +3594,7 @@ function App() {
           )}
           <div className="requirements">
             {pieces.map((piece) => (
-              <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.progress === 100 ? (<span className="piece-created">（作成済み ✓）</span>) : '（追加済み）') : ''}</span>
+              <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.crafted >= piece.needed ? (<span className="piece-created">（作成済み ✓）</span>) : piece.needed > 1 ? (<span className="piece-created">（作成済み {piece.crafted}/{piece.needed}個）</span>) : '（追加済み）') : ''}</span>
             ))}
           </div>
         </div>
@@ -3652,17 +3728,18 @@ function App() {
     }
     const catalog = catalogEquipment.find((item) => item.name === target.name)
       ?? catalogWeapons.find((item) => item.name === target.name)
+    const copies = copiesRegisteredOf(target)
     if (catalog) {
       catalog.materials.forEach((catalogMaterial) => {
         const material = currentMaterials.find((item) => item.name === catalogMaterial.name)
-        if (material) addSubtract(material.id, catalogMaterial.required)
+        if (material) addSubtract(material.id, catalogMaterial.required * copies)
       })
       sumUpgradeMaterials(catalog.upgrades).forEach((catalogMaterial) => {
         const material = currentMaterials.find((item) => item.name === catalogMaterial.name)
-        if (material) addSubtract(material.id, catalogMaterial.required)
+        if (material) addSubtract(material.id, catalogMaterial.required * copies)
       })
     } else {
-      target.requirements.forEach((requirement) => addSubtract(requirement.materialId, requirement.required))
+      target.requirements.forEach((requirement) => addSubtract(requirement.materialId, requirement.required * copies))
     }
     if (subtractById.size === 0) return currentMaterials
     return currentMaterials.flatMap((material) => {
@@ -3704,12 +3781,12 @@ function App() {
   async function copySetToClipboard(set: EquipmentSet) {
     const members = setMembers(set)
     const missing = setMissingMaterials(set)
-    const craftedCount = members.filter((item) => item.progress === 100).length
+    const craftedCount = members.filter((item) => isEquipmentComplete(item)).length
     const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
     const lines = [
       `【MHO Wishlist】${set.name}`,
       `作成済み ${craftedCount}/${members.length}件`,
-      ...members.map((item) => `・${item.name}（${item.type}）${item.progress === 100 ? ' 作成済み' : ` ${item.progress}%`}`),
+      ...members.map((item) => `・${item.name}（${item.type}）${wishStatusLabel(item)}`),
       missing.length === 0 ? '不足素材: なし' : `不足素材: ${missing.map((entry) => `${entry.name} あと${entry.missing}個`).join('、')}`,
       ...(missing.length === 0 ? [] : [`不足素材の合計 ${missingTotal}個（${missing.length}種類）`]),
     ]
@@ -3742,10 +3819,11 @@ function App() {
         : catalogEquipment.find((item) => item.id === piece.catalogId)
       const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
       if (wish) {
+        const remaining = remainingCopiesOf(wish)
         wish.requirements.forEach((requirement) => {
           const material = materials.find((item) => item.id === requirement.materialId)
           if (!material) return
-          totals.set(material.name, (totals.get(material.name) ?? 0) + requirement.required)
+          totals.set(material.name, (totals.get(material.name) ?? 0) + requirement.required * remaining)
         })
         return
       }
@@ -3780,16 +3858,17 @@ function App() {
       const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
       return { name: catalog?.name ?? piece.catalogId, part: catalog?.type ?? '', wish, catalog }
     })
-    const craftedCount = pieces.filter((piece) => piece.wish?.progress === 100).length
+    const craftedCount = pieces.filter((piece) => piece.wish !== undefined && isEquipmentComplete(piece.wish)).length
     // 不足素材は生産素材だけを数える（装備セットのコピーと同じ考え方）。
     // ウィッシュリストにある部位はその装備の必要素材、まだない部位は図鑑の生産素材を使う。
     const totals = new Map<string, number>()
     pieces.forEach((piece) => {
       if (piece.wish) {
+        const remaining = remainingCopiesOf(piece.wish)
         piece.wish.requirements.forEach((requirement) => {
           const material = materials.find((item) => item.id === requirement.materialId)
           if (!material) return
-          totals.set(material.name, (totals.get(material.name) ?? 0) + requirement.required)
+          totals.set(material.name, (totals.get(material.name) ?? 0) + requirement.required * remaining)
         })
         return
       }
@@ -3805,7 +3884,7 @@ function App() {
     const lines = [
       `【MHO Wishlist】${set.name}`,
       `作成済み ${craftedCount}/${pieces.length}件`,
-      ...pieces.map((piece) => `・${piece.name}（${piece.part}）${piece.wish ? (piece.wish.progress === 100 ? ' 作成済み' : ` ${piece.wish.progress}%`) : ' 未追加'}`),
+      ...pieces.map((piece) => `・${piece.name}（${piece.part}）${wishStatusLabel(piece.wish)}`),
       missing.length === 0 ? '不足素材: なし' : `不足素材: ${missing.map((entry) => `${entry.name} あと${entry.missing}個`).join('、')}`,
       ...(missing.length === 0 ? [] : [`不足素材の合計 ${missingTotal}個（${missing.length}種類）`]),
     ]
@@ -3858,7 +3937,7 @@ function App() {
 
   // セット全体の必要素材を合計し、所持数と比べた不足分を返す
   function setMissingMaterials(set: EquipmentSet) {
-    return libSetMissingMaterials(set, equipment, materials)
+    return libSetMissingMaterials(set, equipment, materials, (item) => remainingCopiesOf(item))
   }
 
   function saveEquipmentEdit(event: FormEvent<HTMLFormElement>) {
@@ -3888,16 +3967,19 @@ function App() {
   // 図鑑の必要素材と強化素材を素材管理に登録し、装備の必要素材（requirements）を返す。
   // nextMaterials は呼び出し側が用意した配列で、登録結果がその場で反映される。
   // セット追加のように複数装備を一度に追加するときも、同じ配列を使い回すことで素材の合算が正しく行われる。
-  function registerCatalogMaterials(nextMaterials: Material[], catalogMaterials: CatalogMaterial[], extraMaterials: CatalogMaterial[]): Requirement[] {
+  // 図鑑の必要素材と強化素材を素材管理に登録し、装備の必要素材（requirements）を返す。
+  // copies は今回登録する個数。素材管理の必要数は copies 個分を
+  // 登録するが、requirements（1回の作成で消費する分）は1個分のままにする。
+  function registerCatalogMaterials(nextMaterials: Material[], catalogMaterials: CatalogMaterial[], extraMaterials: CatalogMaterial[], copies = 1): Requirement[] {
     // 図鑑の必要素材を、素材管理になければ所持数 0 で追加する。
     // すでにある素材は、今回の装備に必要な分だけ必要数を増やす（同じ素材を使う装備を複数追加したときに合計が合うように）。
     const requirements: Requirement[] = catalogMaterials.map((catalogMaterial) => {
       const index = nextMaterials.findIndex((material) => material.name === catalogMaterial.name)
       if (index >= 0) {
-        nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + catalogMaterial.required }
+        nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + catalogMaterial.required * copies }
         return { materialId: nextMaterials[index].id, required: catalogMaterial.required }
       }
-      const newMaterial: Material = { id: crypto.randomUUID(), name: catalogMaterial.name, owned: 0, required: catalogMaterial.required }
+      const newMaterial: Material = { id: crypto.randomUUID(), name: catalogMaterial.name, owned: 0, required: catalogMaterial.required * copies }
       nextMaterials.push(newMaterial)
       return { materialId: newMaterial.id, required: catalogMaterial.required }
     })
@@ -3910,10 +3992,10 @@ function App() {
     extraTotals.forEach((total, materialName) => {
       const index = nextMaterials.findIndex((material) => material.name === materialName)
       if (index >= 0) {
-        nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + total }
+        nextMaterials[index] = { ...nextMaterials[index], required: nextMaterials[index].required + total * copies }
         return
       }
-      nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 0, required: total })
+      nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 0, required: total * copies })
     })
     return requirements
   }
@@ -3923,10 +4005,11 @@ function App() {
       setActionMessage('すでにウィッシュリストにあります。')
       return
     }
+    const copies = 1 // 図鑑から直接追加する装備は1個
     const nextMaterials = [...materials]
-    const requirements = registerCatalogMaterials(nextMaterials, catalogMaterials, extraMaterials)
+    const requirements = registerCatalogMaterials(nextMaterials, catalogMaterials, extraMaterials, copies)
     setMaterials(nextMaterials)
-    setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: 0, icon, requirements }])
+    setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: 0, icon, requirements, craftedCount: 0, copiesRegistered: copies }])
     setActionMessage(`「${name}」をウィッシュリストに追加しました。`)
   }
 
@@ -3947,8 +4030,9 @@ function App() {
     const newEntries: Equipment[] = []
     targets.forEach((catalog) => {
       const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
-      const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
-      newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements })
+      const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
+      const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
+      newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies })
     })
     setMaterials(nextMaterials)
     setEquipment((items) => [...items, ...newEntries])
@@ -4059,15 +4143,17 @@ function App() {
       const catalog = catalogEquipment.find((item) => item.name === baseName)
       if (catalog) {
         const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
-        const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
-        newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements })
+        const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
+        const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
+        newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies })
         return
       }
       const weapon = catalogWeapons.find((item) => item.name === baseName)
       if (weapon) {
         const upgradeMaterials = weapon.upgrades.flatMap((upgrade) => upgrade.materials)
-        const requirements = registerCatalogMaterials(nextMaterials, weapon.materials, upgradeMaterials)
-        newEntries.push({ id: crypto.randomUUID(), name: weapon.name, type: `武器・${weapon.weaponType}`, progress: 0, icon: '⚔', requirements })
+        const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
+        const requirements = registerCatalogMaterials(nextMaterials, weapon.materials, upgradeMaterials, copies)
+        newEntries.push({ id: crypto.randomUUID(), name: weapon.name, type: `武器・${weapon.weaponType}`, progress: 0, icon: '⚔', requirements, craftedCount: 0, copiesRegistered: copies })
       }
     })
     if (newEntries.length === 0) return
@@ -4087,31 +4173,72 @@ function App() {
     const newEntries: Equipment[] = []
     // すでにウィッシュリストにある部位は追加し直さないが、その装備がこのキャラクターの
     // 最強装備セットのものだと分かるよう、キャラクターだけ記録しておく（重複は除く）。
+    // このセットのキャラが初めての場合、必要数が1個増えるので1個分の素材も追加で登録する
+    // （図鑑から直接追加した装備に初めてキャラが付く場合は、すでにある1個がそのキャラの分になるため増えない）。
     // 同じ装備が複数のキャラクターのセットに入っている場合は複数記録される。
     const alreadyAddedNames: string[] = []
+    const increasedNames: string[] = []
     set.pieces.forEach((piece) => {
       if (piece.kind === 'weapon') {
         const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
         if (!catalog) return
-        if (equipment.some((item) => item.name === catalog.name)) { alreadyAddedNames.push(catalog.name); return }
+        if (equipment.some((item) => item.name === catalog.name)) {
+          alreadyAddedNames.push(catalog.name)
+          const existing = equipment.find((item) => item.name === catalog.name)
+          // このセットのキャラが初めてなら、必要数が1個増えるので1個分の素材を追加で登録する。
+          // 図鑑から直接追加した装備に初めてセットのキャラが付く場合は、すでにある1個が
+          // そのキャラの分になるため増えない。
+          if (existing) {
+            const before = equipmentNeededCount(existing)
+            const after = Math.max(bestSetCharactersOf(existing).length + (bestSetCharactersOf(existing).includes(set.character) ? 0 : 1), 1)
+            if (after > before) {
+              increasedNames.push(catalog.name)
+              const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+              registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, 1)
+            }
+          }
+          return
+        }
         if (newEntries.some((item) => item.name === catalog.name)) return
         const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
-        const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
-        newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: `武器・${catalog.weaponType}`, progress: 0, icon: '⚔', requirements }, set.character))
+        const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
+        const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
+        newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: `武器・${catalog.weaponType}`, progress: 0, icon: '⚔', requirements, craftedCount: 0, copiesRegistered: copies }, set.character))
         return
       }
       const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
       if (!catalog) return
-      if (equipment.some((item) => item.name === catalog.name)) { alreadyAddedNames.push(catalog.name); return }
+      if (equipment.some((item) => item.name === catalog.name)) {
+        alreadyAddedNames.push(catalog.name)
+        const existing = equipment.find((item) => item.name === catalog.name)
+        // このセットのキャラが初めてなら、必要数が1個増えるので1個分の素材を追加で登録する。
+        // 図鑑から直接追加した装備に初めてセットのキャラが付く場合は、すでにある1個が
+        // そのキャラの分になるため増えない。
+        if (existing) {
+          const before = equipmentNeededCount(existing)
+          const after = Math.max(bestSetCharactersOf(existing).length + (bestSetCharactersOf(existing).includes(set.character) ? 0 : 1), 1)
+          if (after > before) {
+            increasedNames.push(catalog.name)
+            const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
+            registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, 1)
+          }
+        }
+        return
+      }
       if (newEntries.some((item) => item.name === catalog.name)) return
       const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
-      const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials)
-      newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements }, set.character))
+      const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
+      const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
+      newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies }, set.character))
     })
     if (newEntries.length === 0 && alreadyAddedNames.length === 0) return
-    if (newEntries.length > 0) setMaterials(nextMaterials)
+    if (newEntries.length > 0 || increasedNames.length > 0) setMaterials(nextMaterials)
     setEquipment((items) => {
-      const updated = alreadyAddedNames.length > 0 ? items.map((item) => alreadyAddedNames.includes(item.name) ? withBestSetCharacter(item, set.character) : item) : items
+      const updated = alreadyAddedNames.length > 0 ? items.map((item) => {
+        if (!alreadyAddedNames.includes(item.name)) return item
+        const merged = withBestSetCharacter(item, set.character)
+        return increasedNames.includes(item.name) ? { ...merged, copiesRegistered: copiesRegisteredOf(item) + 1 } : merged
+      }) : items
       return [...updated, ...newEntries]
     })
     setActionMessage(newEntries.length > 0 ? `「${set.name}」の${newEntries.length}点をウィッシュリストに追加しました。` : `「${set.name}」は追加済みです。${set.character}の最強装備として記録しました。`)
@@ -4266,18 +4393,27 @@ function App() {
   function canCraftEquipment(equipmentId: string): boolean {
     const equip = equipment.find((e) => e.id === equipmentId)
     if (!equip) return false
-    return canCraft(equip, materials)
+    return canCraft(equip, materials, equipmentNeededCount(equip))
   }
 
   // 作成確認ダイアログ用：必要素材の合計個数と、所持数が足りている種類数・全種類数を返す。
-  function craftDialogInfo(equipmentId: string): { total: number; done: number; kinds: number } {
+  function craftDialogInfo(equipmentId: string): { total: number; done: number; kinds: number; crafted: number; needed: number } {
     const equip = equipment.find((e) => e.id === equipmentId)
-    if (!equip) return { total: 0, done: 0, kinds: 0 }
+    if (!equip) return { total: 0, done: 0, kinds: 0, crafted: 0, needed: 1 }
     return {
       total: equip.requirements.reduce((sum, requirement) => sum + requirement.required, 0),
       done: equip.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length,
       kinds: equip.requirements.length,
+      crafted: craftedCountOf(equip),
+      needed: equipmentNeededCount(equip),
     }
+  }
+
+  // 作成取り消し確認ダイアログ用：作成済み個数と必要数を返す。
+  function cancelDialogInfo(equipmentId: string): { crafted: number; needed: number } {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return { crafted: 0, needed: 1 }
+    return { crafted: craftedCountOf(equip), needed: equipmentNeededCount(equip) }
   }
 
   function canCancelCraft(equipmentId: string): boolean {
@@ -4308,7 +4444,7 @@ function App() {
       return
     }
 
-    const result = applyCraft(equipment, materials, equipmentId)
+    const result = applyCraft(equipment, materials, equipmentId, equipmentNeededCount(equip))
     if (!result) {
       setCreatingEquipment(null)
       setActionMessage('素材が不足しているため作成できません。')
@@ -4427,8 +4563,9 @@ function App() {
         setSyncMessage('クラウドに保存されたデータがありません。')
         return
       }
-      setEquipment(data.equipment)
-      setMaterials(data.materials)
+      const migrated = migrateCopyCounts(data.equipment, data.materials)
+      setEquipment(migrated.equipment)
+      setMaterials(migrated.materials)
       setEquipmentSets(data.sets)
       setHuntCounts(data.huntCounts)
       setPinnedEquipmentIds(data.pinnedEquipmentIds)
@@ -4456,8 +4593,9 @@ function App() {
 
   function confirmAutoBackupRestore() {
     if (!restoreSnapshot) return
-    setEquipment(restoreSnapshot.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })))
-    setMaterials(restoreSnapshot.materials)
+    const migratedAutoBackup = migrateCopyCounts(restoreSnapshot.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), restoreSnapshot.materials)
+    setEquipment(migratedAutoBackup.equipment)
+    setMaterials(migratedAutoBackup.materials)
     if (Array.isArray(restoreSnapshot.sets)) setEquipmentSets(restoreSnapshot.sets)
     if (restoreSnapshot.huntCounts && typeof restoreSnapshot.huntCounts === 'object' && !Array.isArray(restoreSnapshot.huntCounts)) setHuntCounts(restoreSnapshot.huntCounts)
     if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds(restoreSnapshot.pinnedEquipmentIds)
@@ -4505,8 +4643,9 @@ function App() {
     try {
       const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[] }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
-      setEquipment(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })))
-      setMaterials(backup.materials)
+      const migratedBackup = migrateCopyCounts(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), backup.materials)
+      setEquipment(migratedBackup.equipment)
+      setMaterials(migratedBackup.materials)
       if (Array.isArray(backup.sets)) setEquipmentSets(backup.sets)
       if (backup.huntCounts && typeof backup.huntCounts === 'object' && !Array.isArray(backup.huntCounts)) setHuntCounts(backup.huntCounts)
       if (Array.isArray(backup.pinnedEquipmentIds)) setPinnedEquipmentIds(backup.pinnedEquipmentIds)
@@ -4538,7 +4677,7 @@ function App() {
         <div className="dialog-overlay" onClick={cancelCraft}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>装備を作成しますか？</h3>
-            <p>{showConfirmDialog.equipmentName}を作成すると、必要素材（合計 {craftDialogInfo(showConfirmDialog.equipmentId).total}個）を消費します。作成すると進捗が {craftDialogInfo(showConfirmDialog.equipmentId).done}/{craftDialogInfo(showConfirmDialog.equipmentId).kinds}件 → 作成完了になります。</p>
+            <p>{(() => { const info = craftDialogInfo(showConfirmDialog.equipmentId); if (info.needed <= 1) return `${showConfirmDialog.equipmentName}を作成すると、必要素材（合計 ${info.total}個）を消費します。作成すると進捗が ${info.done}/${info.kinds}件 → 作成完了になります。`; return `${showConfirmDialog.equipmentName}を1個作成すると、必要素材（合計 ${info.total}個）を消費します。作成済みが ${info.crafted}個 → ${info.crafted + 1}個になります（必要数 ${info.needed}個）。${info.crafted + 1 >= info.needed ? 'これで全部そろいます。' : ''}` })()}</p>
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmCraft} disabled={!!creatingEquipment}>
                 {creatingEquipment ? '処理中...' : 'はい'}
@@ -4554,7 +4693,7 @@ function App() {
         <div className="dialog-overlay" onClick={cancelCancelCraft}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>装備の作成を取り消しますか？</h3>
-            <p>{showCancelConfirmDialog.equipmentName}の作成を取り消すと、消費した素材が返却されます。</p>
+            <p>{(() => { const info = cancelDialogInfo(showCancelConfirmDialog.equipmentId); if (info.needed <= 1) return `${showCancelConfirmDialog.equipmentName}の作成を取り消すと、消費した素材が返却されます。`; return `${showCancelConfirmDialog.equipmentName}の作成を1個分取り消すと、1個分の素材が返却されます。（作成済み ${info.crafted}個 → ${info.crafted - 1}個、必要数 ${info.needed}個）` })()}</p>
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmCancelCraft} disabled={!!cancellingEquipment}>
                 {cancellingEquipment ? '処理中...' : 'はい'}
@@ -4725,7 +4864,7 @@ function App() {
           <p className="catalog-note">{todayGoal.progress < 100 ? '一番進んでいる未完成の装備です。タップすると装備一覧のその装備に移動します。' : '未完成の装備はありません。今すぐ作れる装備です。タップすると装備一覧のその装備に移動します。'}</p>
           <div className="completion-list">
             <article className="completion-row" onClick={() => { setEquipmentQuery(todayGoal.name); goToPage('equipment') }} role="button" tabIndex={0}>
-              <div className="completion-info"><strong>{todayGoal.name}</strong><small>進捗 {todayGoal.progress}%{todayGoal.progress === 100 ? ' ・ 作成可能' : ''}</small></div>
+              <div className="completion-info"><strong>{todayGoal.name}</strong><small>進捗 {todayGoal.progress}%{todayGoal.progress === 100 ? ' ・ 作成可能' : ''}{copiesLabelOf(todayGoal)}</small></div>
               <div className="completion-bar"><div className="completion-fill" style={{ width: `${todayGoal.progress}%` }} /></div>
             </article>
           </div>
@@ -4793,7 +4932,7 @@ function App() {
             {pinnedEquipment.map((item) => (
               <article className="pinned-row" key={item.id} onClick={() => goToPage('equipment')} role="button" tabIndex={0}>
                 <div><strong>{item.name}</strong><small>{item.type}</small></div>
-                <span className="pinned-progress">{item.progress}%</span>
+                <span className="pinned-progress">{item.progress}%{equipmentNeededCount(item) > 1 ? `（${craftedCountOf(item)}/${equipmentNeededCount(item)}個）` : ''}</span>
               </article>
             ))}
           </div>
@@ -4822,7 +4961,7 @@ function App() {
                   ) : (
                     <>
                       <button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}><strong>{item.name}</strong></button>
-                      <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}{canCraftEquipment(item.id) && ' ・ 作成可能'}</small>
+                      <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}{canCraftEquipment(item.id) && ' ・ 作成可能'}{copiesLabelOf(item)}</small>
                       {bestSetCharactersOf(item).length > 0 && (
                         <span className="wishlist-character-icons" title={`最強装備：${bestSetCharactersOf(item).join('・')}`}>
                           {bestSetCharactersOf(item).flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
@@ -4955,13 +5094,13 @@ function App() {
               <article className="catalog-row" key={set.id}>
                 <div className="catalog-info">
                   <strong>{set.name}</strong>
-                  <small>セット進捗: {setProgress(set)}%（作成済み {members.filter((item) => item.progress === 100).length}/{members.length}件）{missingTotal > 0 ? `・不足 あと${missingTotal}個（${missing.length}種類）` : ''}</small>
+                  <small>セット進捗: {setProgress(set)}%（作成済み {members.filter((item) => isEquipmentComplete(item)).length}/{members.length}件）{missingTotal > 0 ? `・不足 あと${missingTotal}個（${missing.length}種類）` : ''}</small>
                   <div className="requirements">
                     {members.length === 0 ? (
                       <span className="requirement-empty">装備がありません</span>
                     ) : (
                       members.map((item) => (
-                        <span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}>{item.name}</button> {item.progress}% <button type="button" className="remove-button" aria-label={`${item.name}をセットから外す`} onClick={() => removeEquipmentFromSet(set.id, item.id)}>×</button></span>
+                        <span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}>{item.name}</button> {item.progress}%{equipmentNeededCount(item) > 1 ? `（作成済み ${craftedCountOf(item)}/${equipmentNeededCount(item)}個）` : ''} <button type="button" className="remove-button" aria-label={`${item.name}をセットから外す`} onClick={() => removeEquipmentFromSet(set.id, item.id)}>×</button></span>
                       ))
                     )}
                   </div>

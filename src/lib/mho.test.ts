@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCraft, canCancel, canCraft, setMissingMaterials, setProgress } from './mho'
+import { applyCancelCraft, applyCraft, canCancel, canCraft, craftedCountOf, neededCountOf, setMissingMaterials, setProgress, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material } from './mho'
 
 const materials: Material[] = [
@@ -117,5 +117,130 @@ describe('装備セットの計算', () => {
   it('不足がなければ空の配列を返す', () => {
     const rich = materials.map((m) => ({ ...m, owned: 100 }))
     expect(setMissingMaterials(set, equipment, rich)).toEqual([])
+  })
+
+  it('残りの個数を指定すると、その個数分の素材を合計する', () => {
+    // eq-1 は残り2個（必要 20×2=40）。eq-2 は残り1個（必要 5）。竜の上鱗: 合計 45、所持 12 → あと 33。獄炎石: 必要 3、所持 15 → 不足なし
+    const missing = setMissingMaterials(set, equipment, materials, (equip) => (equip.id === 'eq-1' ? 2 : 1))
+    expect(missing).toHaveLength(1)
+    expect(missing[0]).toEqual({ name: '竜の上鱗', required: 45, owned: 12, missing: 33 })
+  })
+})
+
+describe('craftedCountOf（旧データの作成済み個数）', () => {
+  it('項目がない旧データは進捗100%なら1個、未完成なら0個とみなす', () => {
+    expect(craftedCountOf(makeEquipment({ progress: 100 }))).toBe(1)
+    expect(craftedCountOf(makeEquipment({ progress: 85 }))).toBe(0)
+  })
+
+  it('項目があるデータはその値をそのまま使う', () => {
+    expect(craftedCountOf(makeEquipment({ craftedCount: 2 }))).toBe(2)
+  })
+})
+
+describe('neededCountOf（必要数の数え方）', () => {
+  it('記録がない装備（図鑑から直接追加など）は1個', () => {
+    expect(neededCountOf(makeEquipment())).toBe(1)
+    expect(neededCountOf(makeEquipment({ bestSetCharacters: [] }))).toBe(1)
+  })
+
+  it('主人公のセットだけ追加した装備は1個（図鑑全体では14人分でも、追加したセットのキャラだけ数える）', () => {
+    expect(neededCountOf(makeEquipment({ bestSetCharacters: ['主人公'] }))).toBe(1)
+  })
+
+  it('2人のキャラのセットで使う装備は2個', () => {
+    expect(neededCountOf(makeEquipment({ bestSetCharacters: ['主人公', 'エンショウ'] }))).toBe(2)
+  })
+
+  it('同じキャラが重複して記録されていても1人と数える', () => {
+    expect(neededCountOf(makeEquipment({ bestSetCharacters: ['主人公', '主人公'] }))).toBe(1)
+  })
+
+  it('あとから別キャラのセットを追加すると必要数が増える', () => {
+    const one = withBestSetCharacter(makeEquipment(), '主人公')
+    expect(neededCountOf(one)).toBe(1)
+    const two = withBestSetCharacter(one, 'エンショウ')
+    expect(neededCountOf(two)).toBe(2)
+    expect(two.bestSetCharacters).toEqual(['主人公', 'エンショウ'])
+  })
+
+  it('同じキャラのセットをもう一度追加しても必要数は増えない', () => {
+    const one = withBestSetCharacter(makeEquipment(), '主人公')
+    const again = withBestSetCharacter(one, '主人公')
+    expect(again).toBe(one)
+    expect(neededCountOf(again)).toBe(1)
+  })
+})
+
+describe('人数分作成（必要数が複数）', () => {
+  const rich = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 60 } : m))
+
+  it('必要数に達するまでは作成でき、達したら作成できない', () => {
+    expect(canCraft(makeEquipment({ craftedCount: 1 }), rich, 3)).toBe(true)
+    expect(canCraft(makeEquipment({ craftedCount: 3 }), rich, 3)).toBe(false)
+  })
+
+  it('1個ずつ作り、進捗は作成済み個数/必要数になり、最後だけ100%になる', () => {
+    const first = applyCraft([makeEquipment()], rich, 'eq-1', 3)
+    expect(first?.equipment.find((e) => e.id === 'eq-1')?.craftedCount).toBe(1)
+    expect(first?.equipment.find((e) => e.id === 'eq-1')?.progress).toBe(33)
+    expect(first?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(40)
+    const second = applyCraft(first?.equipment ?? [], first?.materials ?? [], 'eq-1', 3)
+    expect(second?.equipment.find((e) => e.id === 'eq-1')?.craftedCount).toBe(2)
+    expect(second?.equipment.find((e) => e.id === 'eq-1')?.progress).toBe(67)
+    const third = applyCraft(second?.equipment ?? [], second?.materials ?? [], 'eq-1', 3)
+    expect(third?.equipment.find((e) => e.id === 'eq-1')?.craftedCount).toBe(3)
+    expect(third?.equipment.find((e) => e.id === 'eq-1')?.progress).toBe(100)
+    expect(third?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(0)
+    expect(applyCraft(third?.equipment ?? [], third?.materials ?? [], 'eq-1', 3)).toBeNull()
+  })
+
+  it('融光種リオハートヘルムⅤの例：主人公のセットだけ追加した場合は1個で完成になる', () => {
+    // 図鑑全体では14人分使う装備でも、追加したセットのキャラが主人公だけなら必要数1個。
+    const equip = makeEquipment({ bestSetCharacters: ['主人公'], requirements: [{ materialId: 'mat-scale', required: 3 }], progress: 0 })
+    expect(neededCountOf(equip)).toBe(1)
+    const mats = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 3 } : m))
+    const result = applyCraft([equip], mats, 'eq-1', neededCountOf(equip))
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.craftedCount).toBe(1)
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.progress).toBe(100)
+    expect(result?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(0)
+    expect(canCraft(result?.equipment[0] as Equipment, result?.materials ?? [], neededCountOf(result?.equipment[0] as Equipment))).toBe(false)
+  })
+
+  it('3人のキャラのセットで使う装備は3個作るまで完成にならない', () => {
+    const equip = makeEquipment({ bestSetCharacters: ['主人公', 'エンショウ', 'ミドリ'], requirements: [{ materialId: 'mat-scale', required: 3 }], progress: 0 })
+    expect(neededCountOf(equip)).toBe(3)
+    let eqs = [equip]
+    let mats = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 9 } : m))
+    for (let i = 1; i <= 3; i++) {
+      const result = applyCraft(eqs, mats, 'eq-1', neededCountOf(eqs[0]))
+      expect(result).not.toBeNull()
+      eqs = result?.equipment ?? []
+      mats = result?.materials ?? []
+      expect(eqs[0]?.craftedCount).toBe(i)
+      expect(eqs[0]?.progress).toBe(Math.round((i / 3) * 100))
+      expect(mats.find((m) => m.id === 'mat-scale')?.owned).toBe(9 - 3 * i)
+    }
+    expect(eqs[0]?.progress).toBe(100)
+    expect(canCraft(eqs[0], mats, neededCountOf(eqs[0]))).toBe(false)
+  })
+
+  it('かぶっていない装備は今まで通り1個で完成になる', () => {
+    const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 25 } : m))
+    const result = applyCraft([makeEquipment()], enough, 'eq-1', 1)
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.craftedCount).toBe(1)
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.progress).toBe(100)
+  })
+
+  it('取り消しは1個分だけ戻し、素材を1個分だけ返却する', () => {
+    const crafted = makeEquipment({ progress: 67, preCraftProgress: 33, craftedCount: 2 })
+    const result = applyCancelCraft([crafted], materials, 'eq-1')
+    expect(result).not.toBeNull()
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.craftedCount).toBe(1)
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.progress).toBe(33)
+    expect(result?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(32)
+    // 1個作った状態でも取り消しできる（進捗100%でなくてもよい）
+    expect(canCancel(makeEquipment({ progress: 33, preCraftProgress: 0, craftedCount: 1 }), materials)).toBe(true)
+    expect(canCancel(makeEquipment({ progress: 33, preCraftProgress: 0, craftedCount: 0 }), materials)).toBe(false)
   })
 })
