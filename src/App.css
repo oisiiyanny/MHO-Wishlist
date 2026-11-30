@@ -567,3 +567,15 @@
 .nergigante-emblem { color: #F6CE6B; font-size: 64px; opacity: .8; text-shadow: 0 0 24px rgba(245, 189, 82, .35); }
 @media (max-width: 700px) { .nergigante-banner { padding: 18px 20px; }.nergigante-emblem { font-size: 44px; } }
 @media (max-width: 390px) { .nergigante-emblem { display: none; } }
+
+/* キャラクターページ。全体画像は横長・正方形・縦長が混ざるため、枠に収まるよう
+   object-fit: contain と最大高さで統一する。全体画像がないときはポートレートだけ表示する。 */
+.character-fullbody-images { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 12px; margin: 12px 0; }
+.character-fullbody-image { max-width: 100%; max-height: 420px; object-fit: contain; border-radius: 10px; background: #241f18; border: 1px solid #B8862E; box-shadow: 0 0 12px rgba(232, 184, 75, .18); }
+.character-fullbody-images .character-image { width: 112px; height: 136px; }
+.character-info { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.character-info-item { background: #241f18; border: 1px solid #3a332a; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #e9e1d2; }
+/* ウィッシュリストの装備行のキャラクターアイコンを押せるボタンにする。見た目は今までどおり（28×34px）。 */
+.wishlist-character-icon-button { padding: 0; border: none; background: none; cursor: pointer; display: inline-flex; border-radius: 6px; line-height: 0; }
+/* 最強装備ページで選択中のキャラクターのポートレートを押せるボタンにする。 */
+.character-filter-image-button { padding: 0; border: none; background: none; cursor: pointer; display: inline-flex; border-radius: 8px; line-height: 0; }

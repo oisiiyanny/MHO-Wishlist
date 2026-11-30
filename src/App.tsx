@@ -2891,6 +2891,42 @@ const characterImages: Record<string, string[]> = {
   'ヘイズ': ['https://monsterhunterwiki.org/images/6/62/MHOutlanders-Haze_Profile_Icon_001.webp'],
 }
 
+// キャラクターの全体画像 (Monster Hunter Wiki の Render)。
+// 出典: https://monsterhunterwiki.org/wiki/MHOutlanders/Image_Gallery の Renders。
+// 主人公だけ男女2枚 (Render 001=男性, Render 002=女性)。他のキャラクターは各1枚。
+// スキン版の Render は使わない。切れた画像は onError で非表示になる。
+const characterFullBodyImages: Record<string, string[]> = {
+  '主人公': ['https://monsterhunterwiki.org/images/c/c8/MHOutlanders-Fated_Adventurer_Render_001.webp', 'https://monsterhunterwiki.org/images/4/41/MHOutlanders-Fated_Adventurer_Render_002.webp'],
+  'エンショウ': ['https://monsterhunterwiki.org/images/b/b0/MHOutlanders-Pyro_Render_001.webp'],
+  'ブリックス': ['https://monsterhunterwiki.org/images/1/1d/MHOutlanders-Luxheart_Render_001.webp'],
+  'ミドリ': ['https://monsterhunterwiki.org/images/8/85/MHOutlanders-Midori_Render_001.webp'],
+  'リュウノスケ': ['https://monsterhunterwiki.org/images/e/e4/MHOutlanders-Ryunosuke_Render_001.webp'],
+  'クレス': ['https://monsterhunterwiki.org/images/6/6b/MHOutlanders-Keres_Render_001.webp'],
+  'ラヤ': ['https://monsterhunterwiki.org/images/4/42/MHOutlanders-Raya_Render_001.webp'],
+  'アケニア': ['https://monsterhunterwiki.org/images/e/e2/MHOutlanders-Arkaya_Render_001.webp'],
+  'フォリオ': ['https://monsterhunterwiki.org/images/1/18/MHOutlanders-Ouyang_Varen_Render_001.webp'],
+  'ロード': ['https://monsterhunterwiki.org/images/7/7b/MHOutlanders-Rhodes_Render_001.webp'],
+  'ペペ': ['https://monsterhunterwiki.org/images/6/6b/MHOutlanders-Pepper_Render_001.webp'],
+  'ルカ': ['https://monsterhunterwiki.org/images/9/93/MHOutlanders-Luka_Render_001.webp'],
+  'スティリア': ['https://monsterhunterwiki.org/images/c/c3/MHOutlanders-Stylia_Render_001.webp'],
+  'マドレ': ['https://monsterhunterwiki.org/images/b/bf/MHOutlanders-Madelyn_Render_001.webp'],
+  'フィーヤ': ['https://monsterhunterwiki.org/images/6/6b/MHOutlanders-Freya_Render_001.webp'],
+  'ヘイズ': ['https://monsterhunterwiki.org/images/5/59/MHOutlanders-Haze_Render_001.webp'],
+}
+
+// キャラクター情報。確認できたものだけを載せる（出典: new-characters-data.md・haze-data.md）。
+// 武器種は載っていないキャラクターでも、最強装備セットの attribute から取れる。
+const characterInfo: Record<string, { weaponType?: string; element?: string; rarity?: string; role?: string }> = {
+  'フィーヤ': { weaponType: '大剣', element: '火', rarity: 'SSR', role: 'Disruptor' },
+  'スティリア': { weaponType: '弓', element: '氷', rarity: 'SSR', role: '支援' },
+  'ヘイズ': { weaponType: '双剣', element: '雷', rarity: 'SSR', role: '支援' },
+}
+
+// そのキャラクターの最強装備セットで使われている武器種の一覧。
+function characterSetWeaponTypes(character: string): string[] {
+  return [...new Set(catalogBestSets.filter((set) => set.character === character).map((set) => set.attribute))]
+}
+
 const catalogBestSets: CatalogBestSet[] = [
   { id: 'best-set-fire', name: '主人公の最強装備（ヘビィボウガン・火属性特化）', character: '主人公', build: 'ヘビィボウガン・火属性特化', attribute: 'ヘビィボウガン', setSkill: '桜火竜の暴走', note: 'gamewithのヘビィボウガン最強装備ページの「対融光種用の火属性特化構成」（火属性特化、2026-11-30時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-heavybowgun' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-reus-arms' }, { kind: 'armor', catalogId: 'catalog-anja-coil' }, { kind: 'armor', catalogId: 'catalog-rad-reus-greaves' }] },
   { id: 'best-set-water', name: '主人公の最強装備（ヘビィボウガン・水属性特化）', character: '主人公', build: 'ヘビィボウガン・水属性特化', attribute: 'ヘビィボウガン', setSkill: '桜火竜の暴走', note: 'gamewithのヘビィボウガン最強装備ページの「対融光種用の水属性特化構成」（水属性特化、2026-11-30時点）をもとにしています。', pieces: [{ kind: 'weapon', catalogId: 'catalog-wpn-radiant-aqua-assault' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-helm' }, { kind: 'armor', catalogId: 'catalog-rad-riohart-mail' }, { kind: 'armor', catalogId: 'catalog-rad-jyura-arms' }, { kind: 'armor', catalogId: 'catalog-tzitzi-coil' }, { kind: 'armor', catalogId: 'catalog-rad-tzitzi-greaves' }] },
@@ -3001,8 +3037,8 @@ function getNergiganteEventStatus(now: Date): NergiganteEventStatus {
   return { state: 'before', daysLeft, hoursLeft }
 }
 
-type Page = 'home' | 'equipment' | 'materials' | 'equipment-sets' | 'catalog' | 'material-catalog' | 'monster-catalog' | 'weapon-catalog' | 'best-equipment'
-const pageNames: Record<Page, string> = { home: 'ホーム', equipment: '装備一覧', materials: '素材管理', 'equipment-sets': '装備セット', catalog: '装備図鑑', 'material-catalog': '素材図鑑', 'monster-catalog': 'モンスター図鑑', 'weapon-catalog': '武器図鑑', 'best-equipment': '最強装備' }
+type Page = 'home' | 'equipment' | 'materials' | 'equipment-sets' | 'catalog' | 'material-catalog' | 'monster-catalog' | 'weapon-catalog' | 'best-equipment' | 'character'
+const pageNames: Record<Page, string> = { home: 'ホーム', equipment: '装備一覧', materials: '素材管理', 'equipment-sets': '装備セット', catalog: '装備図鑑', 'material-catalog': '素材図鑑', 'monster-catalog': 'モンスター図鑑', 'weapon-catalog': '武器図鑑', 'best-equipment': '最強装備', character: 'キャラクター' }
 const pageOrder: Page[] = ['home', 'equipment', 'materials', 'equipment-sets', 'catalog', 'material-catalog', 'monster-catalog', 'weapon-catalog', 'best-equipment']
 const navItems: { page: Page; icon: string; label: string }[] = [
   { page: 'home', icon: '⌂', label: 'ホーム' },
@@ -3017,19 +3053,48 @@ const navItems: { page: Page; icon: string; label: string }[] = [
   { page: 'equipment-sets', icon: '▤', label: '装備セット' },
 ]
 
+// ハッシュ '#character/<キャラクター名>' からキャラクター名を取り出す。
+// 存在しないキャラクター名なら '' を返す。
+function characterFromHash(hash: string): string {
+  if (!hash.startsWith('character/')) return ''
+  const name = decodeURIComponent(hash.slice('character/'.length))
+  return name in characterImages ? name : ''
+}
+
 function App() {
   const [page, setPage] = useState<Page>(() => {
     const hash = window.location.hash.replace('#', '')
+    if (hash.startsWith('character/')) return characterFromHash(hash) === '' ? 'home' : 'character'
     return (pageOrder as string[]).includes(hash) ? (hash as Page) : 'home'
   })
+  const [characterPage, setCharacterPage] = useState(() => characterFromHash(window.location.hash.replace('#', '')))
+  const [bestSetCharacter, setBestSetCharacter] = useState(() => characterFromHash(window.location.hash.replace('#', '')) || 'すべて')
+  const [bestSetBuild, setBestSetBuild] = useState('すべて')
   function goToPage(next: Page) {
     setPage(next)
     window.history.pushState(null, '', `#${next}`)
     window.scrollTo(0, 0)
   }
+  function goToCharacter(character: string) {
+    setCharacterPage(character)
+    setBestSetCharacter(character)
+    setBestSetBuild('すべて')
+    setPage('character')
+    window.history.pushState(null, '', `#character/${encodeURIComponent(character)}`)
+    window.scrollTo(0, 0)
+  }
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace('#', '')
+      if (hash.startsWith('character/')) {
+        const character = characterFromHash(hash)
+        if (character === '') { setPage('home'); return }
+        setCharacterPage(character)
+        setBestSetCharacter(character)
+        setBestSetBuild('すべて')
+        setPage('character')
+        return
+      }
       if ((pageOrder as string[]).includes(hash)) setPage(hash as Page)
     }
     window.addEventListener('hashchange', onHashChange)
@@ -3096,8 +3161,6 @@ function App() {
   const [monsterSort, setMonsterSort] = useState<'none' | 'huntsDesc' | 'huntsAsc'>('none')
   const [monsterOnlyHasEquipment, setMonsterOnlyHasEquipment] = useState(false)
   const [weaponCatalogOnlyCritChanges, setWeaponCatalogOnlyCritChanges] = useState(false)
-  const [bestSetCharacter, setBestSetCharacter] = useState('すべて')
-  const [bestSetBuild, setBestSetBuild] = useState('すべて')
   const backupInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => { window.localStorage.setItem('mho-equipment', JSON.stringify(equipment)) }, [equipment])
@@ -3215,6 +3278,19 @@ function App() {
     if (group) { group.sets.push(set) } else { groups.push({ weaponType, sets: [set] }) }
     return groups
   }, []) : []
+  // キャラクターページに表示する情報。武器種は主人公だけ「全武器種」、
+  // 他のキャラクターは最強装備セットの attribute から取る。属性・レア度・役割は
+  // 確認できたキャラクター（フィーヤ・スティリア・ヘイズ）だけ表示する。
+  const characterPageInfo = (() => {
+    const info = characterInfo[characterPage] ?? {}
+    const weaponTypes = characterPage === '主人公' ? ['全武器種'] : characterSetWeaponTypes(characterPage)
+    const entries: { label: string; value: string }[] = []
+    if (weaponTypes.length > 0) entries.push({ label: '武器種', value: weaponTypes.join('・') })
+    if (info.element) entries.push({ label: '属性', value: info.element })
+    if (info.rarity) entries.push({ label: 'レア度', value: info.rarity })
+    if (info.role) entries.push({ label: '役割', value: info.role })
+    return entries
+  })()
   const renderBestSet = (set: CatalogBestSet) => {
     const pieces = set.pieces.map((piece) => {
       if (piece.kind === 'weapon') {
@@ -4240,10 +4316,10 @@ function App() {
       )}
       <section className="panel character-panel">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT BY CHARACTER</p><h3>キャラクターから最強装備を見る</h3></div></div>
-        <p className="catalog-note">キャラクターをタップすると、そのキャラクターの最強装備に移動します。</p>
+        <p className="catalog-note">キャラクターをタップすると、そのキャラクターのページに移動します。</p>
         <div className="character-grid" role="group" aria-label="キャラクターから最強装備を見る">
           {Object.keys(characterImages).map((character) => (
-            <button key={character} type="button" className="character-grid-cell" onClick={() => { setBestSetCharacter(character); setBestSetBuild('すべて'); goToPage('best-equipment') }}>
+            <button key={character} type="button" className="character-grid-cell" onClick={() => goToCharacter(character)}>
               <span className="character-grid-images">{(characterImages[character] ?? []).map((src, index) => (
                 <img key={index} className="character-grid-image" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
               ))}</span>
@@ -4292,7 +4368,9 @@ function App() {
                       {bestSetCharactersOf(item).length > 0 && (
                         <span className="wishlist-character-icons" title={`最強装備：${bestSetCharactersOf(item).join('・')}`}>
                           {bestSetCharactersOf(item).flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
-                            <img key={`${character}-${index}`} className="wishlist-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                            <button key={`${character}-${index}`} type="button" className="wishlist-character-icon-button" title={`${character}のページを見る`} aria-label={`${character}のページを見る`} onClick={() => goToCharacter(character)}>
+                              <img className="wishlist-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                            </button>
                           )))}
                         </span>
                       )}
@@ -4696,6 +4774,52 @@ function App() {
           {visibleWeaponCatalog.length === 0 && <p className="empty-state">該当する武器はありません。</p>}
         </div>
       </section>)}
+      {page === 'character' && (<section className="panel catalog-panel" id="character">
+        <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
+        <p><button type="button" className="link-button" onClick={() => goToPage('best-equipment')}>← 最強装備に戻る</button></p>
+        {(characterFullBodyImages[characterPage] ?? []).length > 0 ? (
+          <div className="character-fullbody-images">
+            {(characterFullBodyImages[characterPage] ?? []).map((src, index) => (
+              <img key={index} className="character-fullbody-image" src={src} alt={characterPage === '主人公' ? (index === 0 ? '主人公（男性）の全体画像' : '主人公（女性）の全体画像') : `${characterPage}の全体画像`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            ))}
+          </div>
+        ) : (
+          <div className="character-fullbody-images">
+            {(characterImages[characterPage] ?? []).map((src, index) => (
+              <img key={index} className="character-image" src={src} alt={characterPage === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : characterPage} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            ))}
+          </div>
+        )}
+        {characterPageInfo.length > 0 && (
+          <div className="character-info">
+            {characterPageInfo.map((entry) => (
+              <span className="character-info-item" key={entry.label}>{entry.label}：{entry.value}</span>
+            ))}
+          </div>
+        )}
+        <p className="catalog-note">全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        {bestSetBuilds.length > 1 && (
+          <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
+            <button type="button" className={bestSetBuild === 'すべて' ? 'selected' : ''} onClick={() => setBestSetBuild('すべて')}>すべて（{bestSetCharacterCount(characterPage)}セット）</button>
+            {bestSetBuilds.map((build) => (
+              <button key={build} type="button" className={bestSetBuild === build ? 'selected' : ''} onClick={() => setBestSetBuild(build)}>{build}（{bestSetBuildCount(build)}セット）</button>
+            ))}
+          </div>
+        )}
+        <div className="catalog-list">
+          {characterPage === '主人公' ? (
+            protagonistBestSetsByWeaponType.map((group) => (
+              <section className="best-set-weapon-group" key={group.weaponType}>
+                <h4 className="best-set-weapon-heading">{group.weaponType}（{group.sets.length}セット）</h4>
+                {group.sets.map((set) => renderBestSet(set))}
+              </section>
+            ))
+          ) : (
+            visibleBestSets.map((set) => renderBestSet(set))
+          )}
+          {visibleBestSets.length === 0 && <p className="empty-state">このキャラクターの最強装備はまだありません。</p>}
+        </div>
+      </section>)}
       {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
         <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{visibleBestSets.length} セット</span></div>
         <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。キャラクターの画像は Monster Hunter Wiki の Profile Icon（Image Gallery の Characters）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
@@ -4711,7 +4835,9 @@ function App() {
           ))}
         </div>
         <div className="list-tools"><label>キャラクター <select aria-label="キャラクターで絞り込む" value={bestSetCharacter} onChange={(event) => { setBestSetCharacter(event.target.value); setBestSetBuild('すべて') }}><option value="すべて">すべて（{bestSetCharacterCount('すべて')}セット）</option><option value="主人公">主人公（{bestSetCharacterCount('主人公')}セット）</option><option value="エンショウ">エンショウ（{bestSetCharacterCount('エンショウ')}セット）</option><option value="ブリックス">ブリックス（{bestSetCharacterCount('ブリックス')}セット）</option><option value="ミドリ">ミドリ（{bestSetCharacterCount('ミドリ')}セット）</option><option value="リュウノスケ">リュウノスケ（{bestSetCharacterCount('リュウノスケ')}セット）</option><option value="クレス">クレス（{bestSetCharacterCount('クレス')}セット）</option><option value="ラヤ">ラヤ（{bestSetCharacterCount('ラヤ')}セット）</option><option value="アケニア">アケニア（{bestSetCharacterCount('アケニア')}セット）</option><option value="フォリオ">フォリオ（{bestSetCharacterCount('フォリオ')}セット）</option><option value="ロード">ロード（{bestSetCharacterCount('ロード')}セット）</option><option value="ペペ">ペペ（{bestSetCharacterCount('ペペ')}セット）</option><option value="ルカ">ルカ（{bestSetCharacterCount('ルカ')}セット）</option><option value="スティリア">スティリア（{bestSetCharacterCount('スティリア')}セット）</option><option value="マドレ">マドレ（{bestSetCharacterCount('マドレ')}セット）</option><option value="フィーヤ">フィーヤ（{bestSetCharacterCount('フィーヤ')}セット）</option><option value="ヘイズ">ヘイズ（{bestSetCharacterCount('ヘイズ')}セット）</option></select></label>{bestSetCharacter !== 'すべて' && (<span className="character-filter-images">{(characterImages[bestSetCharacter] ?? []).map((src, index) => (
-                      <img key={index} className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                      <button key={index} type="button" className="character-filter-image-button" title={`${bestSetCharacter}のページを見る`} aria-label={`${bestSetCharacter}のページを見る`} onClick={() => goToCharacter(bestSetCharacter)}>
+                        <img className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                      </button>
                     ))}</span>)}<span>{visibleBestSets.length} 件表示</span></div>
         {bestSetBuilds.length > 1 && (
           <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
