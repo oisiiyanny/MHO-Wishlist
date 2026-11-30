@@ -3266,6 +3266,45 @@ function App() {
     })
     return [...totals.entries()].map(([skillName, level]) => ({ skillName, level })).sort((a, b) => a.skillName.localeCompare(b.skillName, 'ja'))
   })()
+  // スキルシミュレーター: 合計スキルに近い最強装備（上位3件）。
+  // セットのスキルは防具5部位の生産時スキル文字列から、シミュレーターと同じ集計で数える。
+  // 共通するスキルの重なり（シミュレーターとセットの小さい方のレベル）の合計が多い順。
+  const simulatorClosestBestSets = (() => {
+    if (simulatorTotalSkills.length === 0) return []
+    const parseSkillLevels = (skillText: string) => {
+      const totals = new Map<string, number>()
+      if (skillText === '—') return totals
+      skillText.split(' / ').forEach((skillPart) => {
+        const lvIndex = skillPart.indexOf(' Lv')
+        if (lvIndex < 0) return
+        const skillName = skillPart.slice(0, lvIndex).trim()
+        const level = parseInt(skillPart.slice(lvIndex + 3), 10)
+        if (skillName === '' || !Number.isFinite(level)) return
+        totals.set(skillName, (totals.get(skillName) ?? 0) + level)
+      })
+      return totals
+    }
+    return catalogBestSets.map((set) => {
+      const setLevels = new Map<string, number>()
+      set.pieces.forEach((piece) => {
+        if (piece.kind !== 'armor') return
+        const catalog = catalogEquipment.find((entry) => entry.id === piece.catalogId)
+        if (!catalog) return
+        parseSkillLevels(catalog.skill).forEach((level, skillName) => {
+          setLevels.set(skillName, (setLevels.get(skillName) ?? 0) + level)
+        })
+      })
+      let score = 0
+      const matched: { skillName: string; level: number }[] = []
+      simulatorTotalSkills.forEach(({ skillName, level }) => {
+        const setLevel = setLevels.get(skillName)
+        if (setLevel === undefined) return
+        score += Math.min(level, setLevel)
+        matched.push({ skillName, level: setLevel })
+      })
+      return { set, score, matched }
+    }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score || a.set.name.localeCompare(b.set.name, 'ja')).slice(0, 3)
+  })()
   // 全体検索: 装備・武器・素材・モンスター・スキルをまとめて検索する。空のときは結果なし。
   const globalSearchTerm = globalSearchQuery.toLowerCase().trim()
   const globalSearchResults = globalSearchTerm === '' ? null : {
@@ -3318,6 +3357,26 @@ function App() {
     })
     return { monster, missingTotal, missingKinds, topMaterials }
   }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
+  // モンスターが落とす素材のうち、まだ不足している素材の種類数と合計個数。
+  // ホームの「次に狩るべきモンスター」と同じく、素材名の接頭辞（ティア違いを含む）で照合する。
+  const monsterMissingSummary = (monster: CatalogMonster) => {
+    const matched = new Map<string, Material>()
+    monster.materials.forEach((dropName) => {
+      materials.forEach((material) => {
+        if (material.name.startsWith(dropName)) matched.set(material.id, material)
+      })
+    })
+    let missingKinds = 0
+    let missingTotal = 0
+    matched.forEach((material) => {
+      const missing = Math.max(material.required - material.owned, 0)
+      if (missing > 0) {
+        missingKinds += 1
+        missingTotal += missing
+      }
+    })
+    return { missingKinds, missingTotal }
+  }
   const fullyAddedBestSets = catalogBestSets.filter((set) => {
     const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
     return pieceNames.length > 0 && pieceNames.every((name) => equipment.some((equip) => equip.name === name))
@@ -4065,6 +4124,13 @@ function App() {
     setMonsterWeaknessFilter('all')
     setMonsterCatalogQuery(monsterName)
     goToPage('monster-catalog')
+  }
+
+  function jumpToBestSet(set: CatalogBestSet) {
+    setBestSetCharacter(set.character)
+    setBestSetBuild(set.build ?? 'おすすめ')
+    if (set.character === '主人公') { setBestSetWeaponTypeFilter(bestSetWeaponType(set)) }
+    goToPage('best-equipment')
   }
 
   function jumpToMaterial(materialName: string) {
@@ -4975,7 +5041,7 @@ function App() {
                 {item.materials.length > 0 && <small>落とす素材（{item.materials.length}種）: {item.materials.map((dropName, index) => { const stock = dropStock(dropName); return (<span key={dropName}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToMaterial(dropName)}>{dropName}{stock.found ? `（所持 ${stock.owned} / 必要 ${stock.required}${stock.required > stock.owned ? `・不足 ${stock.required - stock.owned}個` : ''}）` : ''}</button></span>) })}</small>}
                 {(() => { const craftable = monsterCraftableEquipment(item); return craftable.length > 0 ? (<small>この素材で作れる装備（{craftable.length}件）: {craftable.map((name, index) => (<span key={name}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>))}</small>) : null })()}
                 <small>{item.note}</small>
-                {(huntCounts[item.id] ?? 0) > 0 && <small>討伐回数: {huntCounts[item.id]}回</small>}
+                {(() => { const summary = monsterMissingSummary(item); const hunts = huntCounts[item.id] ?? 0; if (hunts === 0 && summary.missingKinds === 0) return null; return (<small>討伐回数: {hunts}回{summary.missingKinds > 0 ? ` ・ 不足素材 ${summary.missingKinds}種類（あと${summary.missingTotal}個）` : ' ・ 不足素材なし'}</small>) })()}
               </div>
               {item.materials.length > 0 && (
                 <button
@@ -5110,7 +5176,7 @@ function App() {
       </section>)}
       {page === 'skill-simulator' && (<section className="panel catalog-panel" id="skill-simulator">
         <div className="panel-heading"><div><p className="eyebrow">SKILL SIMULATOR</p><h3>スキルシミュレーター</h3></div></div>
-        <p className="catalog-note">頭・胴・腕・腰・脚を1部位ずつ選ぶと、5部位のスキルを合計して表示します。選んだ装備はまとめてウィッシュリストに追加できます（生産素材と強化素材も素材管理に登録されます）。</p>
+        <p className="catalog-note">頭・胴・腕・腰・脚を1部位ずつ選ぶと、5部位のスキルを合計して表示します。選んだ装備はまとめてウィッシュリストに追加できます（生産素材と強化素材も素材管理に登録されます）。合計スキルに近い最強装備も下に表示されます。</p>
         <div className="simulator-selects">
           {simulatorParts.map(({ part, items }) => {
             const selected = catalogEquipment.find((entry) => entry.id === simulatorSelection[part])
@@ -5130,6 +5196,24 @@ function App() {
         ) : (
           <p className="empty-state">装備を選ぶと、ここに合計スキルが表示されます。</p>
         )}
+        {simulatorTotalSkills.length > 0 && (
+          <div className="panel-heading"><div><h3>このスキル構成に近い最強装備</h3></div></div>
+        )}
+        {simulatorTotalSkills.length > 0 && simulatorClosestBestSets.length > 0 ? (
+          <div className="catalog-list">
+            {simulatorClosestBestSets.map(({ set, matched }) => (
+              <article className="catalog-row" key={set.id}>
+                <div className="catalog-info">
+                  <button type="button" className="link-button" onClick={() => jumpToBestSet(set)}><strong>{set.name}</strong></button>
+                  <small>{set.character} ・ ビルド：{set.build ?? 'おすすめ'}</small>
+                  <small>共通スキル: {matched.map((entry) => `${entry.skillName} Lv${entry.level}`).join('、')}</small>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : simulatorTotalSkills.length > 0 ? (
+          <p className="empty-state">このスキル構成に近い最強装備はありません。</p>
+        ) : null}
         <div className="filter-buttons">
           <button type="button" className="catalog-add-button" onClick={addSimulatorToWishlist} disabled={simulatorSelectedItems.filter((entry) => entry.item !== null).length === 0}>この5部位をウィッシュリストに追加</button>
           <button type="button" className="compare-button" onClick={() => setSimulatorSelection({ 頭: '', 胴: '', 腕: '', 腰: '', 脚: '' })}>クリア</button>
