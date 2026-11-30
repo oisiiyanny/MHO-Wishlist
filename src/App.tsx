@@ -2869,6 +2869,8 @@ const catalogWeapons: CatalogWeapon[] = [
 ]
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; build?: string; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
+type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[] }
+type RecentView = { kind: 'equipment' | 'weapon'; id: string }
 
 // キャラクターのポートレート画像 (Monster Hunter Wiki の Profile Icon)。
 // 出典: https://monsterhunterwiki.org/wiki/MHOutlanders/Image_Gallery#Characters
@@ -3129,6 +3131,10 @@ function App() {
   const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
   const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
   const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => readStorage<string[]>('mho-pinned-equipment', []))
+  const [showAutoBackupDialog, setShowAutoBackupDialog] = useState(false)
+  const [restoreSnapshot, setRestoreSnapshot] = useState<AutoBackupSnapshot | null>(null)
+  const [recentlyViewed, setRecentlyViewed] = useState<RecentView[]>(() => readStorage<RecentView[]>('mho-recently-viewed', []))
+  const [compareBestSetIds, setCompareBestSetIds] = useState<string[]>([])
   const [showSetForm, setShowSetForm] = useState(false)
   const [newSetName, setNewSetName] = useState('')
   const [newSetSelected, setNewSetSelected] = useState<string[]>([])
@@ -3196,6 +3202,11 @@ function App() {
   useEffect(() => { window.localStorage.setItem('mho-equipment-sets', JSON.stringify(equipmentSets)) }, [equipmentSets])
   useEffect(() => { window.localStorage.setItem('mho-hunt-counts', JSON.stringify(huntCounts)) }, [huntCounts])
   useEffect(() => { window.localStorage.setItem('mho-pinned-equipment', JSON.stringify(pinnedEquipmentIds)) }, [pinnedEquipmentIds])
+  useEffect(() => { window.localStorage.setItem('mho-recently-viewed', JSON.stringify(recentlyViewed)) }, [recentlyViewed])
+  useEffect(() => {
+    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds }
+    window.localStorage.setItem('mho-auto-backup', JSON.stringify(snapshot))
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds])
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
@@ -3216,6 +3227,11 @@ function App() {
   const totalOwnedMaterials = materials.reduce((sum, item) => sum + item.owned, 0)
   const totalRequiredMaterials = materials.reduce((sum, item) => sum + item.required, 0)
   const craftableEquipment = equipment.filter((item) => item.requirements.length > 0 && item.requirements.every((requirement) => (materials.find((material) => material.id === requirement.materialId)?.owned ?? 0) >= requirement.required)).length
+  const todayGoal = (() => {
+    const incomplete = equipment.filter((item) => item.progress < 100)
+    if (incomplete.length > 0) return incomplete.reduce((best, item) => (item.progress > best.progress ? item : best), incomplete[0])
+    return equipment.find((item) => canCraftEquipment(item.id)) ?? null
+  })()
   const totalMissingMaterials = materials.reduce((sum, item) => sum + Math.max(item.required - item.owned, 0), 0)
   const totalMissingKinds = materials.filter((item) => item.owned < item.required).length
   const totalHuntCount = Object.values(huntCounts).reduce((sum, count) => sum + count, 0)
@@ -3516,6 +3532,9 @@ function App() {
             {remaining === 0 ? (allCrafted ? 'セット作成済み' : 'セット追加済み') : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
           </button>
           <button type="button" className="catalog-add-button" onClick={() => { void copyBestSetToClipboard(set) }}>コピーして共有</button>
+          <button type="button" className={compareBestSetIds.includes(set.id) ? 'compare-button selected' : 'compare-button'} onClick={() => toggleBestSetCompare(set.id)}>
+            {compareBestSetIds.includes(set.id) ? '✓ 比べる' : '比べる'}
+          </button>
         </div>
       </article>
     )
@@ -4007,6 +4026,18 @@ function App() {
     })
   }
 
+  function toggleBestSetCompare(setId: string) {
+    setCompareBestSetIds((ids) => {
+      if (ids.includes(setId)) return ids.filter((id) => id !== setId)
+      if (ids.length >= 2) return [ids[1], setId]
+      return [...ids, setId]
+    })
+  }
+
+  function recordRecentView(kind: 'equipment' | 'weapon', id: string) {
+    setRecentlyViewed((items) => [{ kind, id }, ...items.filter((entry) => !(entry.kind === kind && entry.id === id))].slice(0, 10))
+  }
+
   function addWeaponToWishlist(catalogId: string) {
     const catalog = catalogWeapons.find((item) => item.id === catalogId)
     if (!catalog) return
@@ -4404,6 +4435,54 @@ function App() {
     }
   }
 
+  function formatAutoBackupDate(iso: string): string {
+    const date = new Date(iso)
+    if (Number.isNaN(date.getTime())) return ''
+    return date.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  }
+
+  function openAutoBackupDialog() {
+    const snapshot = readStorage<AutoBackupSnapshot | null>('mho-auto-backup', null)
+    if (!snapshot) {
+      setBackupMessage('自動保存されたバックアップがありません。')
+      return
+    }
+    setRestoreSnapshot(snapshot)
+    setShowAutoBackupDialog(true)
+  }
+
+  function confirmAutoBackupRestore() {
+    if (!restoreSnapshot) return
+    setEquipment(restoreSnapshot.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })))
+    setMaterials(restoreSnapshot.materials)
+    if (Array.isArray(restoreSnapshot.sets)) setEquipmentSets(restoreSnapshot.sets)
+    if (restoreSnapshot.huntCounts && typeof restoreSnapshot.huntCounts === 'object' && !Array.isArray(restoreSnapshot.huntCounts)) setHuntCounts(restoreSnapshot.huntCounts)
+    if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds(restoreSnapshot.pinnedEquipmentIds)
+    setShowAutoBackupDialog(false)
+    setBackupMessage('自動保存されたバックアップから復元しました。')
+  }
+
+  const renderRecentlyViewed = () => {
+    if (recentlyViewed.length === 0) return null
+    const entries = recentlyViewed.map((entry) => {
+      const item = entry.kind === 'weapon' ? catalogWeapons.find((weapon) => weapon.id === entry.id) : catalogEquipment.find((armor) => armor.id === entry.id)
+      return item ? { ...entry, name: item.name } : null
+    }).filter((entry): entry is { kind: 'equipment' | 'weapon'; id: string; name: string } => entry !== null)
+    if (entries.length === 0) return null
+    return (
+      <section className="panel">
+        <div className="panel-heading"><div><p className="eyebrow">RECENTLY VIEWED</p><h3>最近見た装備</h3></div></div>
+        <div className="hunt-list">
+          {entries.map((entry) => (
+            <article className="hunt-row" key={`${entry.kind}-${entry.id}`} onClick={() => jumpToCatalogEquipment(entry.name)} role="button" tabIndex={0}>
+              <div><strong>{entry.name}</strong><small>{entry.kind === 'weapon' ? '武器' : '防具'}</small></div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   function downloadBackup() {
     const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
@@ -4444,7 +4523,7 @@ function App() {
       <div className="sidebar-bottom"><a className={page === 'home' ? 'nav-item active' : 'nav-item'} href="#home" onClick={(event) => { event.preventDefault(); goToPage('home') }}>⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
       {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
@@ -4529,6 +4608,18 @@ function App() {
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmDeleteSet}>はい</button>
               <button className="dialog-button cancel" onClick={() => setShowDeleteSetDialog(null)}>いいえ</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showAutoBackupDialog && restoreSnapshot && (
+        <div className="dialog-overlay" onClick={() => setShowAutoBackupDialog(false)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>自動保存されたバックアップから復元しますか？</h3>
+            <p>保存日時：{formatAutoBackupDate(restoreSnapshot.savedAt)}。今のデータは上書きされます。</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmAutoBackupRestore}>はい</button>
+              <button className="dialog-button cancel" onClick={() => setShowAutoBackupDialog(false)}>いいえ</button>
             </div>
           </div>
         </div>
@@ -4625,6 +4716,18 @@ function App() {
         )}
       </section>
       <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>所持 {totalOwnedMaterials} / 必要 {totalRequiredMaterials}・不足 あと{totalMissingMaterials}個</small></article><article className="stat-card" onClick={() => { setEquipmentFilter('craftable'); goToPage('equipment') }} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span>/{equipment.length}件</span></strong><small>必要素材を満たした装備</small></article><article className="stat-card" onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}><span className="stat-icon">✦</span><p>討伐回数</p><strong>{totalHuntCount}<span> 回</span></strong><small>モンスターを倒した回数</small></article></section>
+      {todayGoal && (
+        <section className="panel">
+          <div className="panel-heading"><div><p className="eyebrow">TODAY'S GOAL</p><h3>今日の目標</h3></div></div>
+          <p className="catalog-note">{todayGoal.progress < 100 ? '一番進んでいる未完成の装備です。タップすると装備一覧のその装備に移動します。' : '未完成の装備はありません。今すぐ作れる装備です。タップすると装備一覧のその装備に移動します。'}</p>
+          <div className="completion-list">
+            <article className="completion-row" onClick={() => { setEquipmentQuery(todayGoal.name); goToPage('equipment') }} role="button" tabIndex={0}>
+              <div className="completion-info"><strong>{todayGoal.name}</strong><small>進捗 {todayGoal.progress}%{todayGoal.progress === 100 ? ' ・ 作成可能' : ''}</small></div>
+              <div className="completion-bar"><div className="completion-fill" style={{ width: `${todayGoal.progress}%` }} /></div>
+            </article>
+          </div>
+        </section>
+      )}
       {nextHuntMonsters.length > 0 && (
         <section className="panel hunt-panel">
           <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター（不足が多い順・上位5体）</h3></div></div>
@@ -4908,6 +5011,7 @@ function App() {
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT DATABASE</p><h3>装備図鑑</h3></div><span className="catalog-count">{visibleCatalog.length} 件</span></div>
         <p className="catalog-note">ゲームの装備データから、欲しい装備をウィッシュリストに追加できます。追加すると生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。同じ素材を使う装備を追加すると、必要数が合算されます。強化段階は確認できたものだけ表示しています。R8は未確認の部位が多いです。スキル名で検索すると、全部位からそのスキルを持つ装備を探せます。各装備の「比べる」を押すと、2つまで選んで並べて比べられます。</p>
         <p><button type="button" className="link-button" onClick={() => goToPage('skill-catalog')}>スキルから探す → スキル図鑑</button></p>
+        {renderRecentlyViewed()}
         <div className="list-tools"><label>⌕ <input aria-label="図鑑を検索" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="装備名・入手先で検索" /></label><span>{visibleCatalog.length} 件表示</span></div>
         <div className="list-tools"><label>⌕ <input aria-label="スキルで検索" value={catalogSkillQuery} onChange={(event) => setCatalogSkillQuery(event.target.value)} placeholder="スキル名で検索（例：弱点攻撃）" /></label><span>スキルで探すと全部位から表示します</span></div>
         <div className="filter-buttons">{catalogPartCounts.map(({ part, count }) => (<button key={part} className={catalogFilter === part ? 'selected' : ''} onClick={() => setCatalogFilter(part)}>{part === 'all' ? 'すべて' : part}（{count}）</button>))}<button className={catalogOnlyNotAdded ? 'selected' : ''} onClick={() => setCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{catalogNotAddedCount}件）</button><label>並び替え <select aria-label="装備図鑑の並び替え" value={catalogSort} onChange={(event) => setCatalogSort(event.target.value as 'none' | 'nameAsc' | 'defenseDesc' | 'defenseAsc')}><option value="none">並び替えなし</option><option value="nameAsc">名前順（あいうえお順）</option><option value="defenseDesc">最高防御力が高い順</option><option value="defenseAsc">最高防御力が低い順</option></select></label></div>
@@ -4943,7 +5047,7 @@ function App() {
           {visibleCatalog.map((item) => {
             const alreadyAdded = equipment.some((equip) => equip.name === item.name)
             return (
-              <article className="catalog-row" key={item.id}>
+              <article className="catalog-row" key={item.id} onClick={() => recordRecentView('equipment', item.id)}>
                 <div className="catalog-info">
                   <strong>{item.name}</strong>
                   <small>{item.type} ・ スキル: {item.skill}{item.upgrades.length > 0 ? ' ・ 強化あり' : ''}</small>
@@ -5060,6 +5164,7 @@ function App() {
       {page === 'weapon-catalog' && (<section className="panel catalog-panel" id="weapon-catalog">
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
         <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。各武器の「比べる」を押すと、2つまで選んで並べて比べられます。会心率は生産時 → 最高レアの値で表示します（0%は「—」）。</p>
+        {renderRecentlyViewed()}
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて（{catalogWeapons.length}）</button>{weaponTypeCounts.map(({ type, count }) => (<button key={type} className={weaponCatalogFilter === type ? 'selected' : ''} onClick={() => setWeaponCatalogFilter(type)}>{type}（{count}）</button>))}<button className={weaponCatalogOnlyNotAdded ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{weaponCatalogNotAddedCount}件）</button><button className={weaponCatalogOnlyCraftable ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCraftable((value) => !value)}>作成可能だけ（{weaponCatalogCraftableCount}本）</button><button className={weaponCatalogOnlyCritChanges ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCritChanges((value) => !value)}>会心率が変わるだけ（{weaponCatalogCritChangesCount}本）</button><label>並び替え <select aria-label="武器図鑑の並び替え" value={weaponCatalogSort} onChange={(event) => setWeaponCatalogSort(event.target.value as 'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit')}><option value="none">並び替えなし</option><option value="attack">攻撃力が高い順</option><option value="attackAsc">攻撃力が低い順</option><option value="maxAttack">最高攻撃力が高い順</option><option value="maxAttackAsc">最高攻撃力が低い順</option><option value="crit">会心率が高い順</option></select></label></div>
         {compareWeaponIds.length > 0 && (
@@ -5091,7 +5196,7 @@ function App() {
           {visibleWeaponCatalog.map((item) => {
             const alreadyAdded = equipment.some((equip) => equip.name === item.name)
             return (
-              <article className="catalog-row" key={item.id}>
+              <article className="catalog-row" key={item.id} onClick={() => recordRecentView('weapon', item.id)}>
                 <div className="catalog-info">
                   <strong>{item.name}</strong>
                   <small>{item.weaponType} ・ {item.feature}</small>
@@ -5294,6 +5399,38 @@ function App() {
             {bestSetBuilds.map((build) => (
               <button key={build} type="button" className={bestSetBuild === build ? 'selected' : ''} onClick={() => setBestSetBuild(build)}>{build}（{bestSetBuildCount(build)}セット）</button>
             ))}
+          </div>
+        )}
+        {compareBestSetIds.length > 0 && (
+          <div className="compare-panel">
+            <div className="compare-heading"><strong>最強装備を比べる（{compareBestSetIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareBestSetIds([])}>クリア</button></div>
+            {compareBestSetIds.length === 1 && <p className="compare-hint">もう1つ「比べる」を押すと並べて比べられます。</p>}
+            <div className="compare-grid">
+              {compareBestSetIds.map((id) => {
+                const set = catalogBestSets.find((entry) => entry.id === id)
+                if (!set) return null
+                const pieces = set.pieces.map((piece) => {
+                  if (piece.kind === 'weapon') {
+                    const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
+                    return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId }
+                  }
+                  const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
+                  return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId }
+                })
+                const missing = bestSetMissingMaterials(set)
+                const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
+                return (
+                  <div className="compare-card" key={set.id}>
+                    <strong>{set.name}</strong>
+                    <small>{set.character} ・ {set.attribute} ・ ビルド：{set.build ?? 'おすすめ'}</small>
+                    <small>セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
+                    <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>
+                    <div className="requirements">部位:{pieces.map((piece) => (<span className="requirement" key={piece.key}>{piece.part}：{piece.name}</span>))}</div>
+                    {missing.length > 0 && (<div className="requirements">不足素材:{missing.map((entry) => (<span className="requirement missing" key={entry.name}>{entry.name} ×{entry.missing}</span>))}</div>)}
+                  </div>
+                )
+              })}
+            </div>
           </div>
         )}
         <div className="catalog-list">
