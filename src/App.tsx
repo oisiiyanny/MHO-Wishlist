@@ -3312,12 +3312,15 @@ function App() {
     const pieces = set.pieces.map((piece) => {
       if (piece.kind === 'weapon') {
         const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
-        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
+        const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
+        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress }
       }
       const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
-      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: catalog ? equipment.some((equip) => equip.name === catalog.name) : false }
+      const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
+      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress }
     })
     const remaining = pieces.filter((piece) => !piece.added).length
+    const allCrafted = pieces.length > 0 && pieces.every((piece) => piece.added && piece.progress === 100)
     const missing = bestSetMissingMaterials(set)
     const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
     return (
@@ -3346,7 +3349,7 @@ function App() {
           )}
           <div className="requirements">
             {pieces.map((piece) => (
-              <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? '（追加済み）' : ''}</span>
+              <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.progress === 100 ? (<span className="piece-created">（作成済み ✓）</span>) : '（追加済み）') : ''}</span>
             ))}
           </div>
         </div>
@@ -3357,7 +3360,7 @@ function App() {
             onClick={() => addBestSetToWishlist(set.id)}
             disabled={remaining === 0}
           >
-            {remaining === 0 ? 'セット追加済み' : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
+            {remaining === 0 ? (allCrafted ? 'セット作成済み' : 'セット追加済み') : `+ セットをウィッシュリストに追加（残り${remaining}件）`}
           </button>
           <button type="button" className="catalog-add-button" onClick={() => { void copyBestSetToClipboard(set) }}>コピーして共有</button>
         </div>
