@@ -3092,6 +3092,7 @@ function App() {
   const [bestSetCharacter, setBestSetCharacter] = useState(() => characterFromHash(window.location.hash.replace('#', '')) || 'すべて')
   const [bestSetBuild, setBestSetBuild] = useState('すべて')
   const [bestSetWeaponTypeFilter, setBestSetWeaponTypeFilter] = useState('大剣')
+  const [bestSetSort, setBestSetSort] = useState<'none' | 'easiest'>('none')
   function goToPage(next: Page) {
     setPage(next)
     window.history.pushState(null, '', `#${next}`)
@@ -3181,6 +3182,7 @@ function App() {
   const [weaponCatalogQuery, setWeaponCatalogQuery] = useState('')
   const [weaponCatalogFilter, setWeaponCatalogFilter] = useState<'all' | '大剣' | '太刀' | '双剣' | 'ハンマー' | 'ランス' | 'チャージアックス' | 'ヘビィボウガン' | '弓'>('all')
   const [weaponCatalogOnlyNotAdded, setWeaponCatalogOnlyNotAdded] = useState(false)
+  const [weaponCatalogOnlyCraftable, setWeaponCatalogOnlyCraftable] = useState(false)
   const [weaponCatalogSort, setWeaponCatalogSort] = useState<'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit'>('none')
   const [equipmentSort, setEquipmentSort] = useState<'none' | 'progressAsc' | 'progressDesc' | 'easiest'>('none')
   const [materialSort, setMaterialSort] = useState<'none' | 'missing' | 'required'>('none')
@@ -3335,7 +3337,10 @@ function App() {
   }).filter((entry) => entry.done > 0).sort((a, b) => b.done / b.total - a.done / a.total)
   const bestSetProgress = bestSetProgressAll.slice(0, 5)
   const nergiganteStatus = getNergiganteEventStatus(new Date())
-  const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter).filter((item) => !weaponCatalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).filter((item) => !weaponCatalogOnlyCritChanges || (item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit)).sort((a, b) => weaponCatalogSort === 'attack' ? b.attack - a.attack : weaponCatalogSort === 'attackAsc' ? a.attack - b.attack : weaponCatalogSort === 'maxAttack' ? maxWeaponAttack(b) - maxWeaponAttack(a) : weaponCatalogSort === 'maxAttackAsc' ? maxWeaponAttack(a) - maxWeaponAttack(b) : weaponCatalogSort === 'crit' ? Number(b.crit.replace('%', '')) - Number(a.crit.replace('%', '')) : 0)
+  // 武器の生産素材がすべて所持数で足りているかどうか（強化素材は対象にしない）。
+  const isWeaponCraftable = (weapon: CatalogWeapon) => weapon.materials.length > 0 && weapon.materials.every((material) => (materials.find((item) => item.name === material.name)?.owned ?? 0) >= material.required)
+  const weaponCatalogCraftableCount = catalogWeapons.filter((item) => isWeaponCraftable(item)).length
+  const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter).filter((item) => !weaponCatalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).filter((item) => !weaponCatalogOnlyCraftable || isWeaponCraftable(item)).filter((item) => !weaponCatalogOnlyCritChanges || (item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit)).sort((a, b) => weaponCatalogSort === 'attack' ? b.attack - a.attack : weaponCatalogSort === 'attackAsc' ? a.attack - b.attack : weaponCatalogSort === 'maxAttack' ? maxWeaponAttack(b) - maxWeaponAttack(a) : weaponCatalogSort === 'maxAttackAsc' ? maxWeaponAttack(a) - maxWeaponAttack(b) : weaponCatalogSort === 'crit' ? Number(b.crit.replace('%', '')) - Number(a.crit.replace('%', '')) : 0)
   const bestSetBuildOrder = ['おすすめ', '対通常種', '連撃/不屈', '溜め強化/不屈', 'ジャスガ/破砕', '回避強化/不屈', '弁当好き/不屈（対通常種）', '溜め/不屈', '回避/不屈', '一撃貫通/不屈', 'サポ特化/連撃', '溜め強射/不屈', 'サポート', '火属性特化', '雷属性特化', '水属性特化', '氷属性特化', '龍属性特化', '雷属性特化/サポ', '火属性特化/サポ', '火属性特化/サポ（対融光種）', '龍属性特化/サポ', '大剣・溜め強化/不屈', '太刀・抜刀/不屈', '双剣・連撃/不屈', 'ランス・溜め強化/不屈', 'ハンマー・溜め強化/不屈', '弓・溜め強射/不屈', 'ヘビィボウガン・リロード/不屈', 'チャージアックス・連撃強化/不屈', '大剣・火属性特化', '大剣・雷属性特化', '大剣・水属性特化', '大剣・氷属性特化', '大剣・龍属性特化', '太刀・火属性特化', '太刀・雷属性特化', '太刀・水属性特化', '太刀・氷属性特化', '太刀・龍属性特化', '双剣・火属性特化', '双剣・雷属性特化', '双剣・水属性特化', '双剣・氷属性特化', '双剣・龍属性特化', 'ランス・火属性特化', 'ランス・雷属性特化', 'ランス・水属性特化', 'ランス・氷属性特化', 'ランス・龍属性特化', 'ハンマー・火属性特化', 'ハンマー・雷属性特化', 'ハンマー・水属性特化', 'ハンマー・氷属性特化', 'ハンマー・龍属性特化', '弓・火属性特化', '弓・雷属性特化', '弓・水属性特化', '弓・氷属性特化', '弓・龍属性特化', 'ヘビィボウガン・火属性特化', 'ヘビィボウガン・雷属性特化', 'ヘビィボウガン・水属性特化', 'ヘビィボウガン・氷属性特化', 'ヘビィボウガン・龍属性特化', 'チャージアックス・火属性特化', 'チャージアックス・雷属性特化', 'チャージアックス・水属性特化', 'チャージアックス・氷属性特化', 'チャージアックス・龍属性特化']
   const bestSetWeaponType = (set: CatalogBestSet) => {
     const weaponPiece = set.pieces.find((piece) => piece.kind === 'weapon')
@@ -3348,7 +3353,8 @@ function App() {
   const weaponFilteredSets = catalogBestSets.filter((set) => (bestSetCharacter === 'すべて' || set.character === bestSetCharacter) && (bestSetCharacter !== '主人公' || bestSetWeaponTypeFilter === 'すべて' || bestSetWeaponType(set) === bestSetWeaponTypeFilter))
   const bestSetBuilds = bestSetCharacter === 'すべて' ? [] : [...new Set(weaponFilteredSets.map((set) => set.build ?? 'おすすめ'))].sort((a, b) => bestSetBuildOrder.indexOf(a) - bestSetBuildOrder.indexOf(b))
   const bestSetBuildCount = (build: string) => weaponFilteredSets.filter((set) => (set.build ?? 'おすすめ') === build).length
-  const visibleBestSets = weaponFilteredSets.filter((set) => (bestSetBuild === 'すべて' || (set.build ?? 'おすすめ') === bestSetBuild))
+  const bestSetMissingTotal = (set: CatalogBestSet) => bestSetMissingMaterials(set).reduce((sum, entry) => sum + entry.missing, 0)
+  const visibleBestSets = weaponFilteredSets.filter((set) => (bestSetBuild === 'すべて' || (set.build ?? 'おすすめ') === bestSetBuild)).sort((a, b) => bestSetSort === 'easiest' ? (bestSetMissingTotal(a) - bestSetMissingTotal(b)) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) : 0)
   const bestSetCharacterCount = (character: string) => character === 'すべて' ? catalogBestSets.length : catalogBestSets.filter((set) => set.character === character).length
   const protagonistBestSetsByWeaponType = bestSetCharacter === '主人公' ? visibleBestSets.reduce<Array<{ weaponType: string; sets: CatalogBestSet[] }>>((groups, set) => {
     const weaponType = bestSetWeaponType(set)
@@ -4073,6 +4079,31 @@ function App() {
 
   function monsterHasEquipment(monsterName: string) {
     return catalogEquipment.some((entry) => entry.source.split('（')[0].replace(/^融光種/, '') === monsterName)
+  }
+
+  // モンスターが落とす素材を使う装備の一覧。素材名の接頭辞（ティア違いを含む）で照合する（落とす素材の表示と同じ）。
+  // 生産素材だけに使う装備はそのままの名前、強化素材だけに使う装備は「（強化）」つきの名前を返す。
+  function monsterCraftableEquipment(monster: CatalogMonster): string[] {
+    const names: string[] = []
+    const addName = (name: string, inProduction: boolean) => {
+      if (inProduction) {
+        const upgradeIndex = names.indexOf(`${name}（強化）`)
+        if (upgradeIndex >= 0) names[upgradeIndex] = name
+        else if (!names.includes(name)) names.push(name)
+      } else if (!names.includes(name) && !names.includes(`${name}（強化）`)) {
+        names.push(`${name}（強化）`)
+      }
+    }
+    const usesDrop = (materials: CatalogMaterial[]) => materials.some((material) => monster.materials.some((dropName) => material.name.startsWith(dropName)))
+    for (const item of catalogEquipment) {
+      if (usesDrop(item.materials)) addName(item.name, true)
+      else if (item.upgrades.some((upgrade) => usesDrop(upgrade.materials))) addName(item.name, false)
+    }
+    for (const item of catalogWeapons) {
+      if (usesDrop(item.materials)) addName(item.name, true)
+      else if (item.upgrades.some((upgrade) => usesDrop(upgrade.materials))) addName(item.name, false)
+    }
+    return names
   }
 
   function sumUpgradeMaterials(upgrades: { materials: CatalogMaterial[] }[]): CatalogMaterial[] {
@@ -4926,7 +4957,7 @@ function App() {
       </section>)}
       {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の一覧が出ます。手に入れた素材だけ「+1」を押してください（「全部まとめて+1」もできます）。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。落とす素材で作れる装備も表示されます。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の一覧が出ます。手に入れた素材だけ「+1」を押してください（「全部まとめて+1」もできます）。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'radiant' ? 'selected radiant-selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種（{catalogMonsters.filter((item) => item.radiant).length}種）</button><button className={monsterOnlyHasEquipment ? 'selected' : ''} onClick={() => setMonsterOnlyHasEquipment((value) => !value)}>装備があるだけ（{monsterHasEquipmentCount}種）</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種（{catalogMonsters.filter((item) => item.species === '鳥竜種').length}種）</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種（{catalogMonsters.filter((item) => item.species === '牙竜種').length}種）</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種（{catalogMonsters.filter((item) => item.species === '獣竜種').length}種）</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種（{catalogMonsters.filter((item) => item.species === '飛竜種').length}種）</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種（{catalogMonsters.filter((item) => item.species === '魚竜種').length}種）</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種（{catalogMonsters.filter((item) => item.species === '古龍種').length}種）</button></div>
@@ -4942,6 +4973,7 @@ function App() {
                 <small>{item.species} ・ 弱点属性: {item.weakness}{monsterHasEquipment(item.name) ? ' ・ 装備あり' : ''}</small>
                 <small>主なフィールド: {item.field}</small>
                 {item.materials.length > 0 && <small>落とす素材（{item.materials.length}種）: {item.materials.map((dropName, index) => { const stock = dropStock(dropName); return (<span key={dropName}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToMaterial(dropName)}>{dropName}{stock.found ? `（所持 ${stock.owned} / 必要 ${stock.required}${stock.required > stock.owned ? `・不足 ${stock.required - stock.owned}個` : ''}）` : ''}</button></span>) })}</small>}
+                {(() => { const craftable = monsterCraftableEquipment(item); return craftable.length > 0 ? (<small>この素材で作れる装備（{craftable.length}件）: {craftable.map((name, index) => (<span key={name}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>))}</small>) : null })()}
                 <small>{item.note}</small>
                 {(huntCounts[item.id] ?? 0) > 0 && <small>討伐回数: {huntCounts[item.id]}回</small>}
               </div>
@@ -4963,7 +4995,7 @@ function App() {
         <div className="panel-heading"><div><p className="eyebrow">WEAPON DATABASE</p><h3>武器図鑑</h3></div><span className="catalog-count">{visibleWeaponCatalog.length} 件</span></div>
         <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。各武器の「比べる」を押すと、2つまで選んで並べて比べられます。会心率は生産時 → 最高レアの値で表示します（0%は「—」）。</p>
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて（{catalogWeapons.length}）</button>{weaponTypeCounts.map(({ type, count }) => (<button key={type} className={weaponCatalogFilter === type ? 'selected' : ''} onClick={() => setWeaponCatalogFilter(type)}>{type}（{count}）</button>))}<button className={weaponCatalogOnlyNotAdded ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{weaponCatalogNotAddedCount}件）</button><button className={weaponCatalogOnlyCritChanges ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCritChanges((value) => !value)}>会心率が変わるだけ（{weaponCatalogCritChangesCount}本）</button><label>並び替え <select aria-label="武器図鑑の並び替え" value={weaponCatalogSort} onChange={(event) => setWeaponCatalogSort(event.target.value as 'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit')}><option value="none">並び替えなし</option><option value="attack">攻撃力が高い順</option><option value="attackAsc">攻撃力が低い順</option><option value="maxAttack">最高攻撃力が高い順</option><option value="maxAttackAsc">最高攻撃力が低い順</option><option value="crit">会心率が高い順</option></select></label></div>
+        <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて（{catalogWeapons.length}）</button>{weaponTypeCounts.map(({ type, count }) => (<button key={type} className={weaponCatalogFilter === type ? 'selected' : ''} onClick={() => setWeaponCatalogFilter(type)}>{type}（{count}）</button>))}<button className={weaponCatalogOnlyNotAdded ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{weaponCatalogNotAddedCount}件）</button><button className={weaponCatalogOnlyCraftable ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCraftable((value) => !value)}>作成可能だけ（{weaponCatalogCraftableCount}本）</button><button className={weaponCatalogOnlyCritChanges ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCritChanges((value) => !value)}>会心率が変わるだけ（{weaponCatalogCritChangesCount}本）</button><label>並び替え <select aria-label="武器図鑑の並び替え" value={weaponCatalogSort} onChange={(event) => setWeaponCatalogSort(event.target.value as 'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit')}><option value="none">並び替えなし</option><option value="attack">攻撃力が高い順</option><option value="attackAsc">攻撃力が低い順</option><option value="maxAttack">最高攻撃力が高い順</option><option value="maxAttackAsc">最高攻撃力が低い順</option><option value="crit">会心率が高い順</option></select></label></div>
         {compareWeaponIds.length > 0 && (
           <div className="compare-panel">
             <div className="compare-heading"><strong>武器を比べる（{compareWeaponIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareWeaponIds([])}>クリア</button></div>
@@ -5170,7 +5202,7 @@ function App() {
                       <button key={index} type="button" className="character-filter-image-button" title={`${bestSetCharacter}のページを見る`} aria-label={`${bestSetCharacter}のページを見る`} onClick={() => goToCharacter(bestSetCharacter)}>
                         <img className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                       </button>
-                    ))}</span>)}<span>{visibleBestSets.length} 件表示</span></div>
+                    ))}</span>)}<span>{visibleBestSets.length} 件表示</span><label>並び替え <select aria-label="最強装備の並び替え" value={bestSetSort} onChange={(event) => setBestSetSort(event.target.value as 'none' | 'easiest')}><option value="none">並び替えなし</option><option value="easiest">作りやすい順</option></select></label></div>
         {bestSetCharacter === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
           <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
