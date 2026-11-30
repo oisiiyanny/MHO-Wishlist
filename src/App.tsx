@@ -3892,21 +3892,38 @@ function App() {
     setActionMessage(`${showHuntDialog.monsterName}の討伐回数をリセットしました。`)
   }
 
-  function confirmHunt() {
-    if (!showHuntDialog) return
-    const nextMaterials = [...materials]
-    showHuntDialog.materials.forEach((materialName) => {
-      const index = nextMaterials.findIndex((material) => material.name === materialName)
-      if (index >= 0) {
-        nextMaterials[index] = { ...nextMaterials[index], owned: nextMaterials[index].owned + 1 }
-      } else {
-        nextMaterials.push({ id: crypto.randomUUID(), name: materialName, owned: 1, required: 0 })
-      }
+  // 討伐ダイアログで手に入れた素材だけ所持数を1増やす（全部自動では増やさない）。
+  function incrementHuntMaterial(materialName: string) {
+    setMaterials((items) => {
+      const index = items.findIndex((material) => material.name === materialName)
+      if (index >= 0) return items.map((material, i) => i === index ? { ...material, owned: material.owned + 1 } : material)
+      return [...items, { id: crypto.randomUUID(), name: materialName, owned: 1, required: 0 }]
     })
-    setMaterials(nextMaterials)
+  }
+
+  function addAllHuntMaterials() {
+    if (!showHuntDialog) return
+    const names = showHuntDialog.materials
+    setMaterials((items) => {
+      const next = [...items]
+      names.forEach((materialName) => {
+        const index = next.findIndex((material) => material.name === materialName)
+        if (index >= 0) {
+          next[index] = { ...next[index], owned: next[index].owned + 1 }
+        } else {
+          next.push({ id: crypto.randomUUID(), name: materialName, owned: 1, required: 0 })
+        }
+      })
+      return next
+    })
+    setActionMessage(`${showHuntDialog.monsterName}の落とす素材の所持数を1個ずつ増やしました。`)
+  }
+
+  function confirmHuntCount() {
+    if (!showHuntDialog) return
     setHuntCounts((counts) => ({ ...counts, [showHuntDialog.monsterId]: (counts[showHuntDialog.monsterId] ?? 0) + 1 }))
     setShowHuntDialog(null)
-    setActionMessage(`${showHuntDialog.monsterName}を討伐しました。落とす素材の所持数が1増えました。（討伐回数: ${(huntCounts[showHuntDialog.monsterId] ?? 0) + 1}回）`)
+    setActionMessage(`${showHuntDialog.monsterName}を討伐しました。（討伐回数: ${(huntCounts[showHuntDialog.monsterId] ?? 0) + 1}回）`)
   }
 
   function toggleCompare(catalogId: string) {
@@ -4374,10 +4391,22 @@ function App() {
         <div className="dialog-overlay" onClick={cancelHunt}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>{showHuntDialog.monsterName}を討伐しましたか？</h3>
-            <p>落とす素材（{showHuntDialog.materials.length}種）の所持数が1個ずつ増えます。{showHuntDialog.materials.join('、')}</p>
+            <p>手に入れた素材だけ「+1」を押してください。落とす素材（{showHuntDialog.materials.length}種）</p>
+            <div className="requirements">
+              {showHuntDialog.materials.map((materialName) => {
+                const stock = materials.find((material) => material.name === materialName)
+                return (
+                  <span className="requirement" key={materialName}>
+                    {materialName}（所持 {stock?.owned ?? 0}）
+                    <button type="button" className="requirement-step-button" title="所持数を1増やす" aria-label={`${materialName}の所持数を1増やす`} onClick={() => incrementHuntMaterial(materialName)}>+1</button>
+                  </span>
+                )
+              })}
+            </div>
             <div className="dialog-actions">
-              <button className="dialog-button confirm" onClick={confirmHunt}>はい</button>
-              <button className="dialog-button cancel" onClick={cancelHunt}>いいえ</button>
+              <button className="dialog-button cancel" onClick={addAllHuntMaterials}>全部まとめて+1</button>
+              <button className="dialog-button confirm" onClick={confirmHuntCount}>討伐を記録する</button>
+              <button className="dialog-button cancel" onClick={cancelHunt}>キャンセル</button>
             </div>
             <p><button type="button" className="link-button" onClick={resetHuntCount}>討伐回数をリセットする</button></p>
           </div>
@@ -4717,6 +4746,7 @@ function App() {
             const members = setMembers(set)
             const missing = setMissingMaterials(set)
             const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
+            const dropMonsters = bestSetMissingDropMonsters(missing)
             const availableToAdd = equipment.filter((item) => !set.equipmentIds.includes(item.id))
             return (
               <article className="catalog-row" key={set.id}>
@@ -4742,6 +4772,19 @@ function App() {
                       ))
                     )}
                   </div>
+                  {missing.length > 0 && dropMonsters.length > 0 && (
+                    <details className="missing-materials">
+                      <summary>不足素材を落とすモンスター（上位5体）</summary>
+                      <div className="hunt-list">
+                        {dropMonsters.map(({ monster, drops, missingTotal, missingKinds }) => (
+                          <article className="hunt-row" key={monster.id} onClick={() => jumpToMonster(monster.name)} role="button" tabIndex={0}>
+                            <div><strong>{monster.name}</strong><small>{drops.map((drop) => `${drop.name} あと${drop.missing}個`).join('、')}</small></div>
+                            <span className="hunt-total">不足 {missingTotal} 個（{missingKinds}種類）</span>
+                          </article>
+                        ))}
+                      </div>
+                    </details>
+                  )}
                   {availableToAdd.length > 0 && (
                     <form className="requirement-form" onSubmit={(event) => { event.preventDefault(); const form = event.currentTarget; const select = form.elements.namedItem('addEquipmentId') as HTMLSelectElement; addEquipmentToSet(set.id, select.value); form.reset() }}>
                       <select name="addEquipmentId" defaultValue="" required>
@@ -4883,7 +4926,7 @@ function App() {
       </section>)}
       {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
         <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の所持数が1個ずつ増えます。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
+        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の一覧が出ます。手に入れた素材だけ「+1」を押してください（「全部まとめて+1」もできます）。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
         <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
         <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'radiant' ? 'selected radiant-selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種（{catalogMonsters.filter((item) => item.radiant).length}種）</button><button className={monsterOnlyHasEquipment ? 'selected' : ''} onClick={() => setMonsterOnlyHasEquipment((value) => !value)}>装備があるだけ（{monsterHasEquipmentCount}種）</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種（{catalogMonsters.filter((item) => item.species === '鳥竜種').length}種）</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種（{catalogMonsters.filter((item) => item.species === '牙竜種').length}種）</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種（{catalogMonsters.filter((item) => item.species === '獣竜種').length}種）</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種（{catalogMonsters.filter((item) => item.species === '飛竜種').length}種）</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種（{catalogMonsters.filter((item) => item.species === '魚竜種').length}種）</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種（{catalogMonsters.filter((item) => item.species === '古龍種').length}種）</button></div>
