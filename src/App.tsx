@@ -3142,7 +3142,7 @@ function App() {
   const [showMaterialForm, setShowMaterialForm] = useState(false)
   const [equipmentQuery, setEquipmentQuery] = useState('')
   const [materialQuery, setMaterialQuery] = useState('')
-  const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('all')
+  const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('in-progress')
   const [equipmentKindFilter, setEquipmentKindFilter] = useState<'all' | 'weapon' | 'armor'>('all')
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
@@ -4316,6 +4316,9 @@ function App() {
     }
     setMaterials(result.materials)
     setEquipment(result.equipment)
+    if (equipmentFilter === 'all') {
+      setEquipmentFilter('in-progress')
+    }
 
     setCreatingEquipment(null)
     setActionMessage('装備を作成しました！素材を消費しました。')
@@ -4715,7 +4718,7 @@ function App() {
           </div>
         )}
       </section>
-      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>所持 {totalOwnedMaterials} / 必要 {totalRequiredMaterials}・不足 あと{totalMissingMaterials}個</small></article><article className="stat-card" onClick={() => { setEquipmentFilter('craftable'); goToPage('equipment') }} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span>/{equipment.length}件</span></strong><small>必要素材を満たした装備</small></article><article className="stat-card" onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}><span className="stat-icon">✦</span><p>討伐回数</p><strong>{totalHuntCount}<span> 回</span></strong><small>モンスターを倒した回数</small></article></section>
+      <section className="stats-grid"><article className="stat-card" onClick={() => goToPage('equipment')} role="button" tabIndex={0}><span className="stat-icon">☆</span><p>ウィッシュリスト</p><strong>{equipment.length}<span> 件</span></strong><small>登録した目標装備</small></article><article className="stat-card" onClick={() => { setEquipmentFilter('complete'); goToPage('equipment') }} role="button" tabIndex={0}><span className="stat-icon">⚔</span><p>作成完了</p><strong>{completedCount}<span> 件</span></strong><small>進捗が100%の装備</small></article><article className="stat-card" onClick={() => goToPage('materials')} role="button" tabIndex={0}><span className="stat-icon">◈</span><p>素材収集率</p><strong>{collectionRate}<span>%</span></strong><small>所持 {totalOwnedMaterials} / 必要 {totalRequiredMaterials}・不足 あと{totalMissingMaterials}個</small></article><article className="stat-card" onClick={() => { setEquipmentFilter('craftable'); goToPage('equipment') }} role="button" tabIndex={0}><span className="stat-icon">◎</span><p>作成可能</p><strong>{craftableEquipment}<span>/{equipment.length}件</span></strong><small>必要素材を満たした装備</small></article><article className="stat-card" onClick={() => goToPage('monster-catalog')} role="button" tabIndex={0}><span className="stat-icon">✦</span><p>討伐回数</p><strong>{totalHuntCount}<span> 回</span></strong><small>モンスターを倒した回数</small></article></section>
       {todayGoal && (
         <section className="panel">
           <div className="panel-heading"><div><p className="eyebrow">TODAY'S GOAL</p><h3>今日の目標</h3></div></div>
