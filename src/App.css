@@ -640,3 +640,13 @@
 .weapon-stats-table th, .weapon-stats-table td { border: 1px solid #3a342a; padding: 5px 8px; text-align: left; white-space: nowrap; }
 .weapon-stats-table th { color: #F6CE6B; }
 @media (max-width: 700px) { .weapon-stats-table { font-size: 12px; } .weapon-stats-table th, .weapon-stats-table td { padding: 4px 6px; } }
+
+/* 最強装備の構成表（gamewith風：部位・装備・スキル） */
+.best-set-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+.best-set-table th, .best-set-table td { border: 1px solid #3a342a; padding: 5px 8px; text-align: left; vertical-align: top; }
+.best-set-table th { color: #F6CE6B; font-size: 11px; }
+.best-set-table td:first-child { color: #dccfbc; white-space: nowrap; }
+.best-set-table td:nth-child(2) { color: #e9e1d2; }
+.best-set-table td:nth-child(3) { color: #8e8474; }
+.best-set-table .link-button { font-size: inherit; }
+@media (max-width: 700px) { .best-set-table { font-size: 11px; } .best-set-table th, .best-set-table td { padding: 4px 6px; } }

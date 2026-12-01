@@ -3549,11 +3549,11 @@ function App() {
       if (piece.kind === 'weapon') {
         const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
         const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
-        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
+        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
       }
       const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
       const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
-      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
+      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
     })
     const remaining = pieces.filter((piece) => !piece.added).length
     const allCrafted = pieces.length > 0 && pieces.every((piece) => piece.added && piece.crafted >= piece.needed)
@@ -3599,11 +3599,18 @@ function App() {
           ) : (
             <small>不足素材: なし</small>
           )}
-          <div className="requirements">
-            {pieces.map((piece) => (
-              <span className="requirement" key={piece.key}>{piece.part}：<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.crafted >= piece.needed ? (<span className="piece-created">（作成済み ✓）</span>) : piece.needed > 1 ? (<span className="piece-created">（作成済み {piece.crafted}/{piece.needed}個）</span>) : '（追加済み）') : ''}</span>
-            ))}
-          </div>
+          <table className="best-set-table">
+            <thead><tr><th>部位</th><th>装備</th><th>スキル</th></tr></thead>
+            <tbody>
+              {pieces.map((piece) => (
+                <tr key={piece.key}>
+                  <td>{piece.part}</td>
+                  <td><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.crafted >= piece.needed ? (<span className="piece-created">（作成済み ✓）</span>) : piece.needed > 1 ? (<span className="piece-created">（作成済み {piece.crafted}/{piece.needed}個）</span>) : '（追加済み）') : ''}</td>
+                  <td>{piece.skill}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <div className="catalog-actions">
           <button
