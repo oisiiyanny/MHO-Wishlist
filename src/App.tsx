@@ -3577,6 +3577,8 @@ function App() {
   function setSkillNote(setSkill: string): string {
     if (setSkill.includes('浮空竜の気迫')) return '（2部位以上：体力回復 Lv1）'
     if (setSkill.includes('浮空竜の気流')) return '（2部位以上：高圧ガード Lv1）'
+    if (setSkill.includes('火竜の弱点撃破')) return '（3部位以上：弱点攻撃 +1）'
+    if (setSkill.includes('火竜の烈心')) return '（3部位以上）'
     return ''
   }
   const renderBestSet = (set: CatalogBestSet) => {
