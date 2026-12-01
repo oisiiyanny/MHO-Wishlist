@@ -3145,6 +3145,20 @@ function readStoredEquipment(): Equipment[] {
   return readStorage<Equipment[]>('mho-equipment', sampleEquipment).map((item) => ({ ...item, requirements: item.requirements ?? sampleEquipment.find((sample) => sample.id === item.id)?.requirements ?? [] }))
 }
 
+// モンスター図鑑の画像。読み込み中は金のきらめき（シマー）と「読み込み中…」を表示する。
+// アイコンは透過PNGのため、読み込み完了後はプレースホルダーを消す（残すと透けて見える）。
+// 取得に失敗したときは今まで通り何も表示しない（文字だけ表示）。
+function MonsterCatalogImage({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>('loading')
+  if (status === 'failed') return null
+  return (
+    <span className={status === 'loading' ? 'monster-image-wrap monster-image-loading' : 'monster-image-wrap'}>
+      {status === 'loading' && <span className="monster-image-loading-text">読み込み中…</span>}
+      <img className={className} src={src} alt={alt} loading="lazy" onLoad={() => setStatus('loaded')} onError={() => setStatus('failed')} />
+    </span>
+  )
+}
+
 function App() {
   const [page, setPage] = useState<Page>(() => {
     const hash = window.location.hash.replace('#', '')
@@ -5433,7 +5447,7 @@ function App() {
           {visibleMonsterCatalog.map((item) => (
             <article className="catalog-row" key={item.id}>
               {item.image !== '' && (
-                <img className={monsterFormFilter === 'radiant' && item.radiant ? 'monster-image radiant' : 'monster-image'} src={item.image} alt={item.name} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                <MonsterCatalogImage key={item.image} className={monsterFormFilter === 'radiant' && item.radiant ? 'monster-image radiant' : 'monster-image'} src={item.image} alt={item.name} />
               )}
               <div className="catalog-info">
                 <button type="button" className="link-button" onClick={() => { setCatalogSkillQuery(''); setCatalogQuery(item.name); setCatalogFilter('all'); goToPage('catalog') }}><strong>{item.displayName}</strong></button>{monsterFormFilter !== 'radiant' && item.radiant ? '（融光種あり）' : ''}
