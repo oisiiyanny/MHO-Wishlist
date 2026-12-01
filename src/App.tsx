@@ -584,7 +584,7 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-lumu-coil', name: 'ウルムーコイルⅢ', type: '防具・腰', skill: '加護 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の毛皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-lumu-greaves', name: 'ウルムーグリーヴⅢ', type: '防具・脚', skill: '風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: 'ゴム質の甲殻Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-lumu-greaves', name: 'ウルムーグリーヴⅢ', type: '防具・脚', skill: '防御反撃 Lv1（R10〜Lv2） / 無垢 Lv1 / 風圧耐性 Lv1', source: 'パオウルムー（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: 'ゴム質の甲殻Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '浮空竜の鱗Ⅲ', required: 3 }, { name: 'ゴム質の甲殻Ⅲ', required: 3 }] },
   ] },
   // --- リオレウス装備（出典: game8.jp のレウス防具ページ） ---
@@ -1032,7 +1032,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種浮空竜の毛皮Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種浮空竜の毛皮Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-paolumu-greaves', name: '融光種ウルムーグリーヴⅣ', type: '防具・脚', skill: '滞空 Lv2 / 融光感知 Lv1 / 加護 Lv1', source: '融光種パオウルムー（入手方法未確認）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の鱗Ⅳ', required: 3 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 3 }], upgrades: [
+  { id: 'catalog-rad-paolumu-greaves', name: '融光種ウルムーグリーヴⅣ', type: '防具・脚', skill: '滞空 Lv2 / 融光感知 Lv1 / 加護 Lv1', source: '融光種パオウルムー（調査の旅）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の鱗Ⅳ', required: 3 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 3 }], upgrades: [
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種浮空竜の鱗Ⅳ', required: 3 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種浮空竜の鱗Ⅳ', required: 4 }, { name: '融光種ゴム質の甲殻Ⅳ', required: 4 }] },
     { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種浮空竜の鱗Ⅴ', required: 4 }, { name: '融光種ゴム質の甲殻Ⅴ', required: 4 }] },
@@ -3537,6 +3537,12 @@ function App() {
     if (info.role) entries.push({ label: '役割', value: info.role })
     return entries
   })()
+  // セットスキルの発動条件。セットスキルは最強装備の setSkill 文字列だけにあり、スキル図鑑は装備スキルから自動生成されるため、表示時にここで注記する。
+  function setSkillNote(setSkill: string): string {
+    if (setSkill.includes('浮空竜の気迫')) return '（2部位以上：体力回復 Lv1）'
+    if (setSkill.includes('浮空竜の気流')) return '（2部位以上：高圧ガード Lv1）'
+    return ''
+  }
   const renderBestSet = (set: CatalogBestSet) => {
     const pieces = set.pieces.map((piece) => {
       if (piece.kind === 'weapon') {
@@ -3562,7 +3568,7 @@ function App() {
             ))}
             <strong>{set.name}</strong>
           </div>
-          <small>{set.attribute} ・ ビルド：{set.build ?? 'おすすめ'} ・ セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
+          <small>{set.attribute} ・ ビルド：{set.build ?? 'おすすめ'} ・ セットスキル: {set.setSkill === '' ? '—' : set.setSkill + setSkillNote(set.setSkill)}</small>
           <small>{set.note}</small>
           {missing.length > 0 && <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>}
           {missing.length > 0 ? (
@@ -5565,7 +5571,7 @@ function App() {
                   <div className="compare-card" key={set.id}>
                     <strong>{set.name}</strong>
                     <small>{set.character} ・ {set.attribute} ・ ビルド：{set.build ?? 'おすすめ'}</small>
-                    <small>セットスキル: {set.setSkill === '' ? '—' : set.setSkill}</small>
+                    <small>セットスキル: {set.setSkill === '' ? '—' : set.setSkill + setSkillNote(set.setSkill)}</small>
                     <small>不足素材の合計 {missingTotal}個（{missing.length}種類）</small>
                     <div className="requirements">部位:{pieces.map((piece) => (<span className="requirement" key={piece.key}>{piece.part}：{piece.name}</span>))}</div>
                     {missing.length > 0 && (<div className="requirements">不足素材:{missing.map((entry) => (<span className="requirement missing" key={entry.name}>{entry.name} ×{entry.missing}</span>))}</div>)}
