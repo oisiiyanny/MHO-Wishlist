@@ -485,6 +485,7 @@
 .password-toggle { background: #252119; border: 1px solid #423827; color: #e9e1d2; border-radius: 4px; padding: 10px 12px; font-size: 14px; cursor: pointer; flex-shrink: 0; }
 .dialog input:focus { border-color: #D9A83F; }
 .dialog p.dialog-error { color: #e8a0a0; font-size: 13px; margin: 0 0 12px; }
+.dialog p.dialog-notice { color: #a9b993; font-size: 13px; margin: 0 0 12px; }
 .dialog p.dialog-switch { font-size: 13px; margin: 16px 0 0; }
 .link-button { color: #F2C063; background: none; border: 0; padding: 0; font-size: 13px; cursor: pointer; text-decoration: underline; }
 

@@ -3214,6 +3214,10 @@ function App() {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
   const [authError, setAuthError] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
+  const [authNotice, setAuthNotice] = useState('')
+  const [authSignupSent, setAuthSignupSent] = useState(false)
+  const [authCooldownUntil, setAuthCooldownUntil] = useState(0)
+  const [authCooldownNow, setAuthCooldownNow] = useState(0)
   const [showPassword, setShowPassword] = useState(false)
   const [showHuntDialog, setShowHuntDialog] = useState<{ monsterId: string; monsterName: string; materials: string[] } | null>(null)
   const [showZeroRequiredDialog, setShowZeroRequiredDialog] = useState(false)
@@ -3275,6 +3279,15 @@ function App() {
     return onAuthStateChange((user) => setAuthUserEmail(user?.email ?? null))
   }, [])
   useEffect(() => { authUserEmailRef.current = authUserEmail }, [authUserEmail])
+  useEffect(() => {
+    if (authCooldownUntil === 0) return
+    const timer = window.setInterval(() => {
+      const now = Date.now()
+      setAuthCooldownNow(now)
+      if (authCooldownUntil - now <= 0) setAuthCooldownUntil(0)
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [authCooldownUntil])
   useEffect(() => {
     if (firstAutoSaveRunRef.current) { firstAutoSaveRunRef.current = false; return }
     if (!authUserEmailRef.current || !autoSaveReadyRef.current) return
@@ -4516,16 +4529,36 @@ function App() {
     setShowCancelConfirmDialog(null)
   }
 
-  function authErrorMessage(error: unknown): string {
+  function isAuthRateLimitError(error: unknown): boolean {
     const message = error instanceof Error ? error.message : ''
     const lowerMessage = message.toLowerCase()
-    if (lowerMessage.includes('rate limit') || lowerMessage.includes('over_email_send_rate_limit') || lowerMessage.includes('too many requests')) return 'メールの送信回数が多すぎます。しばらく時間をおいてからもう一度試してください。'
+    return lowerMessage.includes('rate limit') || lowerMessage.includes('over_email_send_rate_limit') || lowerMessage.includes('too many requests')
+  }
+
+  function authErrorMessage(error: unknown): string {
+    const message = error instanceof Error ? error.message : ''
+    if (isAuthRateLimitError(error)) return 'メールの送信回数が多すぎます。しばらく時間をおいてからもう一度試してください。'
     if (message.includes('Invalid login credentials')) return 'メールアドレスかパスワードが違います。'
     if (message.includes('User already registered')) return 'このメールアドレスは登録済みです。ログインしてください。'
     if (message.includes('Password should be at least')) return 'パスワードは6文字以上にしてください。'
     if (message.includes('Unable to validate email address')) return 'メールアドレスの形式が正しくありません。'
     if (message.includes('Email not confirmed')) return 'メールアドレスが未確認です。確認メールのリンクを開いてください。'
     return 'ログインに失敗しました。しばらくしてからもう一度試してください。'
+  }
+
+  function formatAuthCooldown(ms: number): string {
+    const totalSeconds = Math.ceil(ms / 1000)
+    const minutes = Math.floor(totalSeconds / 60)
+    const seconds = totalSeconds % 60
+    return minutes > 0 ? `あと${minutes}分${seconds}秒` : `あと${seconds}秒`
+  }
+
+  function closeAuthDialog() {
+    setShowAuthDialog(false)
+    setAuthNotice('')
+    setAuthSignupSent(false)
+    setAuthCooldownUntil(0)
+    setAuthCooldownNow(0)
   }
 
   async function submitAuth(event: FormEvent<HTMLFormElement>) {
@@ -4541,16 +4574,27 @@ function App() {
         const { needsConfirmation } = await signUpWithEmail(email, password)
         if (needsConfirmation) {
           setSyncMessage('確認メールを送信しました。メールのリンクを開いてからログインしてください。')
+          setAuthNotice('確認メールを送信しました。メールのリンクを開いてください。')
+          setAuthSignupSent(true)
+          const now = Date.now()
+          setAuthCooldownNow(now)
+          setAuthCooldownUntil(now + 5 * 60 * 1000)
         } else {
           setSyncMessage('登録してログインしました。')
+          closeAuthDialog()
         }
       } else {
         await signInWithEmail(email, password)
         setSyncMessage('ログインしました。')
+        closeAuthDialog()
       }
-      setShowAuthDialog(false)
     } catch (error) {
       setAuthError(authErrorMessage(error))
+      if (isAuthRateLimitError(error)) {
+        const now = Date.now()
+        setAuthCooldownNow(now)
+        setAuthCooldownUntil(now + 60 * 1000)
+      }
     } finally {
       setAuthBusy(false)
     }
@@ -4677,6 +4721,17 @@ function App() {
     }
   }
 
+  const authCooldownRemainingMs = authCooldownUntil > 0 ? Math.max(0, authCooldownUntil - authCooldownNow) : 0
+  const authCooldownActive = authCooldownRemainingMs > 0
+  let authSubmitLabel = authMode === 'login' ? 'ログイン' : '登録する'
+  if (authBusy) {
+    authSubmitLabel = '処理中...'
+  } else if (authCooldownActive) {
+    authSubmitLabel = authMode === 'login' ? `ログイン（${formatAuthCooldown(authCooldownRemainingMs)}）` : authSignupSent ? `確認メールを送信しました（${formatAuthCooldown(authCooldownRemainingMs)}）` : `登録する（${formatAuthCooldown(authCooldownRemainingMs)}）`
+  } else if (authMode === 'signup' && authSignupSent) {
+    authSubmitLabel = '確認メールをもう一度送る'
+  }
+
   return <div className="app">
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
@@ -4685,7 +4740,7 @@ function App() {
       <div className="sidebar-bottom"><a className={page === 'home' ? 'nav-item active' : 'nav-item'} href="#home" onClick={(event) => { event.preventDefault(); goToPage('home') }}>⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">{authUserEmail && cloudConnected ? '● クラウドに保存中' : '● この端末に保存中'}</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">{authUserEmail && cloudConnected ? '● クラウドに保存中' : '● この端末に保存中'}</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setAuthNotice(''); setAuthSignupSent(false); setAuthCooldownUntil(0); setAuthCooldownNow(0); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
       {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
@@ -4787,7 +4842,7 @@ function App() {
         </div>
       )}
       {showAuthDialog && (
-        <div className="dialog-overlay" onClick={() => setShowAuthDialog(false)}>
+        <div className="dialog-overlay" onClick={closeAuthDialog}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>{authMode === 'login' ? 'ログイン' : '新規登録'}</h3>
             <p>メールアドレスとパスワードで{authMode === 'login' ? 'ログイン' : '登録'}します。クラウド保存はログイン中の自分のデータだけに使えます。</p>
@@ -4798,9 +4853,10 @@ function App() {
                 <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示する'}>{showPassword ? '🙈' : '👁'}</button>
               </div>
               {authError && <p className="dialog-error">{authError}</p>}
+              {authMode === 'signup' && authNotice && <p className="dialog-notice">{authNotice}</p>}
               <div className="dialog-actions">
-                <button type="submit" className="dialog-button confirm" disabled={authBusy}>{authBusy ? '処理中...' : authMode === 'login' ? 'ログイン' : '登録する'}</button>
-                <button type="button" className="dialog-button cancel" onClick={() => setShowAuthDialog(false)} disabled={authBusy}>キャンセル</button>
+                <button type="submit" className="dialog-button confirm" disabled={authBusy || authCooldownActive}>{authSubmitLabel}</button>
+                <button type="button" className="dialog-button cancel" onClick={closeAuthDialog} disabled={authBusy}>キャンセル</button>
               </div>
             </form>
             <p className="dialog-switch">{authMode === 'login' ? <>アカウントがない方は <button type="button" className="link-button" onClick={() => { setAuthMode('signup'); setAuthError('') }}>新規登録はこちら</button></> : <>アカウントがある方は <button type="button" className="link-button" onClick={() => { setAuthMode('login'); setAuthError('') }}>ログインはこちら</button></>}</p>
