@@ -4812,7 +4812,7 @@ function App() {
         <div className="dialog-overlay" onClick={cancelCraft}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>装備を作成しますか？</h3>
-            <p>{(() => { const info = craftDialogInfo(showConfirmDialog.equipmentId); if (info.needed <= 1) return `${showConfirmDialog.equipmentName}を作成すると、必要素材（合計 ${info.total}個）を消費します。作成すると進捗が ${info.done}/${info.kinds}件 → 作成完了になります。`; return `${showConfirmDialog.equipmentName}を1個作成すると、必要素材（合計 ${info.total}個）を消費します。作成済みが ${info.crafted}個 → ${info.crafted + 1}個になります（必要数 ${info.needed}個）。${info.crafted + 1 >= info.needed ? 'これで全部そろいます。' : ''}` })()}</p>
+            <p>{(() => { const info = craftDialogInfo(showConfirmDialog.equipmentId); if (info.needed <= 1) return `${showConfirmDialog.equipmentName}を作成すると、必要素材（合計 ${info.total}個）を消費します。素材が ${info.done}/${info.kinds}種そろった状態 → 作成完了になります。`; return `${showConfirmDialog.equipmentName}を1個作成すると、必要素材（合計 ${info.total}個）を消費します。作成済みが ${info.crafted}個 → ${info.crafted + 1}個になります（必要数 ${info.needed}個）。${info.crafted + 1 >= info.needed ? 'これで全部そろいます。' : ''}` })()}</p>
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmCraft} disabled={!!creatingEquipment}>
                 {creatingEquipment ? '処理中...' : 'はい'}
@@ -5087,7 +5087,7 @@ function App() {
             {pinnedEquipment.map((item) => (
               <article className="pinned-row" key={item.id} onClick={() => goToPage('equipment')} role="button" tabIndex={0}>
                 <div><strong>{item.name}</strong><small>{item.type}</small></div>
-                <span className="pinned-progress">{item.progress}%{equipmentNeededCount(item) > 1 ? `（${craftedCountOf(item)}/${equipmentNeededCount(item)}個）` : ''}</span>
+                <span className="pinned-progress">{item.progress}%{equipmentNeededCount(item) > 1 ? `（作成済み ${craftedCountOf(item)}/${equipmentNeededCount(item)}個）` : ''}</span>
               </article>
             ))}
           </div>
@@ -5157,7 +5157,7 @@ function App() {
                   <div className="progress-track">
                     <div className="progress-fill" style={{ width: `${item.progress}%` }} />
                   </div>
-                  {item.requirements.length > 0 && <small>進捗 {item.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length}/{item.requirements.length}件</small>}
+                  {item.requirements.length > 0 && <small>素材 {item.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length}/{item.requirements.length}種そろった</small>}
                   <label className="inline-control">
                     進捗
                     <input aria-label={`${item.name}の進捗`} type="number" min="0" max="100" value={item.progress} onChange={(event) => updateEquipmentProgress(item.id, Number(event.target.value))} />
