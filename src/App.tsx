@@ -3,7 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
 import { applyCancelCraft, applyCraft, bestSetCharactersOf, canCancel, canCraft, copiesRegisteredOf, craftedCountOf, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
-import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, signInWithEmail, signOut, signUpWithEmail } from './lib/supabase'
+import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
 // デフォルトのサンプル装備・素材はなし（2026-11-30に相棒の要望で削除）。
 // はじめて開いたときはウィッシュリストも素材管理も空っぽで表示される。
@@ -3211,11 +3211,13 @@ function App() {
   const [syncMessage, setSyncMessage] = useState('')
   const [authUserEmail, setAuthUserEmail] = useState<string | null>(null)
   const [showAuthDialog, setShowAuthDialog] = useState(false)
-  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
+  const [authMode, setAuthMode] = useState<'login' | 'signup' | 'reset'>('login')
   const [authError, setAuthError] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
   const [authNotice, setAuthNotice] = useState('')
   const [authSignupSent, setAuthSignupSent] = useState(false)
+  const [authResetSent, setAuthResetSent] = useState(false)
+  const [showPasswordResetDialog, setShowPasswordResetDialog] = useState(() => window.location.hash.includes('type=recovery'))
   const [authCooldownUntil, setAuthCooldownUntil] = useState(0)
   const [authCooldownNow, setAuthCooldownNow] = useState(0)
   const [showPassword, setShowPassword] = useState(false)
@@ -3276,7 +3278,13 @@ function App() {
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
-    return onAuthStateChange((user) => setAuthUserEmail(user?.email ?? null))
+    return onAuthStateChange((user, event) => {
+      setAuthUserEmail(user?.email ?? null)
+      if (event === 'PASSWORD_RECOVERY') {
+        setAuthError('')
+        setShowPasswordResetDialog(true)
+      }
+    })
   }, [])
   useEffect(() => { authUserEmailRef.current = authUserEmail }, [authUserEmail])
   useEffect(() => {
@@ -3868,7 +3876,7 @@ function App() {
   // 落とす素材の名前は素材名の接頭辞（ティア違いを含む）で照合する（ホームの次に狩るべきモンスターと同じ）。
   function bestSetMissingDropMonsters(missing: { name: string; missing: number }[]) {
     return catalogMonsters.map((monster) => {
-      const drops = missing.filter((entry) => monster.materials.some((dropName) => entry.name.startsWith(dropName)))
+      const drops = missing.filter((entry) => monster.materials.some((dropName) => monsterDropMatchesMaterial(dropName, entry.name)))
       const missingTotal = drops.reduce((sum, entry) => sum + entry.missing, 0)
       return { monster, drops, missingTotal, missingKinds: drops.length }
     }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
@@ -4334,6 +4342,27 @@ function App() {
 
   // モンスターが落とす素材を使う装備の一覧。素材名の接頭辞（ティア違いを含む）で照合する（落とす素材の表示と同じ）。
   // 生産素材だけに使う装備はそのままの名前、強化素材だけに使う装備は「（強化）」つきの名前を返す。
+  // 黒ディアブロスの落とす素材の名前と、装備の生産・強化素材の名前が違うため、
+  // 前方一致だけでは結びつかない。落とす素材の名前から、装備素材の名前への
+  // 対応表（表示名やデータは変えない）。
+  // （例：落とす素材「黒ディアブロスの甲殻」→ 装備素材「黒角竜の堅殻Ⅵ」）
+  // ティア（Ⅵ）まで含めるのは、通常種ディアブロスのⅢ素材（角竜の牙Ⅲなど）に
+  // 誤って結びつかないようにするため。「ねじれた角」は対応表がある場合だけ
+  // 対応表で判定し、「ねじれた角Ⅲ」（通常種の素材）に結びつかないようにする。
+  const monsterDropAliases: Record<string, string[]> = {
+    '黒ディアブロスの甲殻': ['黒角竜の堅殻Ⅵ', '融光種黒角竜の堅殻Ⅵ'],
+    '黒ディアブロスの背甲': ['黒角竜の堅甲Ⅵ', '融光種黒角竜の堅甲Ⅵ'],
+    '黒ディアブロスの牙': ['角竜の牙Ⅵ', '融光種角竜の牙Ⅵ'],
+    '黒ディアブロスの尾甲': ['角竜の尾甲Ⅵ', '融光種角竜の尾甲Ⅵ'],
+    'ねじれた角': ['上質な黒巻き角Ⅵ', '融光種黒角竜の上ねじれた角Ⅵ'],
+  }
+
+  function monsterDropMatchesMaterial(dropName: string, materialName: string): boolean {
+    const aliases = monsterDropAliases[dropName]
+    if (aliases !== undefined) return aliases.some((alias) => materialName.startsWith(alias))
+    return materialName.startsWith(dropName)
+  }
+
   function monsterCraftableEquipment(monster: CatalogMonster): string[] {
     const names: string[] = []
     const addName = (name: string, inProduction: boolean) => {
@@ -4345,7 +4374,7 @@ function App() {
         names.push(`${name}（強化）`)
       }
     }
-    const usesDrop = (materials: CatalogMaterial[]) => materials.some((material) => monster.materials.some((dropName) => material.name.startsWith(dropName)))
+    const usesDrop = (materials: CatalogMaterial[]) => materials.some((material) => monster.materials.some((dropName) => monsterDropMatchesMaterial(dropName, material.name)))
     for (const item of catalogEquipment) {
       if (usesDrop(item.materials)) addName(item.name, true)
       else if (item.upgrades.some((upgrade) => usesDrop(upgrade.materials))) addName(item.name, false)
@@ -4535,7 +4564,7 @@ function App() {
     return lowerMessage.includes('rate limit') || lowerMessage.includes('over_email_send_rate_limit') || lowerMessage.includes('too many requests')
   }
 
-  function authErrorMessage(error: unknown): string {
+  function authErrorMessage(error: unknown, mode: 'login' | 'signup' | 'reset' = 'login'): string {
     const message = error instanceof Error ? error.message : ''
     if (isAuthRateLimitError(error)) return 'メールの送信回数が多すぎます。しばらく時間をおいてからもう一度試してください。'
     if (message.includes('Invalid login credentials')) return 'メールアドレスかパスワードが違います。'
@@ -4543,6 +4572,8 @@ function App() {
     if (message.includes('Password should be at least')) return 'パスワードは6文字以上にしてください。'
     if (message.includes('Unable to validate email address')) return 'メールアドレスの形式が正しくありません。'
     if (message.includes('Email not confirmed')) return 'メールアドレスが未確認です。確認メールのリンクを開いてください。'
+    if (message.includes('invalid or has expired')) return 'リンクの有効期限が切れています。もう一度「パスワードの再設定」からメールを送ってください。'
+    if (mode === 'reset') return 'メールの送信に失敗しました。しばらくしてからもう一度試してください。'
     return 'ログインに失敗しました。しばらくしてからもう一度試してください。'
   }
 
@@ -4557,6 +4588,7 @@ function App() {
     setShowAuthDialog(false)
     setAuthNotice('')
     setAuthSignupSent(false)
+    setAuthResetSent(false)
     setAuthCooldownUntil(0)
     setAuthCooldownNow(0)
   }
@@ -4566,11 +4598,19 @@ function App() {
     const form = new FormData(event.currentTarget)
     const email = String(form.get('authEmail') ?? '').trim()
     const password = String(form.get('authPassword') ?? '')
-    if (!email || !password) return
+    if (!email) return
+    if (authMode !== 'reset' && !password) return
     setAuthBusy(true)
     setAuthError('')
     try {
-      if (authMode === 'signup') {
+      if (authMode === 'reset') {
+        await sendPasswordResetEmail(email)
+        setAuthNotice('再設定メールを送信しました。メールのリンクを開いてください。')
+        setAuthResetSent(true)
+        const now = Date.now()
+        setAuthCooldownNow(now)
+        setAuthCooldownUntil(now + 5 * 60 * 1000)
+      } else if (authMode === 'signup') {
         const { needsConfirmation } = await signUpWithEmail(email, password)
         if (needsConfirmation) {
           setSyncMessage('確認メールを送信しました。メールのリンクを開いてからログインしてください。')
@@ -4589,12 +4629,30 @@ function App() {
         closeAuthDialog()
       }
     } catch (error) {
-      setAuthError(authErrorMessage(error))
+      setAuthError(authErrorMessage(error, authMode))
       if (isAuthRateLimitError(error)) {
         const now = Date.now()
         setAuthCooldownNow(now)
         setAuthCooldownUntil(now + 60 * 1000)
       }
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  async function submitNewPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const password = String(form.get('newPassword') ?? '')
+    if (!password) return
+    setAuthBusy(true)
+    setAuthError('')
+    try {
+      await updatePassword(password)
+      setShowPasswordResetDialog(false)
+      setSyncMessage('パスワードを変更しました。')
+    } catch (error) {
+      setAuthError(authErrorMessage(error))
     } finally {
       setAuthBusy(false)
     }
@@ -4723,13 +4781,15 @@ function App() {
 
   const authCooldownRemainingMs = authCooldownUntil > 0 ? Math.max(0, authCooldownUntil - authCooldownNow) : 0
   const authCooldownActive = authCooldownRemainingMs > 0
-  let authSubmitLabel = authMode === 'login' ? 'ログイン' : '登録する'
+  let authSubmitLabel = authMode === 'login' ? 'ログイン' : authMode === 'reset' ? '再設定メールを送信する' : '登録する'
   if (authBusy) {
     authSubmitLabel = '処理中...'
   } else if (authCooldownActive) {
-    authSubmitLabel = authMode === 'login' ? `ログイン（${formatAuthCooldown(authCooldownRemainingMs)}）` : authSignupSent ? `確認メールを送信しました（${formatAuthCooldown(authCooldownRemainingMs)}）` : `登録する（${formatAuthCooldown(authCooldownRemainingMs)}）`
+    authSubmitLabel = authMode === 'login' ? `ログイン（${formatAuthCooldown(authCooldownRemainingMs)}）` : authMode === 'reset' ? authResetSent ? `再設定メールを送信しました（${formatAuthCooldown(authCooldownRemainingMs)}）` : `送信する（${formatAuthCooldown(authCooldownRemainingMs)}）` : authSignupSent ? `確認メールを送信しました（${formatAuthCooldown(authCooldownRemainingMs)}）` : `登録する（${formatAuthCooldown(authCooldownRemainingMs)}）`
   } else if (authMode === 'signup' && authSignupSent) {
     authSubmitLabel = '確認メールをもう一度送る'
+  } else if (authMode === 'reset' && authResetSent) {
+    authSubmitLabel = '再設定メールをもう一度送る'
   }
 
   return <div className="app">
@@ -4740,7 +4800,7 @@ function App() {
       <div className="sidebar-bottom"><a className={page === 'home' ? 'nav-item active' : 'nav-item'} href="#home" onClick={(event) => { event.preventDefault(); goToPage('home') }}>⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">{authUserEmail && cloudConnected ? '● クラウドに保存中' : '● この端末に保存中'}</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setAuthNotice(''); setAuthSignupSent(false); setAuthCooldownUntil(0); setAuthCooldownNow(0); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">{authUserEmail && cloudConnected ? '● クラウドに保存中' : '● この端末に保存中'}</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setAuthNotice(''); setAuthSignupSent(false); setAuthResetSent(false); setAuthCooldownUntil(0); setAuthCooldownNow(0); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
       {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
@@ -4844,22 +4904,41 @@ function App() {
       {showAuthDialog && (
         <div className="dialog-overlay" onClick={closeAuthDialog}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
-            <h3>{authMode === 'login' ? 'ログイン' : '新規登録'}</h3>
-            <p>メールアドレスとパスワードで{authMode === 'login' ? 'ログイン' : '登録'}します。クラウド保存はログイン中の自分のデータだけに使えます。</p>
+            <h3>{authMode === 'login' ? 'ログイン' : authMode === 'reset' ? 'パスワードの再設定' : '新規登録'}</h3>
+            {authMode === 'reset' ? <p>登録したメールアドレスを入力してください。パスワードを再設定するためのメールを送ります。</p> : <p>メールアドレスとパスワードで{authMode === 'login' ? 'ログイン' : '登録'}します。クラウド保存はログイン中の自分のデータだけに使えます。</p>}
             <form onSubmit={submitAuth}>
               <input type="email" name="authEmail" placeholder="メールアドレス" required autoComplete="email" />
-              <div className="password-row">
+              {authMode !== 'reset' && (<div className="password-row">
                 <input type={showPassword ? 'text' : 'password'} name="authPassword" placeholder="パスワード（6文字以上）" required minLength={6} autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} />
                 <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示する'}>{showPassword ? '🙈' : '👁'}</button>
-              </div>
+              </div>)}
               {authError && <p className="dialog-error">{authError}</p>}
-              {authMode === 'signup' && authNotice && <p className="dialog-notice">{authNotice}</p>}
+              {(authMode === 'signup' || authMode === 'reset') && authNotice && <p className="dialog-notice">{authNotice}</p>}
               <div className="dialog-actions">
                 <button type="submit" className="dialog-button confirm" disabled={authBusy || authCooldownActive}>{authSubmitLabel}</button>
                 <button type="button" className="dialog-button cancel" onClick={closeAuthDialog} disabled={authBusy}>キャンセル</button>
               </div>
             </form>
-            <p className="dialog-switch">{authMode === 'login' ? <>アカウントがない方は <button type="button" className="link-button" onClick={() => { setAuthMode('signup'); setAuthError('') }}>新規登録はこちら</button></> : <>アカウントがある方は <button type="button" className="link-button" onClick={() => { setAuthMode('login'); setAuthError('') }}>ログインはこちら</button></>}</p>
+            <p className="dialog-switch">{authMode === 'login' ? <>アカウントがない方は <button type="button" className="link-button" onClick={() => { setAuthMode('signup'); setAuthError('') }}>新規登録はこちら</button><br />パスワードを忘れた方は <button type="button" className="link-button" onClick={() => { setAuthMode('reset'); setAuthError('') }}>パスワードの再設定はこちら</button></> : authMode === 'reset' ? <>ログイン画面に戻る方は <button type="button" className="link-button" onClick={() => { setAuthMode('login'); setAuthError('') }}>ログインはこちら</button></> : <>アカウントがある方は <button type="button" className="link-button" onClick={() => { setAuthMode('login'); setAuthError('') }}>ログインはこちら</button></>}</p>
+          </div>
+        </div>
+      )}
+      {showPasswordResetDialog && (
+        <div className="dialog-overlay" onClick={() => { setShowPasswordResetDialog(false); setAuthError('') }}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>新しいパスワードの設定</h3>
+            <p>メールのリンクから戻ってきました。新しいパスワードを入力してください。</p>
+            <form onSubmit={submitNewPassword}>
+              <div className="password-row">
+                <input type={showPassword ? 'text' : 'password'} name="newPassword" placeholder="新しいパスワード（6文字以上）" required minLength={6} autoComplete="new-password" />
+                <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示する'}>{showPassword ? '🙈' : '👁'}</button>
+              </div>
+              {authError && <p className="dialog-error">{authError}</p>}
+              <div className="dialog-actions">
+                <button type="submit" className="dialog-button confirm" disabled={authBusy}>{authBusy ? '処理中...' : 'パスワードを変更する'}</button>
+                <button type="button" className="dialog-button cancel" onClick={() => { setShowPasswordResetDialog(false); setAuthError('') }} disabled={authBusy}>キャンセル</button>
+              </div>
+            </form>
           </div>
         </div>
       )}

@@ -6,7 +6,7 @@
 // ログインしていない間はクラウド保存・読み込みは使えない。
 
 import { createClient } from '@supabase/supabase-js'
-import type { User } from '@supabase/supabase-js'
+import type { AuthChangeEvent, User } from '@supabase/supabase-js'
 import type { Equipment, EquipmentSet, Material } from './mho'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -28,10 +28,10 @@ export async function getCurrentUser(): Promise<User | null> {
 }
 
 // ログイン状態が変わったときに呼ばれる関数を登録する。解除用の関数を返す
-export function onAuthStateChange(callback: (user: User | null) => void): () => void {
+export function onAuthStateChange(callback: (user: User | null, event: AuthChangeEvent) => void): () => void {
   if (!supabase) return () => undefined
-  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-    callback(session?.user ?? null)
+  const { data } = supabase.auth.onAuthStateChange((event, session) => {
+    callback(session?.user ?? null, event)
   })
   return () => data.subscription.unsubscribe()
 }
@@ -49,6 +49,22 @@ export async function signUpWithEmail(email: string, password: string): Promise<
 export async function signInWithEmail(email: string, password: string): Promise<void> {
   if (!supabase) throw new Error('Supabaseが未設定です')
   const { error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) throw error
+}
+
+// パスワード再設定メールを送る。メール内のリンクを開くとアプリに戻り、
+// 新しいパスワードを入力できる（回復セッションになる）。
+// 戻り先は今開いているサイトのトップ（公開サイト https://mho-wishlist.vercel.app）。
+export async function sendPasswordResetEmail(email: string): Promise<void> {
+  if (!supabase) throw new Error('Supabaseが未設定です')
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin })
+  if (error) throw error
+}
+
+// 新しいパスワードに変更する（再設定メールのリンクから戻った回復セッション用）
+export async function updatePassword(password: string): Promise<void> {
+  if (!supabase) throw new Error('Supabaseが未設定です')
+  const { error } = await supabase.auth.updateUser({ password })
   if (error) throw error
 }
 
