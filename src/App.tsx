@@ -3170,6 +3170,7 @@ function App() {
   const [bestSetBuild, setBestSetBuild] = useState('すべて')
   const [bestSetWeaponTypeFilter, setBestSetWeaponTypeFilter] = useState('大剣')
   const [bestSetSort, setBestSetSort] = useState<'none' | 'easiest'>('none')
+  const [bestSetOnlyNotCrafted, setBestSetOnlyNotCrafted] = useState(false)
   function goToPage(next: Page) {
     setPage(next)
     window.history.pushState(null, '', `#${next}`)
@@ -3540,15 +3541,35 @@ function App() {
   const weaponFilteredSets = catalogBestSets.filter((set) => (bestSetCharacter === 'すべて' || set.character === bestSetCharacter) && (bestSetCharacter !== '主人公' || bestSetWeaponTypeFilter === 'すべて' || bestSetWeaponType(set) === bestSetWeaponTypeFilter))
   const bestSetBuilds = bestSetCharacter === 'すべて' ? [] : [...new Set(weaponFilteredSets.map((set) => set.build ?? 'おすすめ'))].sort((a, b) => bestSetBuildOrder.indexOf(a) - bestSetBuildOrder.indexOf(b))
   const bestSetBuildCount = (build: string) => weaponFilteredSets.filter((set) => (set.build ?? 'おすすめ') === build).length
+  // 最強装備の部位ごとの作成状況。renderBestSet の表示と同じ判定（追加済みかつ作成済み個数が 必要数以上）を使う。
+  const bestSetPieces = (set: CatalogBestSet) => set.pieces.map((piece) => {
+    if (piece.kind === 'weapon') {
+      const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
+      const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
+      return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
+    }
+    const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
+    const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
+    return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
+  })
+  // セットが全部位作成済みかどうか。1つでも未作成の部位があれば false。
+  const isBestSetCrafted = (set: CatalogBestSet): boolean => {
+    const pieces = bestSetPieces(set)
+    return pieces.length > 0 && pieces.every((piece) => piece.added && piece.crafted >= piece.needed)
+  }
   const bestSetMissingTotal = (set: CatalogBestSet) => bestSetMissingMaterials(set).reduce((sum, entry) => sum + entry.missing, 0)
   const visibleBestSets = weaponFilteredSets.filter((set) => (bestSetBuild === 'すべて' || (set.build ?? 'おすすめ') === bestSetBuild)).sort((a, b) => bestSetSort === 'easiest' ? (bestSetMissingTotal(a) - bestSetMissingTotal(b)) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) : 0)
+  const bestSetNotCraftedCount = weaponFilteredSets.filter((set) => !isBestSetCrafted(set)).length
+  const displayedBestSets = bestSetOnlyNotCrafted ? visibleBestSets.filter((set) => !isBestSetCrafted(set)) : visibleBestSets
   const bestSetCharacterCount = (character: string) => character === 'すべて' ? catalogBestSets.length : catalogBestSets.filter((set) => set.character === character).length
-  const protagonistBestSetsByWeaponType = bestSetCharacter === '主人公' ? visibleBestSets.reduce<Array<{ weaponType: string; sets: CatalogBestSet[] }>>((groups, set) => {
+  const groupBestSetsByWeaponType = (sets: CatalogBestSet[]) => sets.reduce<Array<{ weaponType: string; sets: CatalogBestSet[] }>>((groups, set) => {
     const weaponType = bestSetWeaponType(set)
     const group = groups.find((entry) => entry.weaponType === weaponType)
     if (group) { group.sets.push(set) } else { groups.push({ weaponType, sets: [set] }) }
     return groups
-  }, []) : []
+  }, [])
+  const protagonistBestSetsByWeaponType = bestSetCharacter === '主人公' ? groupBestSetsByWeaponType(visibleBestSets) : []
+  const displayedProtagonistBestSetsByWeaponType = bestSetCharacter === '主人公' ? groupBestSetsByWeaponType(displayedBestSets) : []
   // 主人公の武器種のタブ。1つの武器種だけ表示する（「すべて」なら全部）。
   const renderProtagonistWeaponTypeFilter = () => (
     <div className="filter-buttons" role="group" aria-label="武器種で絞り込む">
@@ -3582,18 +3603,9 @@ function App() {
     return ''
   }
   const renderBestSet = (set: CatalogBestSet) => {
-    const pieces = set.pieces.map((piece) => {
-      if (piece.kind === 'weapon') {
-        const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
-        const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
-        return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
-      }
-      const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
-      const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
-      return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
-    })
+    const pieces = bestSetPieces(set)
     const remaining = pieces.filter((piece) => !piece.added).length
-    const allCrafted = pieces.length > 0 && pieces.every((piece) => piece.added && piece.crafted >= piece.needed)
+    const allCrafted = isBestSetCrafted(set)
     const missing = bestSetMissingMaterials(set)
     const dropMonsters = bestSetMissingDropMonsters(missing)
     const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
@@ -5687,7 +5699,7 @@ function App() {
         </div>
       </section>)}
       {page === 'best-equipment' && (<section className="panel catalog-panel" id="best-equipment">
-        <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{visibleBestSets.length} セット</span></div>
+        <div className="panel-heading"><div><p className="eyebrow">BEST EQUIPMENT</p><h3>最強装備</h3></div><span className="catalog-count">{displayedBestSets.length} セット</span></div>
         <p className="catalog-note">gamewithの「最強装備」とgame8の「最強装備」（2026-11-29時点）をもとにしています。セットを追加すると、武器と防具5部位の生産素材と強化素材が素材管理に登録されます。キャラクターの画像は Monster Hunter Wiki の Profile Icon（Image Gallery の Characters）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。キャラクターのアイコンを押すと、そのキャラクターのページに移動します。</p>
         <div className="character-grid" role="group" aria-label="キャラクターのページに移動">
           <button type="button" className={bestSetCharacter === 'すべて' ? 'character-grid-cell selected' : 'character-grid-cell'} onClick={() => { setBestSetCharacter('すべて'); setBestSetBuild('すべて') }} aria-pressed={bestSetCharacter === 'すべて'}><span className="character-grid-all">★</span><span className="character-grid-name">すべて（{bestSetCharacterCount('すべて')}セット）</span></button>
@@ -5704,7 +5716,10 @@ function App() {
                       <button key={index} type="button" className="character-filter-image-button" title={`${bestSetCharacter}のページを見る`} aria-label={`${bestSetCharacter}のページを見る`} onClick={() => goToCharacter(bestSetCharacter)}>
                         <img className="character-image" src={src} alt={bestSetCharacter === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : bestSetCharacter} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                       </button>
-                    ))}</span>)}<span>{visibleBestSets.length} 件表示</span><label>並び替え <select aria-label="最強装備の並び替え" value={bestSetSort} onChange={(event) => setBestSetSort(event.target.value as 'none' | 'easiest')}><option value="none">並び替えなし</option><option value="easiest">作りやすい順</option></select></label></div>
+                    ))}</span>)}<span>{displayedBestSets.length} 件表示</span><label>並び替え <select aria-label="最強装備の並び替え" value={bestSetSort} onChange={(event) => setBestSetSort(event.target.value as 'none' | 'easiest')}><option value="none">並び替えなし</option><option value="easiest">作りやすい順</option></select></label></div>
+        <div className="filter-buttons" role="group" aria-label="作成済みで絞り込む">
+          <button type="button" className={bestSetOnlyNotCrafted ? 'selected' : ''} onClick={() => setBestSetOnlyNotCrafted((value) => !value)}>未作成だけ（{bestSetNotCraftedCount}件）</button>
+        </div>
         {bestSetCharacter === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
           <div className="filter-buttons" role="group" aria-label="ビルドで絞り込む">
@@ -5748,16 +5763,16 @@ function App() {
         )}
         <div className="catalog-list">
           {bestSetCharacter === '主人公' ? (
-            protagonistBestSetsByWeaponType.map((group) => (
+            displayedProtagonistBestSetsByWeaponType.map((group) => (
               <section className="best-set-weapon-group" key={group.weaponType}>
                 <h4 className="best-set-weapon-heading">{group.weaponType}（{group.sets.length}セット）</h4>
                 {group.sets.map((set) => renderBestSet(set))}
               </section>
             ))
           ) : (
-            visibleBestSets.map((set) => renderBestSet(set))
+            displayedBestSets.map((set) => renderBestSet(set))
           )}
-          {visibleBestSets.length === 0 && <p className="empty-state">このキャラクターの最強装備はまだありません。</p>}
+          {displayedBestSets.length === 0 && <p className="empty-state">{bestSetOnlyNotCrafted ? '未作成の最強装備はありません。' : 'このキャラクターの最強装備はまだありません。'}</p>}
         </div>
       </section>)}
       <footer className="footer">MHO WISHLIST <span>・</span> PERSONAL HUNTER'S DATABASE</footer>
