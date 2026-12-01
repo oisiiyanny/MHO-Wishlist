@@ -688,3 +688,10 @@
 .best-set-table td:nth-child(3) { color: #8e8474; }
 .best-set-table .link-button { font-size: inherit; }
 @media (max-width: 700px) { .best-set-table { font-size: 11px; } .best-set-table th, .best-set-table td { padding: 4px 6px; } }
+
+.best-set-target { display: inline-block; padding: 1px 6px; margin-left: 4px; border-radius: 3px; font-size: 10px; font-weight: 700; line-height: 1.6; white-space: nowrap; vertical-align: 1px; }
+.best-set-target-normal { color: #E8B84B; border: 1px solid #725126; background: rgba(232, 184, 75, .12); }
+.best-set-target-radiant { color: #6FE3DC; border: 1px solid #37B8B2; background: rgba(111, 227, 220, .12); }
+.best-set-target-general { color: #dccfbc; border: 1px solid #3d4a3a; background: rgba(220, 207, 188, .08); }
+.wishlist-targets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.wishlist-targets .best-set-target { margin-left: 0; }
