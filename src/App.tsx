@@ -3219,6 +3219,7 @@ function App() {
   const [showZeroRequiredDialog, setShowZeroRequiredDialog] = useState(false)
   const [showDeleteSetDialog, setShowDeleteSetDialog] = useState<{ setId: string; setName: string; memberCount: number } | null>(null)
   const autoSaveReadyRef = useRef(false)
+  const [cloudConnected, setCloudConnected] = useState(false)
   const authUserEmailRef = useRef<string | null>(null)
   const firstAutoSaveRunRef = useRef(true)
   const [creatingEquipment, setCreatingEquipment] = useState<string | null>(null)
@@ -4548,6 +4549,8 @@ function App() {
 
   async function logout() {
     await signOut()
+    autoSaveReadyRef.current = false
+    setCloudConnected(false)
     setSyncMessage('ログアウトしました。')
   }
 
@@ -4555,6 +4558,7 @@ function App() {
     try {
       await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds })
       autoSaveReadyRef.current = true
+      setCloudConnected(true)
       setSyncMessage('クラウドに保存しました。')
     } catch {
       setSyncMessage('クラウドへの保存に失敗しました。')
@@ -4565,6 +4569,7 @@ function App() {
     try {
       const data = await pullFromSupabase()
       autoSaveReadyRef.current = true
+      setCloudConnected(true)
       if (!data) {
         setSyncMessage('クラウドに保存されたデータがありません。')
         return
@@ -4671,7 +4676,7 @@ function App() {
       <div className="sidebar-bottom"><a className={page === 'home' ? 'nav-item active' : 'nav-item'} href="#home" onClick={(event) => { event.preventDefault(); goToPage('home') }}>⚙ <span>設定</span></a><small>PERSONAL EDITION</small><small>VERSION 0.1.0</small></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">● この端末に保存中</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
+      <header className="topbar"><div><p className="eyebrow">HUNTER'S DASHBOARD</p><h2>{pageNames[page]}</h2></div><div className="top-actions"><span className="sync-status">{authUserEmail && cloudConnected ? '● クラウドに保存中' : '● この端末に保存中'}</span>{isSupabaseConfigured() && (authUserEmail ? <><span className="auth-email">{authUserEmail}</span><button className="backup-button" onClick={pushToCloud}>☁ 保存</button><button className="backup-button" onClick={pullFromCloud}>☁ 読込</button><button className="backup-button" onClick={logout}>ログアウト</button></> : <button className="backup-button" onClick={() => { setAuthMode('login'); setAuthError(''); setShowAuthDialog(true) }}>☁ ログイン</button>)}<button className="backup-button" onClick={downloadBackup}>↓ バックアップ</button><button className="backup-button" onClick={() => backupInputRef.current?.click()}>↑ 復元</button><button className="backup-button" onClick={openAutoBackupDialog}>↺ 自動バックアップから復元</button><input ref={backupInputRef} className="backup-input" type="file" accept="application/json,.json" onChange={restoreBackup} /><button className="icon-button" aria-label="設定">⚙</button></div></header>
       {(backupMessage || actionMessage || syncMessage) && (
         <div className="messages-container">
           {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
