@@ -4518,6 +4518,8 @@ function App() {
 
   function authErrorMessage(error: unknown): string {
     const message = error instanceof Error ? error.message : ''
+    const lowerMessage = message.toLowerCase()
+    if (lowerMessage.includes('rate limit') || lowerMessage.includes('over_email_send_rate_limit') || lowerMessage.includes('too many requests')) return 'メールの送信回数が多すぎます。しばらく時間をおいてからもう一度試してください。'
     if (message.includes('Invalid login credentials')) return 'メールアドレスかパスワードが違います。'
     if (message.includes('User already registered')) return 'このメールアドレスは登録済みです。ログインしてください。'
     if (message.includes('Password should be at least')) return 'パスワードは6文字以上にしてください。'
