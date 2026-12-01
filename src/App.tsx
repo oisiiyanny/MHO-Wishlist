@@ -2925,14 +2925,17 @@ const characterInfo: Record<string, { weaponType?: string; element?: string; rar
   'ヘイズ': { weaponType: '双剣', element: '雷', rarity: 'SSR', role: '支援' },
 }
 
-// おすすめ絵装と心得（gamebird の各キャラクターの「おすすめ絵装」記事、2026-11-30時点）。
+// おすすめ絵装と心得（gamebird の各キャラクターの「おすすめ絵装」記事、2026-11-30時点。ブリックス・リュウノスケ・ラヤは game8 出典、2026-12-01時点）。
 // 記事がないキャラクターは載せない。データは esou-data.md の内容だけを使うこと。
-type CharacterEsou = { core: string; sets: string; tips: string[]; source: string }
+type CharacterEsou = { core: string; sets: string; tips: string[]; source: string; sourceLabel?: string }
 const characterEsou: Record<string, CharacterEsou> = {
   '主人公': { core: 'クシャルダオラ（火属性ならルガ・エアルダ）', sets: '武器と同じ属性4セット＋鋼龍の嵐威2セット（火：灼炎／水：水御／雷：湧雷／氷：氷霜／龍：破竜）', tips: ['武器を持ち替えたら4セットも同じ属性にそろえる。', '破壊済みの部位を攻め続けると効果を活かしやすい。', '会心率90%が目安。'], source: 'https://tori-game.com/shujinkouesou/' },
   'エンショウ': { core: '融光種アンジャナフ（破壊済み部位を狙うならクシャルダオラ、溜めにくい相手にはディアブロス亜種、控えの奥義目的なら融光種リオレイア亜種・共鳴4セット）', sets: '破竜4セット＋猛力2セット（別案：破竜4セット＋鋼龍の嵐威2セット）', tips: ['奥義でモンスターを制圧した後に溜め斬りで追撃する。', '相手の隙に大剣の一撃を入れる。', '龍属性ダメージ＋112.5%が目安。'], source: 'https://tori-game.com/enshouesou/' },
+  'ブリックス': { core: 'ツィツィヤック', sets: '導き4セット＋湧雷2セット（百戦錬磨の師範Ⅰに到達後は湧雷2セットを追加）', tips: ['開幕から使える奥義でめまいを付与し、メンバーの与ダメージを上げる。', 'スキル2→通常のコンボで熱エネルギーを溜め、6まで溜めてスキル3を発動する。', 'おすすめ心得は「目移り必至」と「華麗に登場」。サポート系の効果を優先する。'], source: 'https://game8.jp/mhoutlanders/808772', sourceLabel: 'game8' },
   'ミドリ': { core: 'ルガ・エアルダ（破壊済み部位を狙うならクシャルダオラ、代用：融光種リオレイア）', sets: '灼炎4セット＋武技2セット（共鳴2セットも可。別案：灼炎4セット＋鋼龍の嵐威2セット）', tips: ['肉質の柔らかい部位を狙い、灼炎4セットを維持する。', '会心率90%が目安。', '通常種の周回には抜刀一閃型も候補。'], source: 'https://tori-game.com/midoriesou/' },
+  'リュウノスケ': { core: 'アンジャナフ', sets: '恩恵4セット＋灼炎2セット（百戦錬磨の師範Ⅰに到達後は灼炎2セットを追加）', tips: ['スキル1の気刃連斬りⅢから「爆食」状態に移行し、練気ゲージを最大まで溜める。', '変化したスキル1〜3を命中させて3種類のエネルギーを揃え、「大満腹」状態にする。', 'おすすめ心得は「やる気満々」と「お裾分け」。アタッカー運用なら「痛飲斬潮」を優先する。'], source: 'https://game8.jp/mhoutlanders/808773', sourceLabel: 'game8' },
   'クレス': { core: 'リオレイア亜種（自分で攻めるなら融光種オドガロン）', sets: '武技4セット＋共鳴2セット／破竜2セット', tips: ['奥義はモンスターのダウン中など味方が集中できる場面で使う。', '鬼人化中に連撃を重ねる。', '会心率75%が目安。'], source: 'https://tori-game.com/kuresuesou/' },
+  'ラヤ': { core: 'リオレウス（連撃ダメージ重視なら融光種クルルヤック）', sets: '導き4セット＋灼炎2セット（百戦錬磨の師範Ⅰに到達後は灼炎2セットを追加）', tips: ['攻撃を当てて鬼人ゲージを溜め、スキル1で鬼人化状態になる。', '鬼人化中に「旋舞昇天」から弱点部位に「旋舞破空」を当てて連撃ダメージを稼ぐ。', 'おすすめ心得は「ウィンドストライド」。「スピリットフェザー」「ストライクダンス」も相性が良い。'], source: 'https://game8.jp/mhoutlanders/784193', sourceLabel: 'game8' },
   'アケニア': { core: '支援型＝融光種ジュラトドス／メイン型＝ディアブロス亜種', sets: '支援型＝守護4セット＋破竜2セット／メイン型＝破竜4セット＋守護2セット', tips: ['支援型は奥義チャージ効率を先に整え、味方が攻めたい場面で奥義を使う。', 'メイン型はスキル3の貫突の後、長押しの百裂突きで闘志をため、闘志3つで貫岩フィニッシュを狙う。', 'ジャストガードの反撃でも闘志がたまる。'], source: 'https://tori-game.com/akeniaesou/' },
   'ロード': { core: 'レイギエナ（溜めを多用するなら融光種ラドバルキン、破壊済みの頭を狙うならクシャルダオラ・S0限定）', sets: '氷霜4セット＋猛力2セット（別案：氷霜4セット＋鋼龍の嵐威2セット。特典解放前は氷霜4セットのみ）', tips: ['氷霜4セットの効果が続く間にスチームスマッシュを当てる。', 'ローラー溜めで位置を調整しながら頭を狙う。', '氷属性ダメージ＋112.5%が目安。'], source: 'https://tori-game.com/rodoesou/' },
   'ペペ': { core: '融光種パオウルムー（破壊済み部位を狙うならクシャルダオラ、代用：ボルボロス）', sets: '水御4セット＋導き2セット（別案：水御4セット＋鋼龍の嵐威2セット）', tips: ['スキル2で飛び上がり、空中で通常射撃を当ててからスキル3につなげる。', '奥義後の隙に射撃を重ねる。', '水属性ダメージ100%が目安。'], source: 'https://tori-game.com/pepeesou/' },
@@ -3704,7 +3707,7 @@ function App() {
             <p><strong>セット絵装：</strong>{esou.sets}</p>
           </div>
           <p className="catalog-note">2セット目は百錬の証の特典が必要な場合があります。</p>
-          <p className="catalog-note"><a href={esou.source} target="_blank" rel="noopener">出典：gamebird</a></p>
+          <p className="catalog-note"><a href={esou.source} target="_blank" rel="noopener">出典：{esou.sourceLabel ?? 'gamebird'}</a></p>
         </section>
         <section className="character-esou">
           <h4 className="best-set-weapon-heading">心得</h4>
