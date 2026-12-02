@@ -6103,6 +6103,7 @@ function App() {
         <p className="catalog-note">スキルレベルは生産時の表記で計算しています。強化でレベルが上がるスキルもあります。</p>
       </section>)}
       {page === 'character' && (<section className="panel catalog-panel" id="character">
+        {(() => { const rightSrc = characterKeyArt[characterPage]; if (!rightSrc) return null; return (<div className="character-page-background" aria-hidden="true"><img className="character-page-background-image" src={rightSrc} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} /></div>) })()}
         <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage === '主人公' && bestSetWeaponTypeFilter !== 'すべて' ? `主人公・${bestSetWeaponTypeFilter}` : characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
         <p><button type="button" className="link-button" onClick={() => goToPage('best-equipment')}>← 最強装備に戻る</button></p>
         {(characterFullBodyImages[characterPage] ?? []).length > 0 ? (
@@ -6131,7 +6132,7 @@ function App() {
             ))}
           </div>
         )}
-        <p className="catalog-note">左側の全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）、右側のキーアートは同じく Image Gallery の Key Art を使っています（キーアートがないキャラは全体画像だけ表示します）。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        <p className="catalog-note">左側の全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）、右側のキーアートは同じく Image Gallery の Key Art を使っています（背景にも同じキーアートを薄く表示しています。キーアートがないキャラは全体画像だけ表示します）。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
         {renderCharacterEsou(characterPage)}
         {characterPage === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
