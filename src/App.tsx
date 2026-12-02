@@ -6082,6 +6082,7 @@ function App() {
         <p className="catalog-note">スキルレベルは生産時の表記で計算しています。強化でレベルが上がるスキルもあります。</p>
       </section>)}
       {page === 'character' && (<section className="panel catalog-panel" id="character">
+        {(() => { const bgImages = (characterFullBodyImages[characterPage] ?? []).length > 0 ? characterFullBodyImages[characterPage] : (characterImages[characterPage] ?? []); if (bgImages.length === 0) return null; return (<div className="character-page-background" aria-hidden="true">{bgImages.map((src, index) => (<img key={index} className="character-page-background-image" src={src} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}</div>) })()}
         <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage === '主人公' && bestSetWeaponTypeFilter !== 'すべて' ? `主人公・${bestSetWeaponTypeFilter}` : characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
         <p><button type="button" className="link-button" onClick={() => goToPage('best-equipment')}>← 最強装備に戻る</button></p>
         {(characterFullBodyImages[characterPage] ?? []).length > 0 ? (

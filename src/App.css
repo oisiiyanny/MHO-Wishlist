@@ -789,3 +789,8 @@
 .dialog-character-button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; border: 1px solid #4a4436; border-radius: 8px; background: #241f18; color: #f2ebdc; cursor: pointer; }
 .dialog-character-button.selected { border-color: #F6CE6B; background: #3d2f16; }
 .dialog-character-icon { width: 28px; height: 34px; object-fit: cover; border-radius: 6px; background: #241f18; border: 1px solid #B8862E; }
+#character { position: relative; overflow: hidden; }
+.character-page-background { position: absolute; top: 0; right: 0; display: flex; pointer-events: none; z-index: 0; }
+.character-page-background-image { height: 480px; opacity: 0.15; object-fit: contain; -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 95%); mask-image: linear-gradient(to left, #000 55%, transparent 95%); }
+#character > *:not(.character-page-background) { position: relative; z-index: 1; }
+@media (max-width: 700px) { .character-page-background-image { height: 320px; opacity: 0.10; } }
