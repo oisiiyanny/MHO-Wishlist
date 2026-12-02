@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, isCraftedFor, isPieceCheckedFor, neededCountOf, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material } from './mho'
 
 const materials: Material[] = [
@@ -402,6 +402,16 @@ describe('craftedCharactersOf・isCraftedFor・unrecordedCraftedCountOf（誰の
     const recorded = makeEquipment({ progress: 50, craftedCount: 1, bestSetCharacters: ['エンショウ', 'ミドリ'], craftedCharacters: ['エンショウ'] })
     expect(uncraftedCharactersOf(recorded)).toEqual(['ミドリ'])
     expect(uncraftedCharactersOf(twoCharacters)).toEqual(['エンショウ', 'ミドリ'])
+  })
+
+  it('構成表の✓はそのキャラ分か全数作成済みのときに付く', () => {
+    const recorded = makeEquipment({ progress: 50, craftedCount: 1, bestSetCharacters: ['エンショウ', 'ミドリ'], craftedCharacters: ['エンショウ'] })
+    expect(isPieceCheckedFor(recorded, 'エンショウ')).toBe(true)
+    expect(isPieceCheckedFor(recorded, 'ミドリ')).toBe(false)
+    const all = makeEquipment({ progress: 100, craftedCount: 2, bestSetCharacters: ['エンショウ', 'ミドリ'] })
+    expect(isPieceCheckedFor(all, 'エンショウ')).toBe(true)
+    expect(isPieceCheckedFor(all, 'ミドリ')).toBe(true)
+    expect(isPieceCheckedFor(twoCharacters, 'エンショウ')).toBe(false)
   })
 })
 

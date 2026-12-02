@@ -61,6 +61,12 @@ export function isCraftedFor(equip: Equipment, character: string): boolean {
   return craftedCharactersOf(equip).includes(character)
 }
 
+// 最強装備の構成表でそのキャラの分に✓を付けるかどうか。そのキャラの分が記録されているか、
+// 必要数すべてが作成済み（全キャラ分がそろっている）のどちらかなら✓。
+export function isPieceCheckedFor(equip: Equipment, character: string): boolean {
+  return isCraftedFor(equip, character) || craftedCountOf(equip) >= neededCountOf(equip)
+}
+
 // まだ作成していないキャラ（使うキャラのうち、記録にない人）。
 export function uncraftedCharactersOf(equip: Equipment): string[] {
   const crafted = craftedCharactersOf(equip)

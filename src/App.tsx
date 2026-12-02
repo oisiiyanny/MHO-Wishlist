@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, isPieceCheckedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -3667,11 +3667,11 @@ function App() {
     if (piece.kind === 'weapon') {
       const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
       const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
-      return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
+      return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1, checked: wish ? isPieceCheckedFor(wish, set.character) : false }
     }
     const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
     const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
-    return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
+    return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1, checked: wish ? isPieceCheckedFor(wish, set.character) : false }
   })
   // ビルドの対象（対通常種 / 対融光種 / 汎用）の表示文言。汎用は gamewith の
   // おすすめ最強装備（表A）のうち、対通常種用・対融光種用のどちらでもない1セット用。
@@ -3787,13 +3787,14 @@ function App() {
             <small>不足素材: なし</small>
           )}
           <table className="best-set-table">
-            <thead><tr><th>部位</th><th>装備</th><th>スキル</th></tr></thead>
+            <thead><tr><th>部位</th><th>装備</th><th>スキル</th><th>作成</th></tr></thead>
             <tbody>
               {pieces.map((piece) => (
                 <tr key={piece.key}>
                   <td>{piece.part}</td>
                   <td><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.crafted >= piece.needed ? (<span className="piece-created">（作成済み ✓）</span>) : piece.needed > 1 ? (<span className="piece-created">（作成済み {piece.crafted}/{piece.needed}個）</span>) : '（追加済み）') : ''}</td>
                   <td>{piece.skill}</td>
+                  <td>{piece.checked ? (<span className="best-set-check">✓</span>) : '—'}</td>
                 </tr>
               ))}
             </tbody>
