@@ -2332,24 +2332,24 @@ type CatalogMonster = { id: string; name: string; species: string; weakness: str
 const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-pukei', name: 'プケプケ', species: '鳥竜種', weakness: '雷', field: '—', radiant: true, materials: ['毒妖鳥の鱗Ⅰ', '毒妖鳥の甲殻Ⅰ', '毒妖鳥の羽根Ⅰ', '毒妖鳥の喉袋Ⅰ', '毒妖鳥の尻尾Ⅰ'], note: '第1章で討伐。討伐後は巣穴の狩猟で再戦できる', image: 'https://monsterhunterwiki.org/images/7/73/MHOutlanders-Pukei-Pukei_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/6/6c/MHOutlanders-Radiant_Pukei-Pukei_Icon.png' },
   { id: 'catalog-mon-jagras', name: 'ドスジャグラス', species: '牙竜種', weakness: '火', field: '—', radiant: true, materials: ['賊竜の鱗', '賊竜の皮', '賊竜の爪', '賊竜のたてがみ'], note: '部位破壊：頭→たてがみ、胴→皮、前脚→爪', image: 'https://monsterhunterwiki.org/images/1/1a/MHOutlanders-Great_Jagras_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/57/MHOutlanders-Radiant_Great_Jagras_Icon.png' },
-  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: ['アンジャナフの鱗Ⅰ', 'アンジャナフの牙Ⅰ', 'アンジャナフの鼻骨Ⅰ', 'アンジャナフの逆鱗Ⅰ', 'アンジャナフの毛皮Ⅰ', 'アンジャナフの尻尾Ⅰ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/b/ba/MHOutlanders-Anjanath_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/4/4a/MHOutlanders-Radiant_Anjanath_Icon.png' },
-  { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Odogaron_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5b/MHOutlanders-Radiant_Odogaron_Icon.png' },
+  { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: ['アンジャナフの鱗Ⅰ', 'アンジャナフの牙Ⅰ', 'アンジャナフの鼻骨Ⅰ', 'アンジャナフの逆鱗Ⅰ', 'アンジャナフの毛皮Ⅰ', 'アンジャナフの尻尾Ⅰ'], note: '', image: 'https://monsterhunterwiki.org/images/b/ba/MHOutlanders-Anjanath_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/4/4a/MHOutlanders-Radiant_Anjanath_Icon.png' },
+  { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: [], note: '', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Odogaron_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5b/MHOutlanders-Radiant_Odogaron_Icon.png' },
   { id: 'catalog-mon-kushala', name: 'クシャルダオラ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: [], note: '古龍種', image: 'https://monsterhunterwiki.org/images/c/c0/MHOutlanders-Kushala_Daora_Icon.png' },
-  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Kulu-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d8/MHOutlanders-Radiant_Kulu-Ya-Ku_Icon.png' },
-  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/0/0a/MHOutlanders-Jyuratodus_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/a/ac/MHOutlanders-Radiant_Jyuratodus_Icon.png' },
-  { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/2/23/MHOutlanders-Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/db/MHOutlanders-Radiant_Diablos_Icon.png' },
-  { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/6/69/MHOutlanders-Tobi-Kadachi_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d9/MHOutlanders-Radiant_Tobi-Kadachi_Icon.png' },
-  { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/a/ad/MHOutlanders-Paolumu_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/c/c4/MHOutlanders-Radiant_Paolumu_Icon.png' },
-  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['火竜の鱗Ⅲ', '火竜の甲殻Ⅲ', '火竜の翼膜Ⅲ', '火竜の逆鱗Ⅲ', '火竜の尻尾Ⅲ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/6/69/MHOutlanders-Rathalos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/21/MHOutlanders-Radiant_Rathalos_Icon.png' },
-  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['雌火竜の鱗Ⅲ', '雌火竜の甲殻Ⅲ', '雌火竜の翼膜Ⅲ', '雌火竜の逆鱗Ⅲ', '雌火竜の棘Ⅲ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/f/f0/MHOutlanders-Rathian_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/1/1f/MHOutlanders-Radiant_Rathian_Icon.png' },
-  { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/f/f1/MHOutlanders-Legiana_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/c/c9/MHOutlanders-Radiant_Legiana_Icon.png' },
+  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ'], note: '', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Kulu-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d8/MHOutlanders-Radiant_Kulu-Ya-Ku_Icon.png' },
+  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ'], note: '', image: 'https://monsterhunterwiki.org/images/0/0a/MHOutlanders-Jyuratodus_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/a/ac/MHOutlanders-Radiant_Jyuratodus_Icon.png' },
+  { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: [], note: '', image: 'https://monsterhunterwiki.org/images/2/23/MHOutlanders-Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/db/MHOutlanders-Radiant_Diablos_Icon.png' },
+  { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: [], note: '', image: 'https://monsterhunterwiki.org/images/6/69/MHOutlanders-Tobi-Kadachi_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d9/MHOutlanders-Radiant_Tobi-Kadachi_Icon.png' },
+  { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: [], note: '', image: 'https://monsterhunterwiki.org/images/a/ad/MHOutlanders-Paolumu_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/c/c4/MHOutlanders-Radiant_Paolumu_Icon.png' },
+  { id: 'catalog-mon-rathalos', name: 'リオレウス', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['火竜の鱗Ⅲ', '火竜の甲殻Ⅲ', '火竜の翼膜Ⅲ', '火竜の逆鱗Ⅲ', '火竜の尻尾Ⅲ'], note: '', image: 'https://monsterhunterwiki.org/images/6/69/MHOutlanders-Rathalos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/21/MHOutlanders-Radiant_Rathalos_Icon.png' },
+  { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['雌火竜の鱗Ⅲ', '雌火竜の甲殻Ⅲ', '雌火竜の翼膜Ⅲ', '雌火竜の逆鱗Ⅲ', '雌火竜の棘Ⅲ'], note: '', image: 'https://monsterhunterwiki.org/images/f/f0/MHOutlanders-Rathian_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/1/1f/MHOutlanders-Radiant_Rathian_Icon.png' },
+  { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: [], note: '', image: 'https://monsterhunterwiki.org/images/f/f1/MHOutlanders-Legiana_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/c/c9/MHOutlanders-Radiant_Legiana_Icon.png' },
   { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: [], note: '本作初のオリジナル古龍。看板モンスター', image: 'https://monsterhunterwiki.org/images/6/60/MHOutlanders-Ruger_Aidal_Icon.png' },
-  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/b/b0/MHOutlanders-Barroth_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5e/MHOutlanders-Radiant_Barroth_Icon.png' },
-  { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/e/e5/MHOutlanders-Radobaan_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/8/86/MHOutlanders-Radiant_Radobaan_Icon.png' },
-  { id: 'catalog-mon-girros', name: 'ドスギルオス', species: '牙竜種', weakness: '水', field: '巨木の原野・朽ち果ての淵', radiant: true, materials: ['痺賊竜の鱗Ⅰ', '痺賊竜の牙Ⅰ', '痺賊竜の頭巾殻Ⅰ', '痺賊竜の尻尾Ⅰ'], note: '融光種あり。部位破壊：頭→頭巾殻、前脚→皮、尻尾→尻尾', image: 'https://monsterhunterwiki.org/images/e/eb/MHOutlanders-Great_Girros_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/e/ec/MHOutlanders-Radiant_Great_Girros_Icon.png' },
-  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], note: '融光種あり', image: 'https://monsterhunterwiki.org/images/d/d1/MHOutlanders-Black_Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/2a/MHOutlanders-Radiant_Black_Diablos_Icon.png' },
-  { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '竜骨【小】', '閃光袋'], note: '融光種あり。弱点部位は発光器官', image: 'https://monsterhunterwiki.org/images/2/2b/MHOutlanders-Tzitzi-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/26/MHOutlanders-Radiant_Tzitzi-Ya-Ku_Icon.png' },
-  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: true, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '雌火竜の翼膜', '雌火竜の棘', '雌火竜の逆鱗Ⅳ', '雌火竜の甲殻'], note: 'リオレイア亜種。融光種あり', image: 'https://monsterhunterwiki.org/images/c/c4/MHOutlanders-Pink_Rathian_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d4/MHOutlanders-Radiant_Pink_Rathian_Icon.png' },
+  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], note: '', image: 'https://monsterhunterwiki.org/images/b/b0/MHOutlanders-Barroth_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5e/MHOutlanders-Radiant_Barroth_Icon.png' },
+  { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: [], note: '', image: 'https://monsterhunterwiki.org/images/e/e5/MHOutlanders-Radobaan_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/8/86/MHOutlanders-Radiant_Radobaan_Icon.png' },
+  { id: 'catalog-mon-girros', name: 'ドスギルオス', species: '牙竜種', weakness: '水', field: '巨木の原野・朽ち果ての淵', radiant: true, materials: ['痺賊竜の鱗Ⅰ', '痺賊竜の牙Ⅰ', '痺賊竜の頭巾殻Ⅰ', '痺賊竜の尻尾Ⅰ'], note: '部位破壊：頭→頭巾殻、前脚→皮、尻尾→尻尾', image: 'https://monsterhunterwiki.org/images/e/eb/MHOutlanders-Great_Girros_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/e/ec/MHOutlanders-Radiant_Great_Girros_Icon.png' },
+  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], note: '', image: 'https://monsterhunterwiki.org/images/d/d1/MHOutlanders-Black_Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/2a/MHOutlanders-Radiant_Black_Diablos_Icon.png' },
+  { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '竜骨【小】', '閃光袋'], note: '弱点部位は発光器官', image: 'https://monsterhunterwiki.org/images/2/2b/MHOutlanders-Tzitzi-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/26/MHOutlanders-Radiant_Tzitzi-Ya-Ku_Icon.png' },
+  { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: true, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '雌火竜の翼膜', '雌火竜の棘', '雌火竜の逆鱗Ⅳ', '雌火竜の甲殻'], note: 'リオレイア亜種', image: 'https://monsterhunterwiki.org/images/c/c4/MHOutlanders-Pink_Rathian_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d4/MHOutlanders-Radiant_Pink_Rathian_Icon.png' },
   { id: 'catalog-mon-nergigante', name: 'ネルギガンテ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: ['ネルギガンテの鱗', 'ネルギガンテの甲殻', 'ネルギガンテの堅殻', 'ネルギガンテの角', 'ネルギガンテの再生の鱗', 'ネルギガンテの尻尾', 'ネルギガンテの宝玉', '古龍の骨'], note: '2026/12/04（金）正午から解禁予定。イベント「ネルギガンテ襲来」は12/04〜12/17', image: 'https://monsterhunterwiki.org/images/3/3b/MHOutlanders-Nergigante_Icon.png' },
 ]
 
@@ -3271,7 +3271,6 @@ function App() {
   const [materialCatalogOnlyNotRegistered, setMaterialCatalogOnlyNotRegistered] = useState(false)
   const [monsterCatalogQuery, setMonsterCatalogQuery] = useState('')
   const [monsterCatalogFilter, setMonsterCatalogFilter] = useState<'all' | '鳥竜種' | '牙竜種' | '獣竜種' | '飛竜種' | '魚竜種' | '古龍種'>('all')
-  const [monsterFormFilter, setMonsterFormFilter] = useState<'all' | 'normal' | 'radiant'>('all')
   const [monsterWeaknessFilter, setMonsterWeaknessFilter] = useState<'all' | '火' | '水' | '雷' | '氷' | '龍'>('all')
   const [weaponCatalogQuery, setWeaponCatalogQuery] = useState('')
   const [weaponCatalogFilter, setWeaponCatalogFilter] = useState<'all' | '大剣' | '太刀' | '双剣' | 'ハンマー' | 'ランス' | 'チャージアックス' | 'ヘビィボウガン' | '弓'>('all')
@@ -3469,7 +3468,38 @@ function App() {
   const materialCategoryCounts = (['狩魂玉', 'モンスター素材', '採取素材'] as const).map((category) => ({ category, count: catalogMaterials.filter((item) => item.category === category).length }))
   const materialCatalogNotRegisteredCount = catalogMaterials.filter((item) => !materials.some((material) => material.name === item.name)).length
   const visibleMaterialCatalog = catalogMaterials.filter((item) => `${item.name} ${item.category} ${item.source}`.toLowerCase().includes(materialCatalogQuery.toLowerCase().trim())).filter((item) => materialCatalogFilter === 'all' || item.category === materialCatalogFilter).filter((item) => !materialCatalogOnlyNotRegistered || !materials.some((material) => material.name === item.name)).sort((a, b) => materialCatalogSort === 'nameAsc' ? a.name.localeCompare(b.name, 'ja') : 0)
-  const visibleMonsterCatalog = catalogMonsters.filter((item) => `${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQuery.toLowerCase().trim())).filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterFormFilter === 'all' || (monsterFormFilter === 'radiant' ? item.radiant : true)).filter((item) => monsterWeaknessFilter === 'all' || item.weakness.includes(monsterWeaknessFilter)).filter((item) => !monsterOnlyHasEquipment || monsterHasEquipment(item.name)).map((item) => ({ ...item, displayName: monsterFormFilter === 'radiant' ? `融光種${item.name}` : item.name, image: monsterFormFilter === 'radiant' && item.radiantImage ? item.radiantImage : item.image })).sort((a, b) => monsterSort === 'huntsDesc' ? (huntCounts[b.id] ?? 0) - (huntCounts[a.id] ?? 0) : monsterSort === 'huntsAsc' ? (huntCounts[a.id] ?? 0) - (huntCounts[b.id] ?? 0) : 0)
+  const monsterCatalogFiltered = catalogMonsters.filter((item) => monsterCatalogFilter === 'all' || item.species === monsterCatalogFilter).filter((item) => monsterWeaknessFilter === 'all' || item.weakness.includes(monsterWeaknessFilter)).filter((item) => !monsterOnlyHasEquipment || monsterHasEquipment(item.name))
+  const monsterCatalogQueryText = monsterCatalogQuery.toLowerCase().trim()
+  const monsterMatchesQuery = (item: CatalogMonster, isRadiant: boolean) => monsterCatalogQueryText === '' || `${isRadiant ? `融光種${item.name} ` : ''}${item.name} ${item.species} ${item.field}`.toLowerCase().includes(monsterCatalogQueryText)
+  const monsterSortFn = (a: CatalogMonster, b: CatalogMonster) => monsterSort === 'huntsDesc' ? (huntCounts[b.id] ?? 0) - (huntCounts[a.id] ?? 0) : monsterSort === 'huntsAsc' ? (huntCounts[a.id] ?? 0) - (huntCounts[b.id] ?? 0) : 0
+  const visibleNormalMonsters = monsterCatalogFiltered.filter((item) => monsterMatchesQuery(item, false)).map((item) => ({ ...item, displayName: item.name, image: item.image })).sort(monsterSortFn)
+  const visibleRadiantMonsters = monsterCatalogFiltered.filter((item) => item.radiant && monsterMatchesQuery(item, true)).map((item) => ({ ...item, displayName: `融光種${item.name}`, image: item.radiantImage ?? item.image })).sort(monsterSortFn)
+  const visibleMonsterCatalogCount = visibleNormalMonsters.length + visibleRadiantMonsters.length
+  const renderMonsterCatalogRow = (item: CatalogMonster & { displayName: string }, isRadiant: boolean) => (
+    <article className="catalog-row" key={isRadiant ? `${item.id}-radiant` : item.id}>
+      {item.image !== '' && (
+        <MonsterCatalogImage key={item.image} className={isRadiant ? 'monster-image radiant' : 'monster-image'} src={item.image} alt={item.name} />
+      )}
+      <div className="catalog-info">
+        <button type="button" className="link-button" onClick={() => { setCatalogSkillQuery(''); setCatalogQuery(item.name); setCatalogFilter('all'); goToPage('catalog') }}><strong>{item.displayName}</strong></button>
+        <small>{item.species} ・ 弱点属性: {item.weakness}{monsterHasEquipment(item.name) ? ' ・ 装備あり' : ''}</small>
+        <small>主なフィールド: {item.field}</small>
+        {item.materials.length > 0 && <small>落とす素材（{item.materials.length}種）: {item.materials.map((dropName, index) => { const stock = dropStock(dropName); return (<span key={dropName}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToMaterial(dropName)}>{dropName}{stock.found ? `（所持 ${stock.owned} / 必要 ${stock.required}${stock.required > stock.owned ? `・不足 ${stock.required - stock.owned}個` : ''}）` : ''}</button></span>) })}</small>}
+        {(() => { const craftable = monsterCraftableEquipment(item); return craftable.length > 0 ? (<small>この素材で作れる装備（{craftable.length}件）: {craftable.map((name, index) => (<span key={name}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>))}</small>) : null })()}
+        {item.note !== '' && <small>{item.note}</small>}
+        {(() => { const summary = monsterMissingSummary(item); const hunts = huntCounts[item.id] ?? 0; if (hunts === 0 && summary.missingKinds === 0) return null; return (<small>討伐回数: {hunts}回{summary.missingKinds > 0 ? ` ・ 不足素材 ${summary.missingKinds}種類（あと${summary.missingTotal}個）` : ' ・ 不足素材なし'}</small>) })()}
+      </div>
+      {item.materials.length > 0 && (
+        <button
+          type="button"
+          className="catalog-add-button"
+          onClick={() => requestHunt(item.id)}
+        >
+          討伐して素材を入手（{item.materials.length}種）
+        </button>
+      )}
+    </article>
+  )
   const monsterHasEquipmentCount = catalogMonsters.filter((item) => monsterHasEquipment(item.name)).length
   const nextHuntMonsters = catalogMonsters.map((monster) => {
     const matched = new Map<string, Material>()
@@ -4363,7 +4393,6 @@ function App() {
 
   function jumpToMonster(monsterName: string) {
     setMonsterCatalogFilter('all')
-    setMonsterFormFilter('all')
     setMonsterWeaknessFilter('all')
     setMonsterCatalogQuery(monsterName)
     goToPage('monster-catalog')
@@ -5047,7 +5076,7 @@ function App() {
                 <div className="requirements">
                   {globalSearchResults.monsters.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => jumpToMonster(item.name)}>{item.name}</button></span>))}
                 </div>
-                {globalSearchResults.monsters.length > 5 && <button type="button" className="link-button" onClick={() => { setMonsterCatalogFilter('all'); setMonsterFormFilter('all'); setMonsterWeaknessFilter('all'); setMonsterCatalogQuery(globalSearchTerm); goToPage('monster-catalog') }}>もっと見る →</button>}
+                {globalSearchResults.monsters.length > 5 && <button type="button" className="link-button" onClick={() => { setMonsterCatalogFilter('all'); setMonsterWeaknessFilter('all'); setMonsterCatalogQuery(globalSearchTerm); goToPage('monster-catalog') }}>もっと見る →</button>}
               </div>
             )}
             {globalSearchResults.skills.length > 0 && (
@@ -5480,39 +5509,21 @@ function App() {
         </div>
       </section>)}
       {page === 'monster-catalog' && (<section className="panel catalog-panel" id="monster-catalog">
-        <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalog.length} 件</span></div>
-        <p className="catalog-note">大型モンスターの種族・弱点属性・主なフィールドと、落とす素材がわかります。落とす素材で作れる装備も表示されます。融光種はアイソレシア島だけの特別な姿です。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。融光種の表示では融光種のアイコンになります。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の一覧が出ます。手に入れた素材だけ「+1」を押してください（「全部まとめて+1」もできます）。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
-        <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={monsterFormFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterFormFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'normal' ? 'selected' : ''} onClick={() => setMonsterFormFilter('normal')}>通常種（{catalogMonsters.length}種）</button><button className={monsterFormFilter === 'radiant' ? 'selected radiant-selected' : ''} onClick={() => setMonsterFormFilter('radiant')}>融光種（{catalogMonsters.filter((item) => item.radiant).length}種）</button><button className={monsterOnlyHasEquipment ? 'selected' : ''} onClick={() => setMonsterOnlyHasEquipment((value) => !value)}>装備があるだけ（{monsterHasEquipmentCount}種）</button></div>
+        <div className="panel-heading"><div><p className="eyebrow">MONSTER DATABASE</p><h3>モンスター図鑑</h3></div><span className="catalog-count">{visibleMonsterCatalogCount} 件</span></div>
+        <p className="catalog-note">大型モンスターを「Large Monsters」（通常種）と「Radiant Large Monsters」（融光種）の2つの欄に分けています。融光種はアイソレシア島だけの特別な姿で、通常種とはアイコンが違います。融光種がないモンスターは通常種の欄だけに出ます。種族・弱点属性・主なフィールドと、落とす素材がわかります。落とす素材で作れる装備も表示されます。装備が出ないモンスターもいるので、装備の有無は装備図鑑で確認してください。画像はゲーム内のモンスターアイコン（Monster Hunter Wiki）を使っています。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。「討伐して素材を入手」を押すと、落とす素材の一覧が出ます。手に入れた素材だけ「+1」を押してください（「全部まとめて+1」もできます）。まだ素材管理にない素材は所持数1で登録されます。弱点属性でも絞り込めます。落とす素材には素材管理の所持数と必要数も表示されます。</p>
+        <div className="list-tools"><label>⌕ <input aria-label="モンスター図鑑を検索" value={monsterCatalogQuery} onChange={(event) => setMonsterCatalogQuery(event.target.value)} placeholder="モンスター名・フィールドで検索" /></label><span>{visibleMonsterCatalogCount} 件表示</span></div>
+        <div className="filter-buttons"><button className={monsterOnlyHasEquipment ? 'selected' : ''} onClick={() => setMonsterOnlyHasEquipment((value) => !value)}>装備があるだけ（{monsterHasEquipmentCount}種）</button></div>
         <div className="filter-buttons"><button className={monsterCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterCatalogFilter === '鳥竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('鳥竜種')}>鳥竜種（{catalogMonsters.filter((item) => item.species === '鳥竜種').length}種）</button><button className={monsterCatalogFilter === '牙竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('牙竜種')}>牙竜種（{catalogMonsters.filter((item) => item.species === '牙竜種').length}種）</button><button className={monsterCatalogFilter === '獣竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('獣竜種')}>獣竜種（{catalogMonsters.filter((item) => item.species === '獣竜種').length}種）</button><button className={monsterCatalogFilter === '飛竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('飛竜種')}>飛竜種（{catalogMonsters.filter((item) => item.species === '飛竜種').length}種）</button><button className={monsterCatalogFilter === '魚竜種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('魚竜種')}>魚竜種（{catalogMonsters.filter((item) => item.species === '魚竜種').length}種）</button><button className={monsterCatalogFilter === '古龍種' ? 'selected' : ''} onClick={() => setMonsterCatalogFilter('古龍種')}>古龍種（{catalogMonsters.filter((item) => item.species === '古龍種').length}種）</button></div>
         <div className="filter-buttons"><button className={monsterWeaknessFilter === 'all' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('all')}>すべて（{catalogMonsters.length}種）</button><button className={monsterWeaknessFilter === '火' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('火')}>火（{catalogMonsters.filter((item) => item.weakness.includes('火')).length}種）</button><button className={monsterWeaknessFilter === '水' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('水')}>水（{catalogMonsters.filter((item) => item.weakness.includes('水')).length}種）</button><button className={monsterWeaknessFilter === '雷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('雷')}>雷（{catalogMonsters.filter((item) => item.weakness.includes('雷')).length}種）</button><button className={monsterWeaknessFilter === '氷' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('氷')}>氷（{catalogMonsters.filter((item) => item.weakness.includes('氷')).length}種）</button><button className={monsterWeaknessFilter === '龍' ? 'selected' : ''} onClick={() => setMonsterWeaknessFilter('龍')}>龍（{catalogMonsters.filter((item) => item.weakness.includes('龍')).length}種）</button><label>並び替え <select aria-label="モンスター図鑑の並び替え" value={monsterSort} onChange={(event) => setMonsterSort(event.target.value as 'none' | 'huntsDesc' | 'huntsAsc')}><option value="none">並び替えなし</option><option value="huntsDesc">討伐回数が多い順</option><option value="huntsAsc">討伐回数が少ない順</option></select></label></div>
+        <h4 className="monster-section-heading">Large Monsters <span className="monster-section-count">（{visibleNormalMonsters.length}種）</span></h4>
         <div className="catalog-list">
-          {visibleMonsterCatalog.map((item) => (
-            <article className="catalog-row" key={item.id}>
-              {item.image !== '' && (
-                <MonsterCatalogImage key={item.image} className={monsterFormFilter === 'radiant' && item.radiant ? 'monster-image radiant' : 'monster-image'} src={item.image} alt={item.name} />
-              )}
-              <div className="catalog-info">
-                <button type="button" className="link-button" onClick={() => { setCatalogSkillQuery(''); setCatalogQuery(item.name); setCatalogFilter('all'); goToPage('catalog') }}><strong>{item.displayName}</strong></button>{monsterFormFilter !== 'radiant' && item.radiant ? '（融光種あり）' : ''}
-                <small>{item.species} ・ 弱点属性: {item.weakness}{monsterHasEquipment(item.name) ? ' ・ 装備あり' : ''}</small>
-                <small>主なフィールド: {item.field}</small>
-                {item.materials.length > 0 && <small>落とす素材（{item.materials.length}種）: {item.materials.map((dropName, index) => { const stock = dropStock(dropName); return (<span key={dropName}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToMaterial(dropName)}>{dropName}{stock.found ? `（所持 ${stock.owned} / 必要 ${stock.required}${stock.required > stock.owned ? `・不足 ${stock.required - stock.owned}個` : ''}）` : ''}</button></span>) })}</small>}
-                {(() => { const craftable = monsterCraftableEquipment(item); return craftable.length > 0 ? (<small>この素材で作れる装備（{craftable.length}件）: {craftable.map((name, index) => (<span key={name}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>))}</small>) : null })()}
-                <small>{item.note}</small>
-                {(() => { const summary = monsterMissingSummary(item); const hunts = huntCounts[item.id] ?? 0; if (hunts === 0 && summary.missingKinds === 0) return null; return (<small>討伐回数: {hunts}回{summary.missingKinds > 0 ? ` ・ 不足素材 ${summary.missingKinds}種類（あと${summary.missingTotal}個）` : ' ・ 不足素材なし'}</small>) })()}
-              </div>
-              {item.materials.length > 0 && (
-                <button
-                  type="button"
-                  className="catalog-add-button"
-                  onClick={() => requestHunt(item.id)}
-                >
-                  討伐して素材を入手（{item.materials.length}種）
-                </button>
-              )}
-            </article>
-          ))}
-          {visibleMonsterCatalog.length === 0 && <p className="empty-state">該当するモンスターはありません。</p>}
+          {visibleNormalMonsters.map((item) => renderMonsterCatalogRow(item, false))}
+          {visibleNormalMonsters.length === 0 && <p className="empty-state">該当するモンスターはありません。</p>}
+        </div>
+        <h4 className="monster-section-heading monster-section-heading-radiant">Radiant Large Monsters <span className="monster-section-count">（{visibleRadiantMonsters.length}種）</span></h4>
+        <div className="catalog-list">
+          {visibleRadiantMonsters.map((item) => renderMonsterCatalogRow(item, true))}
+          {visibleRadiantMonsters.length === 0 && <p className="empty-state">該当するモンスターはありません。</p>}
         </div>
       </section>)}
       {page === 'weapon-catalog' && (<section className="panel catalog-panel" id="weapon-catalog">

@@ -572,7 +572,9 @@
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
 }
-.filter-buttons button.radiant-selected { color: #6FE3DC; border-color: #37B8B2; background: rgba(111, 227, 220, .12); }
+.monster-section-heading { margin: 20px 0 4px; font-size: 15px; color: #f2ebdc; }
+.monster-section-heading-radiant { color: #6FE3DC; }
+.monster-section-count { color: #8e8474; font-size: 12px; font-weight: 400; }
 
 /* 最強装備ページのキャラクター画像グリッド (3列・タップで絞り込み) */
 .character-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
