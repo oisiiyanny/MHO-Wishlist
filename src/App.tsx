@@ -6111,18 +6111,12 @@ function App() {
             {(characterFullBodyImages[characterPage] ?? []).map((src, index) => (
               <img key={index} className="character-fullbody-image" src={src} alt={characterPage === '主人公' ? (index === 0 ? '主人公（男性）の全体画像' : '主人公（女性）の全体画像') : `${characterPage}の全体画像`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
             ))}
-            {characterKeyArt[characterPage] && (
-              <img className="character-keyart-image" src={characterKeyArt[characterPage]} alt={`${characterPage}のコアモンスターのキーアート`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-            )}
           </div>
         ) : (
           <div className="character-fullbody-images">
             {(characterImages[characterPage] ?? []).map((src, index) => (
               <img key={index} className="character-image" src={src} alt={characterPage === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : characterPage} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
             ))}
-            {characterKeyArt[characterPage] && (
-              <img className="character-keyart-image" src={characterKeyArt[characterPage]} alt={`${characterPage}のコアモンスターのキーアート`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-            )}
           </div>
         )}
         {characterPageInfo.length > 0 && (
@@ -6132,7 +6126,7 @@ function App() {
             ))}
           </div>
         )}
-        <p className="catalog-note">左側の全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）、右側のキーアートは同じく Image Gallery の Key Art を使っています（背景にも同じキーアートを薄く表示しています。キーアートがないキャラは全体画像だけ表示します）。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        <p className="catalog-note">全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）を使っています。背景のキーアートは同じく Image Gallery の Key Art を使っています（キーアートがないキャラは背景なし）。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
         {renderCharacterEsou(characterPage)}
         {characterPage === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (

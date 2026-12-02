@@ -792,7 +792,6 @@
 .dialog-character-button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; border: 1px solid #4a4436; border-radius: 8px; background: #241f18; color: #f2ebdc; cursor: pointer; }
 .dialog-character-button.selected { border-color: #F6CE6B; background: #3d2f16; }
 .dialog-character-icon { width: 28px; height: 34px; object-fit: cover; border-radius: 6px; background: #241f18; border: 1px solid #B8862E; }
-.character-keyart-image { max-width: min(640px, 100%); max-height: 420px; object-fit: contain; border-radius: 10px; background: #241f18; border: 1px solid #B8862E; box-shadow: 0 0 12px rgba(232, 184, 75, .18); }
 #character { position: relative; overflow: hidden; }
 .character-page-background { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: flex-end; pointer-events: none; z-index: 0; }
 .character-page-background-image { height: 480px; opacity: 0.30; object-fit: contain; -webkit-mask-image: linear-gradient(to left, #000 70%, transparent 100%); mask-image: linear-gradient(to left, #000 70%, transparent 100%); }
