@@ -696,4 +696,7 @@
 .best-set-target-radiant { color: #6FE3DC; border: 1px solid #37B8B2; background: rgba(111, 227, 220, .12); }
 .best-set-target-general { color: #dccfbc; border: 1px solid #3d4a3a; background: rgba(220, 207, 188, .08); }
 .wishlist-targets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.weapon-best-sets { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.weapon-best-set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.weapon-best-set .best-set-target { margin-left: 0; }
 .wishlist-targets .best-set-target { margin-left: 0; }
