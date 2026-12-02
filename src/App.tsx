@@ -5261,11 +5261,19 @@ function App() {
               const uncrafted = equip ? uncraftedCharactersOf(equip) : []
               if (uncrafted.length <= 1) return null
               return (
-                <label className="dialog-select-label">誰の分を作成しますか
-                  <select aria-label="誰の分を作成するか" value={showConfirmDialog.character ?? uncrafted[0]} onChange={(event) => setShowConfirmDialog({ ...showConfirmDialog, character: event.target.value })}>
-                    {uncrafted.map((character) => (<option key={character} value={character}>{character}</option>))}
-                  </select>
-                </label>
+                <div className="dialog-select-label">誰の分を作成しますか
+                  <div className="dialog-character-buttons" role="group" aria-label="誰の分を作成するか">
+                    {uncrafted.map((character) => {
+                      const selected = (showConfirmDialog.character ?? uncrafted[0]) === character
+                      return (
+                        <button key={character} type="button" className={`dialog-character-button${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={() => setShowConfirmDialog({ ...showConfirmDialog, character })}>
+                          {(characterImages[character] ?? []).map((src, index) => (<img key={index} className="dialog-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}
+                          <span>{character}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
               )
             })()}
             <div className="dialog-actions">
@@ -5289,11 +5297,19 @@ function App() {
               const recorded = equip ? craftedCharactersOf(equip) : []
               if (recorded.length <= 1) return null
               return (
-                <label className="dialog-select-label">誰の分を取り消しますか
-                  <select aria-label="誰の分を取り消すか" value={showCancelConfirmDialog.character ?? recorded[recorded.length - 1]} onChange={(event) => setShowCancelConfirmDialog({ ...showCancelConfirmDialog, character: event.target.value })}>
-                    {recorded.map((character) => (<option key={character} value={character}>{character}</option>))}
-                  </select>
-                </label>
+                <div className="dialog-select-label">誰の分を取り消しますか
+                  <div className="dialog-character-buttons" role="group" aria-label="誰の分を取り消すか">
+                    {recorded.map((character) => {
+                      const selected = (showCancelConfirmDialog.character ?? recorded[recorded.length - 1]) === character
+                      return (
+                        <button key={character} type="button" className={`dialog-character-button${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={() => setShowCancelConfirmDialog({ ...showCancelConfirmDialog, character })}>
+                          {(characterImages[character] ?? []).map((src, index) => (<img key={index} className="dialog-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}
+                          <span>{character}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
               )
             })()}
             <div className="dialog-actions">

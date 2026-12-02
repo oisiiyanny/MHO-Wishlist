@@ -785,3 +785,7 @@
 .character-material-list li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid #2e3a2f; font-size: 13px; color: #e9e1d2; }
 .character-material-list li:first-child { border-top: 0; }
 .character-material-list li span:last-child { color: #8e8474; white-space: nowrap; font-size: 12px; }
+.dialog-character-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.dialog-character-button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; border: 1px solid #4a4436; border-radius: 8px; background: #241f18; color: #f2ebdc; cursor: pointer; }
+.dialog-character-button.selected { border-color: #F6CE6B; background: #3d2f16; }
+.dialog-character-icon { width: 28px; height: 34px; object-fit: cover; border-radius: 6px; background: #241f18; border: 1px solid #B8862E; }
