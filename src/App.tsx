@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, isPieceCheckedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -2864,7 +2864,7 @@ const catalogWeapons: CatalogWeapon[] = [
 ]
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; build?: string; target: 'normal' | 'radiant' | 'general'; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
-type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[] }
+type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks: Record<string, boolean> }
 type RecentView = { kind: 'equipment' | 'weapon'; id: string }
 
 // キャラクターのポートレート画像 (Monster Hunter Wiki の Profile Icon)。
@@ -3259,6 +3259,7 @@ function App() {
   const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
   const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
   const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => readStorage<string[]>('mho-pinned-equipment', []))
+  const [bestSetChecks, setBestSetChecks] = useState<Record<string, boolean>>(() => readStorage<Record<string, boolean>>('mho-best-set-checks', {}))
   const [showAutoBackupDialog, setShowAutoBackupDialog] = useState(false)
   const [restoreSnapshot, setRestoreSnapshot] = useState<AutoBackupSnapshot | null>(null)
   const [recentlyViewed, setRecentlyViewed] = useState<RecentView[]>(() => readStorage<RecentView[]>('mho-recently-viewed', []))
@@ -3344,11 +3345,12 @@ function App() {
   useEffect(() => { window.localStorage.setItem('mho-equipment-sets', JSON.stringify(equipmentSets)) }, [equipmentSets])
   useEffect(() => { window.localStorage.setItem('mho-hunt-counts', JSON.stringify(huntCounts)) }, [huntCounts])
   useEffect(() => { window.localStorage.setItem('mho-pinned-equipment', JSON.stringify(pinnedEquipmentIds)) }, [pinnedEquipmentIds])
+  useEffect(() => { window.localStorage.setItem('mho-best-set-checks', JSON.stringify(bestSetChecks)) }, [bestSetChecks])
   useEffect(() => { window.localStorage.setItem('mho-recently-viewed', JSON.stringify(recentlyViewed)) }, [recentlyViewed])
   useEffect(() => {
-    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds }
+    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks }
     window.localStorage.setItem('mho-auto-backup', JSON.stringify(snapshot))
-  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds])
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks])
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
@@ -3374,10 +3376,10 @@ function App() {
     if (firstAutoSaveRunRef.current) { firstAutoSaveRunRef.current = false; return }
     if (!authUserEmailRef.current || !autoSaveReadyRef.current) return
     const timer = window.setTimeout(() => {
-      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
+      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds])
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks])
 
   // 人数分作成の表示・判定用ヘルパー。必要数は追加した最強装備セットのキャラの人数。
   const isEquipmentComplete = (item: Equipment): boolean => craftedCountOf(item) >= equipmentNeededCount(item)
@@ -3667,11 +3669,11 @@ function App() {
     if (piece.kind === 'weapon') {
       const catalog = catalogWeapons.find((item) => item.id === piece.catalogId)
       const wish = catalog ? equipment.find((equip) => equip.name === catalog.name) : undefined
-      return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1, checked: wish ? isPieceCheckedFor(wish, set.character) : false }
+      return { key: piece.catalogId, part: `武器・${catalog?.weaponType ?? ''}`, name: catalog?.name ?? piece.catalogId, skill: catalog ? '攻撃 ' + catalog.attack + (catalog.element !== '—' ? '・' + catalog.element : '') : '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
     }
     const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
     const wish = catalog ? equipment.find((item) => item.name === catalog.name) : undefined
-    return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1, checked: wish ? isPieceCheckedFor(wish, set.character) : false }
+    return { key: piece.catalogId, part: catalog?.type ?? '', name: catalog?.name ?? piece.catalogId, skill: catalog?.skill ?? '—', added: wish !== undefined, progress: wish?.progress, crafted: wish ? craftedCountOf(wish) : 0, needed: wish ? equipmentNeededCount(wish) : 1 }
   })
   // ビルドの対象（対通常種 / 対融光種 / 汎用）の表示文言。汎用は gamewith の
   // おすすめ最強装備（表A）のうち、対通常種用・対融光種用のどちらでもない1セット用。
@@ -3794,7 +3796,7 @@ function App() {
                   <td>{piece.part}</td>
                   <td><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.crafted >= piece.needed ? (<span className="piece-created">（作成済み ✓）</span>) : piece.needed > 1 ? (<span className="piece-created">（作成済み {piece.crafted}/{piece.needed}個）</span>) : '（追加済み）') : ''}</td>
                   <td>{piece.skill}</td>
-                  <td>{piece.checked ? (<span className="best-set-check">✓</span>) : '—'}</td>
+                  <td><button type="button" className={bestSetChecks[`${set.id}:${piece.key}`] ? 'best-set-check-button checked' : 'best-set-check-button'} aria-pressed={Boolean(bestSetChecks[`${set.id}:${piece.key}`])} aria-label={bestSetChecks[`${set.id}:${piece.key}`] ? `${piece.name}のチェックを外す` : `${piece.name}のチェックを付ける`} onClick={() => toggleBestSetCheck(set.id, piece.key)}>{bestSetChecks[`${set.id}:${piece.key}`] ? '✓' : '☐'}</button></td>
                 </tr>
               ))}
             </tbody>
@@ -3911,6 +3913,13 @@ function App() {
 
   function togglePin(id: string) {
     setPinnedEquipmentIds((ids) => ids.includes(id) ? ids.filter((pinnedId) => pinnedId !== id) : [...ids, id])
+  }
+
+  // 最強装備の構成表の手動チェックの付け外し。キーは「セットID:装備カタログID」で、
+  // そのセット・その装備だけに効く。外すときは false を残さずキーを消す。
+  function toggleBestSetCheck(setId: string, catalogId: string) {
+    const key = `${setId}:${catalogId}`
+    setBestSetChecks((prev) => { const next = { ...prev }; if (next[key]) delete next[key]; else next[key] = true; return next })
   }
 
   // 装備を削除するとき、その装備の登録時に素材管理へ自動で足された分を必要数から引く。
@@ -4987,7 +4996,7 @@ function App() {
 
   async function pushToCloud() {
     try {
-      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds })
+      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks })
       autoSaveReadyRef.current = true
       setCloudConnected(true)
       setSyncMessage('クラウドに保存しました。')
@@ -5011,6 +5020,7 @@ function App() {
       setEquipmentSets(data.sets)
       setHuntCounts(data.huntCounts)
       setPinnedEquipmentIds(data.pinnedEquipmentIds)
+      if (data.bestSetChecks && typeof data.bestSetChecks === 'object' && !Array.isArray(data.bestSetChecks)) setBestSetChecks(data.bestSetChecks)
       setSyncMessage('クラウドから読み込みました。')
     } catch {
       setSyncMessage('クラウドからの読み込みに失敗しました。')
@@ -5041,6 +5051,7 @@ function App() {
     if (Array.isArray(restoreSnapshot.sets)) setEquipmentSets(restoreSnapshot.sets)
     if (restoreSnapshot.huntCounts && typeof restoreSnapshot.huntCounts === 'object' && !Array.isArray(restoreSnapshot.huntCounts)) setHuntCounts(restoreSnapshot.huntCounts)
     if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds(restoreSnapshot.pinnedEquipmentIds)
+    if (restoreSnapshot.bestSetChecks && typeof restoreSnapshot.bestSetChecks === 'object' && !Array.isArray(restoreSnapshot.bestSetChecks)) setBestSetChecks(restoreSnapshot.bestSetChecks)
     setShowAutoBackupDialog(false)
     setBackupMessage('自動保存されたバックアップから復元しました。')
   }
@@ -5067,7 +5078,7 @@ function App() {
   }
 
   function downloadBackup() {
-    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds }, null, 2)
+    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
@@ -5083,7 +5094,7 @@ function App() {
     const file = event.target.files?.[0]
     if (!file) return
     try {
-      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[] }
+      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[]; bestSetChecks?: Record<string, boolean> }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
       const migratedBackup = migrateCopyCounts(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), backup.materials)
       setEquipment(migratedBackup.equipment)
@@ -5091,6 +5102,7 @@ function App() {
       if (Array.isArray(backup.sets)) setEquipmentSets(backup.sets)
       if (backup.huntCounts && typeof backup.huntCounts === 'object' && !Array.isArray(backup.huntCounts)) setHuntCounts(backup.huntCounts)
       if (Array.isArray(backup.pinnedEquipmentIds)) setPinnedEquipmentIds(backup.pinnedEquipmentIds)
+      if (backup.bestSetChecks && typeof backup.bestSetChecks === 'object' && !Array.isArray(backup.bestSetChecks)) setBestSetChecks(backup.bestSetChecks)
       setBackupMessage('バックアップを復元しました。')
     } catch {
       setBackupMessage('復元できませんでした。MHO Wishlistのバックアップファイルを選択してください。')

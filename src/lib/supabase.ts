@@ -18,7 +18,7 @@ export function isSupabaseConfigured(): boolean {
 
 const supabase = url && anonKey ? createClient(url, anonKey) : null
 
-export type CloudData = { equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[] }
+export type CloudData = { equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks?: Record<string, boolean> }
 
 // ログイン中のユーザーを返す。ログインしていない場合は null
 export async function getCurrentUser(): Promise<User | null> {
@@ -103,5 +103,6 @@ export async function pullFromSupabase(): Promise<CloudData | null> {
     sets: Array.isArray(parsed.sets) ? parsed.sets : [],
     huntCounts: parsed.huntCounts && typeof parsed.huntCounts === 'object' && !Array.isArray(parsed.huntCounts) ? (parsed.huntCounts as Record<string, number>) : {},
     pinnedEquipmentIds: Array.isArray(parsed.pinnedEquipmentIds) ? parsed.pinnedEquipmentIds : [],
+    bestSetChecks: parsed.bestSetChecks && typeof parsed.bestSetChecks === 'object' && !Array.isArray(parsed.bestSetChecks) ? (parsed.bestSetChecks as Record<string, boolean>) : {},
   }
 }

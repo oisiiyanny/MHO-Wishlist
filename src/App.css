@@ -755,7 +755,8 @@
 .best-set-table td:nth-child(2) { color: #e9e1d2; }
 .best-set-table td:nth-child(3) { color: #8e8474; }
 .best-set-table th:nth-child(4), .best-set-table td:nth-child(4) { text-align: center; white-space: nowrap; }
-.best-set-check { color: #6FE3DC; font-weight: 600; }
+.best-set-check-button { background: none; border: none; cursor: pointer; font-size: 15px; color: #8e8474; padding: 0 4px; }
+.best-set-check-button.checked { color: #6FE3DC; font-weight: 600; }
 .best-set-table .link-button { font-size: inherit; }
 @media (max-width: 700px) { .best-set-table { font-size: 11px; } .best-set-table th, .best-set-table td { padding: 4px 6px; } }
 @media (max-width: 1150px) { .best-set-table { font-size: 11px; } .best-set-table th, .best-set-table td { padding: 4px 6px; } }
