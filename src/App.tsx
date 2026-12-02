@@ -2912,6 +2912,27 @@ const characterFullBodyImages: Record<string, string[]> = {
   'ヘイズ': ['https://monsterhunterwiki.org/images/5/59/MHOutlanders-Haze_Render_001.webp'],
 }
 
+// キャラのページの背景にするモンスターのキーアート（出典: Monster Hunter Wiki「MHOutlanders/Image Gallery」＞ Marketing ＞ Key Art。2026-12-02に全22件 HTTP 200 を確認済み。key-art-data.md 参照）。
+// 各キャラのコアモンスター（characterEsou の core の最初に書かれているもの）に対応。融光種のコアは通常種のキーアートで代用（融光種のキーアートがあるのは融光種ディアブロスと融光種リオレウスだけ）。
+// 主人公のコアはクシャルダオラでキーアートがないため、同じ欄に書かれている「火属性ならルガ・エアルダ」の絵を使う。ブリックスのコアはツィツィヤックでキーアートがないため、ここには載せず全体画像（Render）の背景のままにする。
+const characterKeyArt: Record<string, string> = {
+  '主人公': 'https://monsterhunterwiki.org/images/3/38/MHOutlanders-Ruger_Aidal_Key_Art_002.webp',
+  'エンショウ': 'https://monsterhunterwiki.org/images/8/8b/MHOutlanders-Anjanath_Key_Art_001.webp',
+  'ミドリ': 'https://monsterhunterwiki.org/images/3/38/MHOutlanders-Ruger_Aidal_Key_Art_002.webp',
+  'リュウノスケ': 'https://monsterhunterwiki.org/images/8/8b/MHOutlanders-Anjanath_Key_Art_001.webp',
+  'クレス': 'https://monsterhunterwiki.org/images/7/79/MHOutlanders-Pink_Rathian_Key_Art_001.webp',
+  'ラヤ': 'https://monsterhunterwiki.org/images/d/d6/MHOutlanders-Rathalos_Key_Art_001.webp',
+  'アケニア': 'https://monsterhunterwiki.org/images/1/11/MHOutlanders-Jyuratodus_Barroth_Key_Art_001.webp',
+  'フォリオ': 'https://monsterhunterwiki.org/images/9/99/MHOutlanders-Barroth_Key_Art_001.webp',
+  'ロード': 'https://monsterhunterwiki.org/images/7/70/MHOutlanders-Legiana_Key_Art_001.webp',
+  'ペペ': 'https://monsterhunterwiki.org/images/f/fe/MHOutlanders-Paolumu_Key_Art_001.webp',
+  'ルカ': 'https://monsterhunterwiki.org/images/b/bf/MHOutlanders-Tobi-Kadachi_Key_Art_001.webp',
+  'スティリア': 'https://monsterhunterwiki.org/images/7/70/MHOutlanders-Legiana_Key_Art_001.webp',
+  'マドレ': 'https://monsterhunterwiki.org/images/8/8b/MHOutlanders-Anjanath_Key_Art_001.webp',
+  'フィーヤ': 'https://monsterhunterwiki.org/images/b/be/MHOutlanders-Radiant_Rathalos_Key_Art_001.webp',
+  'ヘイズ': 'https://monsterhunterwiki.org/images/8/8b/MHOutlanders-Anjanath_Key_Art_001.webp',
+}
+
 // キャラクター情報。確認できたものだけを載せる（出典: new-characters-data.md・haze-data.md）。
 // 武器種は載っていないキャラクターでも、最強装備セットの attribute から取れる。
 const characterInfo: Record<string, { weaponType?: string; element?: string; rarity?: string; role?: string }> = {
@@ -6082,7 +6103,7 @@ function App() {
         <p className="catalog-note">スキルレベルは生産時の表記で計算しています。強化でレベルが上がるスキルもあります。</p>
       </section>)}
       {page === 'character' && (<section className="panel catalog-panel" id="character">
-        {(() => { const bgImages = (characterFullBodyImages[characterPage] ?? []).length > 0 ? characterFullBodyImages[characterPage] : (characterImages[characterPage] ?? []); if (bgImages.length === 0) return null; return (<div className="character-page-background" aria-hidden="true">{bgImages.map((src, index) => (<img key={index} className="character-page-background-image" src={src} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}</div>) })()}
+        {(() => { const bgImages = characterKeyArt[characterPage] ? [characterKeyArt[characterPage]] : ((characterFullBodyImages[characterPage] ?? []).length > 0 ? characterFullBodyImages[characterPage] : (characterImages[characterPage] ?? [])); if (bgImages.length === 0) return null; return (<div className="character-page-background" aria-hidden="true">{bgImages.map((src, index) => (<img key={index} className="character-page-background-image" src={src} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}</div>) })()}
         <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage === '主人公' && bestSetWeaponTypeFilter !== 'すべて' ? `主人公・${bestSetWeaponTypeFilter}` : characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
         <p><button type="button" className="link-button" onClick={() => goToPage('best-equipment')}>← 最強装備に戻る</button></p>
         {(characterFullBodyImages[characterPage] ?? []).length > 0 ? (
