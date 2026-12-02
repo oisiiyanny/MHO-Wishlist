@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -3250,6 +3250,7 @@ function App() {
   const [materialQuery, setMaterialQuery] = useState('')
   const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('in-progress')
   const [equipmentViewMode, setEquipmentViewMode] = useState<'all' | 'by-character'>('by-character')
+  const [selectedCharacterForMaterials, setSelectedCharacterForMaterials] = useState<string | null>(null)
   const [equipmentKindFilter, setEquipmentKindFilter] = useState<'all' | 'weapon' | 'armor'>('all')
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
@@ -5590,7 +5591,33 @@ function App() {
           <div className="filter-buttons"><button className={equipmentKindFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentKindFilter === 'weapon' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('weapon')}>武器（{equipment.filter((item) => isWeaponEquipment(item)).length}件）</button><button className={equipmentKindFilter === 'armor' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('armor')}>防具（{equipment.filter((item) => !isWeaponEquipment(item)).length}件）</button></div>
           <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成（{equipment.filter((item) => item.progress < 100).length}件）</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成（{equipment.filter((item) => item.progress === 100).length}件）</button><button className={equipmentFilter === 'craftable' ? 'selected' : ''} onClick={() => setEquipmentFilter('craftable')}>作成可能（{equipment.filter((item) => canCraftEquipment(item.id)).length}件）</button><button className={equipmentFilter === 'pinned' ? 'selected' : ''} onClick={() => setEquipmentFilter('pinned')}>ピン留め中（{equipment.filter((item) => pinnedEquipmentIds.includes(item.id)).length}件）</button><label>並び替え <select aria-label="装備一覧の並び替え" value={equipmentSort} onChange={(event) => setEquipmentSort(event.target.value as 'none' | 'progressAsc' | 'progressDesc' | 'easiest')}><option value="none">並び替えなし</option><option value="progressAsc">進捗が低い順</option><option value="progressDesc">進捗が高い順</option><option value="easiest">作りやすい順</option></select></label></div>
           <div className="filter-buttons"><button className={equipmentViewMode === 'all' ? 'selected' : ''} onClick={() => setEquipmentViewMode('all')}>すべて表示</button><button className={equipmentViewMode === 'by-character' ? 'selected' : ''} onClick={() => setEquipmentViewMode('by-character')}>キャラ別</button></div>
-          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。</p>
+          {equipmentCharacterSections.some((section) => section.character !== '') && (
+            <div className="character-material-row">
+              {equipmentCharacterSections.filter((section) => section.character !== '').flatMap((section) => (characterImages[section.character] ?? []).map((src, index) => (
+                <button key={`${section.character}-${index}`} type="button" className={`wishlist-character-icon-button${selectedCharacterForMaterials === section.character ? ' character-material-selected' : ''}`} title={`${section.character}の足りない素材を見る`} aria-label={`${section.character}の足りない素材を見る`} onClick={() => setSelectedCharacterForMaterials(selectedCharacterForMaterials === section.character ? null : section.character)}>
+                  <img className="wishlist-character-icon" src={src} alt={section.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : section.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                </button>
+              )))}
+            </div>
+          )}
+          {selectedCharacterForMaterials !== null && (() => {
+            const missing = characterMissingMaterials(visibleEquipment, materials, selectedCharacterForMaterials)
+            return (
+              <div className="character-material-panel">
+                <h4>{selectedCharacterForMaterials}の足りない素材</h4>
+                {missing.length === 0 ? (
+                  <p>足りない素材はありません。</p>
+                ) : (
+                  <ul className="character-material-list">
+                    {missing.map((entry) => (
+                      <li key={entry.name}><span>{entry.name}</span><span>必要 {entry.required} ・ 所持 {entry.owned} ・ 不足 {entry.missing}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )
+          })()}
+          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。上のキャラのアイコンを押すと、そのキャラの足りない素材の合計が見れます。</p>
           <div className="equipment-list">
             {equipmentViewMode === 'all' ? (
               <>{visibleEquipment.map((item) => renderEquipmentRow(item))}</>

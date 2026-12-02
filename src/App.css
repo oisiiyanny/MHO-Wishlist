@@ -773,3 +773,12 @@
 .equipment-character-section h4 { color: #f2ebdc; font-size: 15px; margin: 0 0 4px; }
 .equipment-character-section h4 span { color: #8e8474; font-size: 11px; font-weight: 400; }
 .equipment-character-section-icon { width: 28px; height: 34px; object-fit: cover; border-radius: 6px; background: #241f18; border: 1px solid #B8862E; vertical-align: middle; margin-right: 6px; }
+.character-material-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.character-material-selected .wishlist-character-icon { border: 2px solid #F6CE6B; box-shadow: 0 0 0 1px #B8862E; }
+.character-material-panel { margin-top: 10px; padding: 12px; background: #252119; border: 1px solid #423827; border-radius: 6px; }
+.character-material-panel h4 { color: #f2ebdc; font-size: 14px; margin: 0 0 6px; }
+.character-material-panel p { color: #8e8474; font-size: 12px; margin: 0; }
+.character-material-list { list-style: none; margin: 0; padding: 0; }
+.character-material-list li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid #2e3a2f; font-size: 13px; color: #e9e1d2; }
+.character-material-list li:first-child { border-top: 0; }
+.character-material-list li span:last-child { color: #8e8474; white-space: nowrap; font-size: 12px; }

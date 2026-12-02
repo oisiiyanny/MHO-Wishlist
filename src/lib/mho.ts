@@ -206,3 +206,19 @@ export function setMissingMaterials(set: EquipmentSet, equipment: Equipment[], m
     return { name: material?.name ?? '削除された素材', required, owned: material?.owned ?? 0, missing: Math.max(required - (material?.owned ?? 0), 0) }
   }).filter((entry) => entry.missing > 0)
 }
+
+// そのキャラの装備（最強装備セット経由で追加されたもの）のうち、
+// そのキャラの分がまだ未作成のものについて、生産時の必要素材を1個分ずつ合計し、
+// 所持数を引いた不足分だけを返す（不足が多い順）。
+// 強化素材は含めない（各カードの強化セクションで見れるため）。
+// 手入力の装備（bestSetCharacters がないもの）は対象外。
+export function characterMissingMaterials(equipment: Equipment[], materials: Material[], character: string): MissingMaterial[] {
+  const totals = new Map<string, number>()
+  equipment.filter((item) => bestSetCharactersOf(item).includes(character) && !isCraftedFor(item, character)).forEach((item) => {
+    item.requirements.forEach((requirement) => totals.set(requirement.materialId, (totals.get(requirement.materialId) ?? 0) + requirement.required))
+  })
+  return [...totals.entries()].map(([materialId, required]) => {
+    const material = materials.find((m) => m.id === materialId)
+    return { name: material?.name ?? '削除された素材', required, owned: material?.owned ?? 0, missing: Math.max(required - (material?.owned ?? 0), 0) }
+  }).filter((entry) => entry.missing > 0).sort((a, b) => b.missing - a.missing)
+}

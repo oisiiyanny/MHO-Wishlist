@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material } from './mho'
 
 const materials: Material[] = [
@@ -467,5 +467,52 @@ describe('applyCancelCraft（キャラを指定して取り消し）', () => {
     expect(cancelled?.craftedCharacters).toEqual([])
     expect(cancelled?.craftedCount).toBe(1)
     expect(unrecordedCraftedCountOf(cancelled as Equipment)).toBe(1)
+  })
+})
+
+describe('characterMissingMaterials（キャラの足りない素材）', () => {
+  const midoriEq1 = makeEquipment({ id: 'eq-m1', name: 'ミドリの装備1', bestSetCharacters: ['ミドリ'], requirements: [{ materialId: 'mat-scale', required: 20 }] })
+  const midoriEq2 = makeEquipment({ id: 'eq-m2', name: 'ミドリの装備2', bestSetCharacters: ['ミドリ'], requirements: [{ materialId: 'mat-scale', required: 5 }, { materialId: 'mat-ore', required: 10 }] })
+  const midoriEq3 = makeEquipment({ id: 'eq-m3', name: 'ミドリの装備3', bestSetCharacters: ['ミドリ'], requirements: [{ materialId: 'mat-ore', required: 20 }] })
+  const midoriCrafted = makeEquipment({ id: 'eq-mc', name: 'ミドリの作成済み装備', progress: 100, craftedCount: 1, bestSetCharacters: ['ミドリ'], craftedCharacters: ['ミドリ'], requirements: [{ materialId: 'mat-scale', required: 100 }] })
+  const enshouEq = makeEquipment({ id: 'eq-e1', name: 'エンショウの装備', bestSetCharacters: ['エンショウ'], requirements: [{ materialId: 'mat-scale', required: 100 }] })
+  const handEq = makeEquipment({ id: 'eq-h1', name: '手入力の装備', requirements: [{ materialId: 'mat-scale', required: 100 }] })
+  const allEquipment = [midoriEq1, midoriEq2, midoriEq3, midoriCrafted, enshouEq, handEq]
+
+  it('未作成の装備だけが対象になり、同じ素材は合計されて不足が多い順に並ぶ', () => {
+    // 鱗：20 + 5 = 25、所持12 → 不足13。鉱石：10 + 20 = 30、所持15 → 不足15。
+    const result = characterMissingMaterials(allEquipment, materials, 'ミドリ')
+    expect(result).toEqual([
+      { name: '獄炎石', required: 30, owned: 15, missing: 15 },
+      { name: '竜の上鱗', required: 25, owned: 12, missing: 13 },
+    ])
+  })
+
+  it('作成済みのキャラ分は除外される', () => {
+    // ミドリの作成済み装備（鱗100個分）が入っていても、鱗の必要数は25のまま。
+    const result = characterMissingMaterials(allEquipment, materials, 'ミドリ')
+    expect(result.find((entry) => entry.name === '竜の上鱗')?.required).toBe(25)
+  })
+
+  it('ほかのキャラの装備と手入力の装備は対象外', () => {
+    const result = characterMissingMaterials(allEquipment, materials, 'ミドリ')
+    expect(result.find((entry) => entry.name === '竜の上鱗')?.required).toBe(25)
+    expect(characterMissingMaterials([enshouEq, handEq], materials, 'ミドリ')).toEqual([])
+  })
+
+  it('所持数が足りている素材は出ない（不足0は出ない）', () => {
+    const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 30 } : m))
+    const result = characterMissingMaterials([midoriEq1, midoriEq2], enough, 'ミドリ')
+    expect(result).toEqual([])
+  })
+
+  it('足りない素材が1つもなければ空配列を返す', () => {
+    const rich = materials.map((m) => ({ ...m, owned: 100 }))
+    expect(characterMissingMaterials(allEquipment, rich, 'ミドリ')).toEqual([])
+  })
+
+  it('削除された素材は「削除された素材」として所持0で数える', () => {
+    const deleted = makeEquipment({ id: 'eq-d1', name: '削除素材の装備', bestSetCharacters: ['ミドリ'], requirements: [{ materialId: 'deleted', required: 3 }] })
+    expect(characterMissingMaterials([deleted], materials, 'ミドリ')).toEqual([{ name: '削除された素材', required: 3, owned: 0, missing: 3 }])
   })
 })
