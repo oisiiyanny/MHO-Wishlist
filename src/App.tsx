@@ -6103,7 +6103,6 @@ function App() {
         <p className="catalog-note">スキルレベルは生産時の表記で計算しています。強化でレベルが上がるスキルもあります。</p>
       </section>)}
       {page === 'character' && (<section className="panel catalog-panel" id="character">
-        {(() => { const leftSrc = (characterFullBodyImages[characterPage] ?? [])[0] ?? (characterImages[characterPage] ?? [])[0]; const rightSrc = characterKeyArt[characterPage]; if (!leftSrc && !rightSrc) return null; return (<div className="character-page-background" aria-hidden="true">{leftSrc && (<img className="character-page-background-image character-page-background-image-left" src={leftSrc} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />)}{rightSrc && (<img className="character-page-background-image" src={rightSrc} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />)}</div>) })()}
         <div className="panel-heading"><div><p className="eyebrow">CHARACTER</p><h3>{characterPage === '主人公' && bestSetWeaponTypeFilter !== 'すべて' ? `主人公・${bestSetWeaponTypeFilter}` : characterPage}</h3></div><span className="catalog-count">{bestSetCharacterCount(characterPage)} セット</span></div>
         <p><button type="button" className="link-button" onClick={() => goToPage('best-equipment')}>← 最強装備に戻る</button></p>
         {(characterFullBodyImages[characterPage] ?? []).length > 0 ? (
@@ -6111,12 +6110,18 @@ function App() {
             {(characterFullBodyImages[characterPage] ?? []).map((src, index) => (
               <img key={index} className="character-fullbody-image" src={src} alt={characterPage === '主人公' ? (index === 0 ? '主人公（男性）の全体画像' : '主人公（女性）の全体画像') : `${characterPage}の全体画像`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
             ))}
+            {characterKeyArt[characterPage] && (
+              <img className="character-keyart-image" src={characterKeyArt[characterPage]} alt={`${characterPage}のコアモンスターのキーアート`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            )}
           </div>
         ) : (
           <div className="character-fullbody-images">
             {(characterImages[characterPage] ?? []).map((src, index) => (
               <img key={index} className="character-image" src={src} alt={characterPage === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : characterPage} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
             ))}
+            {characterKeyArt[characterPage] && (
+              <img className="character-keyart-image" src={characterKeyArt[characterPage]} alt={`${characterPage}のコアモンスターのキーアート`} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            )}
           </div>
         )}
         {characterPageInfo.length > 0 && (
@@ -6126,7 +6131,7 @@ function App() {
             ))}
           </div>
         )}
-        <p className="catalog-note">全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）を使っています。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
+        <p className="catalog-note">左側の全体画像は Monster Hunter Wiki の Render（Image Gallery の Renders）、右側のキーアートは同じく Image Gallery の Key Art を使っています（キーアートがないキャラは全体画像だけ表示します）。主人公は男女2枚の画像を表示します。表示されない画像はリンク切れのため、そのまま文字だけで表示されます。</p>
         {renderCharacterEsou(characterPage)}
         {characterPage === '主人公' && renderProtagonistWeaponTypeFilter()}
         {bestSetBuilds.length > 1 && (
