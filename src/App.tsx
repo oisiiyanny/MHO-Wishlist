@@ -151,21 +151,21 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の皮Ⅳ', required: 3 }] },
   ] },
   // --- ボルボロス装備 ---
-  { id: 'catalog-barroth-helm', name: 'バロスヘルムⅠ', type: '防具・頭', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
-    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
-    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
-    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
-    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
-    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの甲殻Ⅲ', required: 3 }, { name: 'ボルボロスの頭皮Ⅲ', required: 3 }, { name: 'ボルボロスの爪Ⅲ', required: 3 }] },
-    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの頭皮Ⅳ', required: 3 }, { name: 'ボルボロスの爪Ⅳ', required: 3 }] },
+  { id: 'catalog-barroth-helm', name: 'バロスヘルムⅠ', type: '防具・頭', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの甲殻Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }, { name: 'ボルボロスの爪Ⅲ', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }, { name: 'ボルボロスの爪Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-barroth-mail', name: 'バロスメイルⅠ', type: '防具・胴', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }], upgrades: [
-    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
-    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
-    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }] },
-    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }] },
-    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭皮Ⅲ', required: 3 }] },
-    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭皮Ⅳ', required: 3 }] },
+  { id: 'catalog-barroth-mail', name: 'バロスメイルⅠ', type: '防具・胴', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }] },
   ] },
   { id: 'catalog-barroth-greaves', name: 'バロスグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }] },
@@ -889,13 +889,13 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ジュラトドスの甲殻Ⅳ', required: 3 }] },
   ] },
   // --- ボルボロス装備の不足部位 ---
-  { id: 'catalog-barroth-vambrace', name: 'バロスヴァンブレイスⅠ', type: '防具・腕', skill: '気絶耐性 Lv1', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
-    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
-    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
-    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
-    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
-    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの甲殻Ⅲ', required: 3 }, { name: 'ボルボロスの頭皮Ⅲ', required: 3 }, { name: 'ボルボロスの爪Ⅲ', required: 3 }] },
-    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの頭皮Ⅳ', required: 3 }, { name: 'ボルボロスの爪Ⅳ', required: 3 }] },
+  { id: 'catalog-barroth-vambrace', name: 'バロスヴァンブレイスⅠ', type: '防具・腕', skill: '気絶耐性 Lv1', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの甲殻Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }, { name: 'ボルボロスの爪Ⅲ', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }, { name: 'ボルボロスの爪Ⅳ', required: 3 }] },
   ] },
   { id: 'catalog-barroth-coil', name: 'バロスコイルⅠ', type: '防具・腰', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }] },
@@ -1708,7 +1708,7 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-jagras-claw1', name: '賊竜の爪Ⅰ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
   { id: 'catalog-mat-jagras-hide1', name: '賊竜の皮Ⅰ', category: 'モンスター素材', source: 'ドスジャグラス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-shell', name: 'ボルボロスの甲殻Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-barroth-scalp', name: 'ボルボロスの頭皮Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp', name: 'ボルボロスの頭殻Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-claw', name: 'ボルボロスの爪Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge', name: 'ボルボロスの背甲Ⅰ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-jyura-scale', name: 'ジュラトドスの鱗Ⅰ', category: 'モンスター素材', source: 'ジュラトドス（巣穴の狩猟）' },
@@ -1737,7 +1737,7 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-anja-pelt-2', name: 'アンジャナフの毛皮Ⅱ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
   { id: 'catalog-mat-anja-fang-2', name: 'アンジャナフの牙Ⅱ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge-2', name: 'ボルボロスの背甲Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-barroth-scalp-2', name: 'ボルボロスの頭皮Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp-2', name: 'ボルボロスの頭殻Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-girros-hide-2', name: '痺賊竜の皮Ⅱ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-girros-fang-2', name: '痺賊竜の牙Ⅱ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-tobi-scale-2', name: 'トビカガチの鱗Ⅱ', category: 'モンスター素材', source: 'トビカガチ（巣穴の狩猟）' },
@@ -1855,8 +1855,8 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-barroth-claw-4', name: 'ボルボロスの爪Ⅳ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge-3', name: 'ボルボロスの背甲Ⅲ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge-4', name: 'ボルボロスの背甲Ⅳ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-barroth-scalp-3', name: 'ボルボロスの頭皮Ⅲ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-barroth-scalp-4', name: 'ボルボロスの頭皮Ⅳ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp-3', name: 'ボルボロスの頭殻Ⅲ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp-4', name: 'ボルボロスの頭殻Ⅳ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-shell-2', name: 'ボルボロスの甲殻Ⅱ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-shell-3', name: 'ボルボロスの甲殻Ⅲ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-shell-4', name: 'ボルボロスの甲殻Ⅳ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
@@ -2089,8 +2089,8 @@ const catalogMaterials: CatalogMaterialInfo[] = [
   { id: 'catalog-mat-anjanath-fang-6', name: 'アンジャナフの牙Ⅵ', category: 'モンスター素材', source: 'アンジャナフ（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge-5', name: 'ボルボロスの背甲Ⅴ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-barroth-ridge-6', name: 'ボルボロスの背甲Ⅵ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-barroth-scalp-5', name: 'ボルボロスの頭皮Ⅴ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
-  { id: 'catalog-mat-barroth-scalp-6', name: 'ボルボロスの頭皮Ⅵ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp-5', name: 'ボルボロスの頭殻Ⅴ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
+  { id: 'catalog-mat-barroth-scalp-6', name: 'ボルボロスの頭殻Ⅵ', category: 'モンスター素材', source: 'ボルボロス（巣穴の狩猟）' },
   { id: 'catalog-mat-great-girros-hide-5', name: '痺賊竜の皮Ⅴ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-great-girros-hide-6', name: '痺賊竜の皮Ⅵ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
   { id: 'catalog-mat-great-girros-fang-5', name: '痺賊竜の牙Ⅴ', category: 'モンスター素材', source: 'ドスギルオス（巣穴の狩猟）' },
@@ -2335,8 +2335,8 @@ const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-anjanath', name: 'アンジャナフ', species: '獣竜種', weakness: '水', field: '巨木の原野・熱砂の平原・瑰麗岩礁', radiant: true, materials: ['アンジャナフの鱗Ⅰ', 'アンジャナフの牙Ⅰ', 'アンジャナフの鼻骨Ⅰ', 'アンジャナフの逆鱗Ⅰ', 'アンジャナフの毛皮Ⅰ', 'アンジャナフの尻尾Ⅰ'], radiantMaterials: ['融光種蛮顎竜の鱗Ⅱ', '融光種蛮顎竜の毛皮Ⅱ', '融光種蛮顎竜の鼻骨Ⅱ', '融光種蛮顎竜の牙Ⅱ', '融光種蛮顎竜の尻尾Ⅱ', '融光種蛮顎竜の逆鱗Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/b/ba/MHOutlanders-Anjanath_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/4/4a/MHOutlanders-Radiant_Anjanath_Icon.png' },
   { id: 'catalog-mon-odogaron', name: 'オドガロン', species: '牙竜種', weakness: '氷', field: '朽ち果ての淵・瑰麗岩礁', radiant: true, materials: ['オドガロンの鱗Ⅲ', 'オドガロンの腱Ⅲ', 'オドガロンの爪Ⅲ', 'オドガロンの牙Ⅲ', 'オドガロンの尻尾Ⅲ', 'オドガロンの逆鱗Ⅲ'], radiantMaterials: ['融光種惨爪竜の鱗Ⅳ', '融光種惨爪竜の爪Ⅳ', '融光種惨爪竜の硬筋Ⅳ', '融光種惨爪竜の牙Ⅳ', '融光種惨爪竜の逆鱗Ⅳ', '融光種惨爪竜の尻尾Ⅳ'], note: '', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Odogaron_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5b/MHOutlanders-Radiant_Odogaron_Icon.png' },
   { id: 'catalog-mon-kushala', name: 'クシャルダオラ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: [], note: '古龍種', image: 'https://monsterhunterwiki.org/images/c/c0/MHOutlanders-Kushala_Daora_Icon.png' },
-  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ'], radiantMaterials: ['融光種掻鳥の鱗Ⅱ', '融光種掻鳥の皮Ⅱ', '融光種掻鳥のクチバシⅡ', '融光種掻鳥の飾り羽Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Kulu-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d8/MHOutlanders-Radiant_Kulu-Ya-Ku_Icon.png' },
-  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ'], radiantMaterials: ['融光種泥魚竜の鱗Ⅱ', '融光種泥魚竜の甲殻Ⅱ', '融光種泥魚竜のヒレⅡ', '融光種泥魚竜の牙Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/0/0a/MHOutlanders-Jyuratodus_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/a/ac/MHOutlanders-Radiant_Jyuratodus_Icon.png' },
+  { id: 'catalog-mon-kulu', name: 'クルルヤック', species: '鳥竜種', weakness: '水', field: '巨木の原野・熱砂の平原', radiant: true, materials: ['クルルヤックの鱗Ⅰ', 'クルルヤックの嘴Ⅰ', 'クルルヤックの皮Ⅰ', 'クルルヤックの羽Ⅰ'], radiantMaterials: ['融光種掻鳥の鱗Ⅱ', '融光種掻鳥の皮Ⅱ', '融光種掻鳥のクチバシⅡ', '融光種掻鳥の飾り羽Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/4/48/MHOutlanders-Kulu-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d8/MHOutlanders-Radiant_Kulu-Ya-Ku_Icon.png' },
+  { id: 'catalog-mon-jyuratodus', name: 'ジュラトドス', species: '魚竜種', weakness: '雷', field: '熱砂の平原', radiant: true, materials: ['ジュラトドスの鱗Ⅰ', 'ジュラトドスの牙Ⅰ', 'ジュラトドスのヒレⅠ', 'ジュラトドスの甲殻Ⅰ'], radiantMaterials: ['融光種泥魚竜の鱗Ⅱ', '融光種泥魚竜の甲殻Ⅱ', '融光種泥魚竜のヒレⅡ', '融光種泥魚竜の牙Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/0/0a/MHOutlanders-Jyuratodus_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/a/ac/MHOutlanders-Radiant_Jyuratodus_Icon.png' },
   { id: 'catalog-mon-diablos', name: 'ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['角竜の甲殻Ⅲ', '角竜の背甲Ⅲ', '角竜の牙Ⅲ', '角竜の骨髄Ⅲ', '角竜の尾甲Ⅲ', 'ねじれた角Ⅲ'], radiantMaterials: ['融光種角竜の甲殻Ⅴ', '融光種角竜の背甲Ⅴ', '融光種角竜の牙Ⅴ', '融光種角竜の骨髄Ⅴ', '融光種角竜の尾甲Ⅴ', '融光種ねじれた角Ⅴ'], note: '', image: 'https://monsterhunterwiki.org/images/2/23/MHOutlanders-Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/db/MHOutlanders-Radiant_Diablos_Icon.png' },
   { id: 'catalog-mon-tobi', name: 'トビカガチ', species: '牙竜種', weakness: '水', field: '—', radiant: true, materials: ['トビカガチの鱗Ⅱ', 'トビカガチの毛皮Ⅱ', 'トビカガチの膜Ⅱ', 'トビカガチの爪Ⅱ', 'トビカガチの電極Ⅱ'], radiantMaterials: ['融光種飛雷竜の鱗Ⅲ', '融光種飛雷竜の毛皮Ⅲ', '融光種飛雷竜の皮膜Ⅲ', '融光種飛雷竜の爪Ⅲ', '融光種飛雷竜の電極針Ⅲ'], note: '', image: 'https://monsterhunterwiki.org/images/6/69/MHOutlanders-Tobi-Kadachi_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d9/MHOutlanders-Radiant_Tobi-Kadachi_Icon.png' },
   { id: 'catalog-mon-paolumu', name: 'パオウルムー', species: '飛竜種', weakness: '火', field: '—', radiant: true, materials: ['浮空竜の鱗Ⅲ', '浮空竜の毛皮Ⅲ', '浮空竜の翼膜Ⅲ', 'ゴム質の甲殻Ⅲ'], radiantMaterials: ['融光種浮空竜の鱗Ⅳ', '融光種浮空竜の毛皮Ⅳ', '融光種浮空竜の翼膜Ⅳ', '融光種ゴム質の甲殻Ⅳ'], note: '', image: 'https://monsterhunterwiki.org/images/a/ad/MHOutlanders-Paolumu_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/c/c4/MHOutlanders-Radiant_Paolumu_Icon.png' },
@@ -2344,7 +2344,7 @@ const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-rathian', name: 'リオレイア', species: '飛竜種', weakness: '龍', field: '—', radiant: true, materials: ['雌火竜の鱗Ⅲ', '雌火竜の甲殻Ⅲ', '雌火竜の翼膜Ⅲ', '雌火竜の逆鱗Ⅲ', '雌火竜の棘Ⅲ'], radiantMaterials: ['融光種雌火竜の鱗Ⅰ', '融光種雌火竜の甲殻Ⅰ', '融光種雌火竜の翼膜Ⅰ', '融光種雌火竜の棘Ⅰ', '融光種雌火竜の逆鱗Ⅰ'], note: '', image: 'https://monsterhunterwiki.org/images/f/f0/MHOutlanders-Rathian_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/1/1f/MHOutlanders-Radiant_Rathian_Icon.png' },
   { id: 'catalog-mon-legiana', name: 'レイギエナ', species: '飛竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['レイギエナの鱗Ⅲ', 'レイギエナの皮Ⅲ', 'レイギエナの爪Ⅲ', 'レイギエナの翼膜Ⅲ', 'レイギエナの尾膜Ⅲ', 'レイギエナの逆鱗Ⅲ'], radiantMaterials: ['融光種風漂竜の鱗Ⅴ', '融光種風漂竜の皮Ⅴ', '融光種風漂竜の爪Ⅴ', '融光種風漂竜の翼膜Ⅴ', '融光種風漂竜の尾膜Ⅴ', '融光種風漂竜の逆鱗Ⅴ'], note: '', image: 'https://monsterhunterwiki.org/images/f/f1/MHOutlanders-Legiana_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/c/c9/MHOutlanders-Radiant_Legiana_Icon.png' },
   { id: 'catalog-mon-ruger', name: 'ルガ・エアルダ', species: '古龍種', weakness: '火・氷', field: '—', radiant: false, materials: ['光稜龍の重光殻', '光稜龍の稜石鱗', '光稜龍の鋭尾棘', '光稜龍の冠角', '天光のたてがみ', '光稜龍の輝剛爪', '光稜龍の冠棘', '光稜龍の輝翼爪', '天光蘊融石', '光稜龍の剛晶玉'], note: '本作初のオリジナル古龍。看板モンスター', image: 'https://monsterhunterwiki.org/images/6/60/MHOutlanders-Ruger_Aidal_Icon.png' },
-  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭皮Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ'], radiantMaterials: ['融光種土砂竜の甲殻Ⅱ', '融光種土砂竜の背甲Ⅱ', '融光種土砂竜の爪Ⅱ', '融光種土砂竜の頭殻Ⅱ', '融光種土砂竜の尻尾Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/b/b0/MHOutlanders-Barroth_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5e/MHOutlanders-Radiant_Barroth_Icon.png' },
+  { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭殻Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ', 'ボルボロスの尻尾Ⅰ'], radiantMaterials: ['融光種土砂竜の甲殻Ⅱ', '融光種土砂竜の背甲Ⅱ', '融光種土砂竜の爪Ⅱ', '融光種土砂竜の頭殻Ⅱ', '融光種土砂竜の尻尾Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/b/b0/MHOutlanders-Barroth_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5e/MHOutlanders-Radiant_Barroth_Icon.png' },
   { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: ['ラドバルキンの鱗Ⅲ', 'ラドバルキンの甲殻Ⅲ', 'ラドバルキンの油殻Ⅲ', 'ラドバルキンの骨髄Ⅲ', '竜骨塊Ⅲ'], radiantMaterials: ['融光種竜骨塊Ⅴ', '融光種骨鎚竜の鱗Ⅴ', '融光種骨鎚竜の甲殻Ⅴ', '融光種骨鎚竜の黒油殻Ⅴ', '融光種骨鎚竜の骨髄Ⅴ'], note: '', image: 'https://monsterhunterwiki.org/images/e/e5/MHOutlanders-Radobaan_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/8/86/MHOutlanders-Radiant_Radobaan_Icon.png' },
   { id: 'catalog-mon-girros', name: 'ドスギルオス', species: '牙竜種', weakness: '水', field: '巨木の原野・朽ち果ての淵', radiant: true, materials: ['痺賊竜の鱗Ⅰ', '痺賊竜の牙Ⅰ', '痺賊竜の頭巾殻Ⅰ', '痺賊竜の尻尾Ⅰ'], radiantMaterials: ['融光種痺賊竜の鱗Ⅲ', '融光種痺賊竜の牙Ⅲ', '融光種痺賊竜の皮Ⅲ', '融光種痺賊竜の尻尾Ⅲ', '融光種痺賊竜の頭巾殻Ⅲ'], note: '部位破壊：頭→頭巾殻、前脚→皮、尻尾→尻尾', image: 'https://monsterhunterwiki.org/images/e/eb/MHOutlanders-Great_Girros_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/e/ec/MHOutlanders-Radiant_Great_Girros_Icon.png' },
   { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], radiantMaterials: ['融光種黒角竜の堅殻Ⅵ', '融光種黒角竜の堅甲Ⅵ', '融光種黒角竜の上ねじれた角Ⅵ', '融光種角竜の骨髄Ⅵ', '融光種角竜の牙Ⅵ', '融光種角竜の尾甲Ⅵ'], note: '', image: 'https://monsterhunterwiki.org/images/d/d1/MHOutlanders-Black_Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/2a/MHOutlanders-Radiant_Black_Diablos_Icon.png' },
@@ -2397,20 +2397,20 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R12・Ⅴ（強化）', attack: '736', element: '火 368', crit: '-3.3%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: 'アンジャナフの毛皮Ⅴ', required: 4 }, { name: 'アンジャナフの牙Ⅴ', required: 4 }] },
     { label: 'R13・Ⅴ（強化）', attack: '858', element: '火 429', crit: '-3.1%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'アンジャナフの毛皮Ⅴ', required: 4 }, { name: 'アンジャナフの牙Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '989', element: '火 495', crit: '-3.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'アンジャナフの毛皮Ⅵ', required: 4 }, { name: 'アンジャナフの牙Ⅵ', required: 4 }] },  ], upgradeNote: 'R8からはジャナフサイクロンに改名します。' },
-  { id: 'catalog-wpn-hammer', name: 'ドラグロフレームⅠ', weaponType: 'ハンマー', feature: '頭部を狙う打撃・溜め攻撃。気絶を狙う', attack: 70, element: '—', crit: '-4.8%', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }], upgrades: [
-    { label: 'R3・Ⅰ（強化）', attack: '101', element: '麻痺 51', crit: '-4.7%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
-    { label: 'R4・Ⅰ（強化）', attack: '145', element: '麻痺 73', crit: '-4.5%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭皮Ⅰ', required: 1 }] },
-    { label: 'R5・Ⅱ（強化）', attack: '200', element: '麻痺 100', crit: '-4.3%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }] },
-    { label: 'R6・Ⅱ（強化）', attack: '269', element: '麻痺 135', crit: '-4.2%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭皮Ⅱ', required: 2 }] },
+  { id: 'catalog-wpn-hammer', name: 'ドラグロフレームⅠ', weaponType: 'ハンマー', feature: '頭部を狙う打撃・溜め攻撃。気絶を狙う', attack: 70, element: '—', crit: '-4.8%', rarity: 2, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }], upgrades: [
+    { label: 'R3・Ⅰ（強化）', attack: '101', element: '麻痺 51', crit: '-4.7%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }] },
+    { label: 'R4・Ⅰ（強化）', attack: '145', element: '麻痺 73', crit: '-4.5%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }] },
+    { label: 'R5・Ⅱ（強化）', attack: '200', element: '麻痺 100', crit: '-4.3%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }] },
+    { label: 'R6・Ⅱ（強化）', attack: '269', element: '麻痺 135', crit: '-4.2%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }] },
 
-    { label: 'R7・Ⅲ（強化）', attack: '349', element: '麻痺 175', crit: '-4.0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭皮Ⅲ', required: 3 }] },
-    { label: 'R8・Ⅲ（強化）', attack: '442', element: '麻痺 221', crit: '-3.9%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭皮Ⅲ', required: 3 }] },
-    { label: 'R9・Ⅳ（強化）', attack: '548', element: '麻痺 274', crit: '-3.8%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭皮Ⅳ', required: 3 }] },
-    { label: 'R10・Ⅳ（強化）', attack: '666', element: '麻痺 333', crit: '-3.6%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭皮Ⅳ', required: 3 }] },
-    { label: 'R11・Ⅴ（強化）', attack: '796', element: '麻痺 398', crit: '-3.5%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ボルボロスの背甲Ⅴ', required: 4 }, { name: 'ボルボロスの頭皮Ⅴ', required: 4 }] },
-    { label: 'R12・Ⅴ（強化）', attack: '939', element: '麻痺 470', crit: '-3.3%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: 'ボルボロスの背甲Ⅴ', required: 4 }, { name: 'ボルボロスの頭皮Ⅴ', required: 4 }] },
-    { label: 'R13・Ⅵ（強化）', attack: '1094', element: '麻痺 547', crit: '-3.1%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ボルボロスの背甲Ⅵ', required: 4 }, { name: 'ボルボロスの頭皮Ⅵ', required: 4 }] },
-    { label: 'R14・Ⅵ（強化）', attack: '1262', element: '麻痺 631', crit: '-3.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ボルボロスの背甲Ⅵ', required: 4 }, { name: 'ボルボロスの頭皮Ⅵ', required: 4 }] },  ], upgradeNote: 'R7からはボルボブレイカーに改名します。' },
+    { label: 'R7・Ⅲ（強化）', attack: '349', element: '麻痺 175', crit: '-4.0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }] },
+    { label: 'R8・Ⅲ（強化）', attack: '442', element: '麻痺 221', crit: '-3.9%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }] },
+    { label: 'R9・Ⅳ（強化）', attack: '548', element: '麻痺 274', crit: '-3.8%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }] },
+    { label: 'R10・Ⅳ（強化）', attack: '666', element: '麻痺 333', crit: '-3.6%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }] },
+    { label: 'R11・Ⅴ（強化）', attack: '796', element: '麻痺 398', crit: '-3.5%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ボルボロスの背甲Ⅴ', required: 4 }, { name: 'ボルボロスの頭殻Ⅴ', required: 4 }] },
+    { label: 'R12・Ⅴ（強化）', attack: '939', element: '麻痺 470', crit: '-3.3%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: 'ボルボロスの背甲Ⅴ', required: 4 }, { name: 'ボルボロスの頭殻Ⅴ', required: 4 }] },
+    { label: 'R13・Ⅵ（強化）', attack: '1094', element: '麻痺 547', crit: '-3.1%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ボルボロスの背甲Ⅵ', required: 4 }, { name: 'ボルボロスの頭殻Ⅵ', required: 4 }] },
+    { label: 'R14・Ⅵ（強化）', attack: '1262', element: '麻痺 631', crit: '-3.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'ボルボロスの背甲Ⅵ', required: 4 }, { name: 'ボルボロスの頭殻Ⅵ', required: 4 }] },  ], upgradeNote: 'R7からはボルボブレイカーに改名します。' },
   { id: 'catalog-wpn-lance', name: 'アイアンランスⅠ', weaponType: 'ランス', feature: '高いガード性能で攻撃を受けながら反撃', attack: 52, element: '—', crit: '0%', rarity: 1, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
     { label: 'R2・Ⅰ（強化）', attack: '69', element: '麻痺 35', crit: '0%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
     { label: 'R3・Ⅰ（強化）', attack: '99', element: '麻痺 50', crit: '0%', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
@@ -3104,7 +3104,20 @@ const equipmentNeededCount = (item: Equipment): number => neededCountOf(item)
 // 何回呼んでも同じ結果になる。手入力の進捗（作成ボタンを使わず100%にした
 // もの）は、作成前の進捗が残っているものだけ進捗を戻す。
 function migrateCopyCounts(storedEquipment: Equipment[], storedMaterials: Material[]): { equipment: Equipment[]; materials: Material[] } {
-  const nextMaterials = [...storedMaterials]
+  let nextMaterials = [...storedMaterials]
+  // 素材名の改名（2026-12-02）：「ボルボロスの頭皮」→「ボルボロスの頭殻」。
+  // gamewith.jp・game8.jp・gamerch の3出典が頭殻で一致し、融光種側も頭殻のため。
+  // 保存済みの素材名も読み込み時に改名する（すでに頭殻のものがあれば合算する）。
+  {
+    const renamed = new Map<string, Material>()
+    nextMaterials.forEach((material) => {
+      const name = material.name.startsWith('ボルボロスの頭皮') ? material.name.replace('ボルボロスの頭皮', 'ボルボロスの頭殻') : material.name
+      const existing = renamed.get(name)
+      if (existing) renamed.set(name, { ...existing, owned: existing.owned + material.owned, required: existing.required + material.required })
+      else renamed.set(name, { ...material, name })
+    })
+    nextMaterials = [...renamed.values()]
+  }
   const addRequired = (materialName: string, amount: number) => {
     if (amount <= 0) return
     const index = nextMaterials.findIndex((material) => material.name === materialName)
@@ -3504,25 +3517,31 @@ function App() {
     )
   }
   const monsterHasEquipmentCount = catalogMonsters.filter((item) => monsterHasEquipment(item.name)).length
-  const nextHuntMonsters = catalogMonsters.map((monster) => {
-    const matched = new Map<string, Material>()
-    monster.materials.forEach((dropName) => {
-      materials.forEach((material) => {
-        if (material.name.startsWith(dropName)) matched.set(material.id, material)
+  // ホームの「次に狩るべきモンスター」。通常種と融光種は狩る相手も落とす素材も
+  // 別物のため、1体につき通常種の行と融光種の行を分けて出す（合算しない）。
+  const nextHuntMonsters = catalogMonsters.flatMap((monster) => {
+    const forms = [{ isRadiant: false, dropNames: monster.materials }]
+    if (monster.radiantMaterials) forms.push({ isRadiant: true, dropNames: monster.radiantMaterials })
+    return forms.map(({ isRadiant, dropNames }) => {
+      const matched = new Map<string, Material>()
+      dropNames.forEach((dropName) => {
+        materials.forEach((material) => {
+          if (material.name.startsWith(dropName)) matched.set(material.id, material)
+        })
       })
+      let missingTotal = 0
+      let missingKinds = 0
+      const topMaterials: string[] = []
+      matched.forEach((material) => {
+        const missing = Math.max(material.required - material.owned, 0)
+        if (missing > 0) {
+          missingTotal += missing
+          missingKinds += 1
+          if (topMaterials.length < 3) topMaterials.push(`${material.name} あと${missing}個`)
+        }
+      })
+      return { monster, isRadiant, missingTotal, missingKinds, topMaterials }
     })
-    let missingTotal = 0
-    let missingKinds = 0
-    const topMaterials: string[] = []
-    matched.forEach((material) => {
-      const missing = Math.max(material.required - material.owned, 0)
-      if (missing > 0) {
-        missingTotal += missing
-        missingKinds += 1
-        if (topMaterials.length < 3) topMaterials.push(`${material.name} あと${missing}個`)
-      }
-    })
-    return { monster, missingTotal, missingKinds, topMaterials }
   }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
   // モンスターの落とす素材のリスト。通常種の欄は materials、融光種の欄は
   // radiantMaterials（未設定の場合は materials）を使う。
@@ -3658,7 +3677,7 @@ function App() {
     if (setSkill.includes('浮空竜の気迫')) return '（2部位以上：体力回復 Lv1）'
     if (setSkill.includes('浮空竜の気流')) return '（2部位以上：高圧ガード Lv1）'
     if (setSkill.includes('火竜の弱点撃破')) return '（3部位以上：弱点攻撃 +1）'
-    if (setSkill.includes('火竜の烈心')) return '（3部位以上）'
+    if (setSkill.includes('火竜の烈心')) return '（3部位以上：会心撃【属性】 +1）'
     return ''
   }
   const renderBestSet = (set: CatalogBestSet) => {
@@ -5121,10 +5140,10 @@ function App() {
           <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター（不足が多い順・上位5体）</h3></div></div>
           <p className="catalog-note">不足している素材を多く落とすモンスターです。討伐して素材を集めましょう。</p>
           <div className="hunt-list">
-            {nextHuntMonsters.map(({ monster, missingTotal, missingKinds, topMaterials }) => (
-              <article className="hunt-row" key={monster.id} onClick={() => jumpToMonster(monster.name)} role="button" tabIndex={0}>
-                <div><strong>{monster.name}</strong><small>{topMaterials.join('、')}</small>{(huntCounts[monster.id] ?? 0) > 0 && <small>討伐 {huntCounts[monster.id]}回</small>}</div>
-                <span className="hunt-total">不足 {missingTotal} 個（{missingKinds}種類）</span><button type="button" className="link-button" onClick={(event) => { event.stopPropagation(); requestHunt(monster.id) }}>討伐する</button>
+            {nextHuntMonsters.map(({ monster, isRadiant, missingTotal, missingKinds, topMaterials }) => (
+              <article className="hunt-row" key={`${monster.id}-${isRadiant ? 'radiant' : 'normal'}`} onClick={() => jumpToMonster(isRadiant ? `融光種${monster.name}` : monster.name)} role="button" tabIndex={0}>
+                <div><strong>{isRadiant ? `融光種${monster.name}` : monster.name}</strong><small>{topMaterials.join('、')}</small>{(huntCounts[monster.id] ?? 0) > 0 && <small>討伐 {huntCounts[monster.id]}回</small>}</div>
+                <span className="hunt-total">不足 {missingTotal} 個（{missingKinds}種類）</span><button type="button" className="link-button" onClick={(event) => { event.stopPropagation(); requestHunt(monster.id, isRadiant) }}>討伐する</button>
               </article>
             ))}
           </div>
