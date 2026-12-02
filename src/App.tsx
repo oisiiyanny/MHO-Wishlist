@@ -3249,7 +3249,7 @@ function App() {
   const [equipmentQuery, setEquipmentQuery] = useState('')
   const [materialQuery, setMaterialQuery] = useState('')
   const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('in-progress')
-  const [equipmentViewMode, setEquipmentViewMode] = useState<'all' | 'by-character'>('all')
+  const [equipmentViewMode, setEquipmentViewMode] = useState<'all' | 'by-character'>('by-character')
   const [equipmentKindFilter, setEquipmentKindFilter] = useState<'all' | 'weapon' | 'armor'>('all')
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
@@ -5597,7 +5597,7 @@ function App() {
               <>
                 {equipmentCharacterSections.map((section) => (
                   <section key={section.character === '' ? 'others' : section.character} id={section.character === '' ? undefined : `equipment-character-${section.character}`} className="equipment-character-section">
-                    <h4>{section.character === '' ? 'その他（キャラなし）' : section.character}<span>（{section.items.length}件）</span></h4>
+                    <h4>{section.character !== '' && (characterImages[section.character] ?? []).map((src, index) => (<img key={index} className="equipment-character-section-icon" src={src} alt={section.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : section.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}{section.character === '' ? 'その他（キャラなし）' : section.character}<span>（{section.items.length}件）</span></h4>
                     {section.items.map((item) => renderEquipmentRow(item, section.character === '' ? undefined : section.character))}
                   </section>
                 ))}
