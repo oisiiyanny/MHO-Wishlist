@@ -3,7 +3,7 @@
 // ここでは画面の状態（useState）を触らない。データを受け取り、新しいデータを返すだけ。
 
 export type Requirement = { materialId: string; required: number }
-export type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number; bestSetCharacters?: string[]; craftedCount?: number; copiesRegistered?: number; upgradedTo?: number }
+export type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number; bestSetCharacters?: string[]; craftedCount?: number; copiesRegistered?: number; upgradedTo?: number; craftedCharacters?: string[] }
 export type Material = { id: string; name: string; owned: number; required: number }
 export type EquipmentSet = { id: string; name: string; equipmentIds: string[] }
 
@@ -43,6 +43,30 @@ export function neededCountOf(equip: Equipment): number {
   return Math.max(new Set(bestSetCharactersOf(equip)).size, 1)
 }
 
+// 作成済みの個数のうち、誰の分か記録されているキャラ一覧。
+// 項目がない古いデータや、壊れた値（配列以外）の場合は空配列を返す（全個数が未記録扱い）。
+// 重複は除く。推測でキャラを割り当てることはしない。
+export function craftedCharactersOf(equip: Equipment): string[] {
+  if (!Array.isArray(equip.craftedCharacters)) return []
+  return [...new Set(equip.craftedCharacters.filter((character): character is string => typeof character === 'string'))]
+}
+
+// 作成済みだが誰の分か記録されていない個数。古いデータは全個数が未記録。
+export function unrecordedCraftedCountOf(equip: Equipment): number {
+  return Math.max(craftedCountOf(equip) - craftedCharactersOf(equip).length, 0)
+}
+
+// そのキャラの分が作成済みかどうか。
+export function isCraftedFor(equip: Equipment, character: string): boolean {
+  return craftedCharactersOf(equip).includes(character)
+}
+
+// まだ作成していないキャラ（使うキャラのうち、記録にない人）。
+export function uncraftedCharactersOf(equip: Equipment): string[] {
+  const crafted = craftedCharactersOf(equip)
+  return bestSetCharactersOf(equip).filter((character) => !crafted.includes(character))
+}
+
 export function canCraft(equip: Equipment, materials: Material[], neededCount = 1): boolean {
   if (craftedCountOf(equip) >= Math.max(neededCount, 1)) return false
   if (equip.requirements.length === 0) return false
@@ -67,7 +91,7 @@ export function canCancel(equip: Equipment, materials: Material[]): boolean {
 // 作成を1個分だけ実行する。1個分の素材を消費し、作成済み個数を1増やす。
 // 進捗は「作成済み個数 / 必要数」で決まり、必要数に達したときだけ100%になる。
 // 作成できない場合は null を返す。元の配列は変更しない。
-export function applyCraft(equipment: Equipment[], materials: Material[], equipmentId: string, neededCount = 1): { equipment: Equipment[]; materials: Material[] } | null {
+export function applyCraft(equipment: Equipment[], materials: Material[], equipmentId: string, neededCount = 1, character?: string): { equipment: Equipment[]; materials: Material[] } | null {
   const equip = equipment.find((e) => e.id === equipmentId)
   if (!equip || !canCraft(equip, materials, neededCount)) return null
   const nextMaterials = materials.map((mat) => {
@@ -76,20 +100,26 @@ export function applyCraft(equipment: Equipment[], materials: Material[], equipm
   })
   const crafted = craftedCountOf(equip) + 1
   const needed = Math.max(neededCount, 1)
-  const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, progress: Math.round((crafted / needed) * 100), preCraftProgress: eq.progress, craftedCount: crafted } : eq))
+  const currentList = craftedCharactersOf(equip)
+  const nextList = typeof character === 'string' && character !== '' && !currentList.includes(character) ? [...currentList, character] : currentList
+  const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, progress: Math.round((crafted / needed) * 100), preCraftProgress: eq.progress, craftedCount: crafted, craftedCharacters: nextList } : eq))
   return { equipment: nextEquipment, materials: nextMaterials }
 }
 
 // 作成取り消しを1個分だけ実行する。1個分の素材を返却し、作成済み個数を1減らす。
 // 進捗はその1個を作る前の値に戻る。取り消しできない場合は null を返す。元の配列は変更しない。
-export function applyCancelCraft(equipment: Equipment[], materials: Material[], equipmentId: string): { equipment: Equipment[]; materials: Material[] } | null {
+export function applyCancelCraft(equipment: Equipment[], materials: Material[], equipmentId: string, character?: string): { equipment: Equipment[]; materials: Material[] } | null {
   const equip = equipment.find((e) => e.id === equipmentId)
   if (!equip || !canCancel(equip, materials)) return null
   const nextMaterials = materials.map((mat) => {
     const req = equip.requirements.find((r) => r.materialId === mat.id)
     return req ? { ...mat, owned: mat.owned + req.required } : mat
   })
-  const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, progress: eq.preCraftProgress as number, craftedCount: Math.max(craftedCountOf(eq) - 1, 0) } : eq))
+  const currentList = craftedCharactersOf(equip)
+  // 指定したキャラが記録にあればその人を外す。指定なし・記録になければ最後の1人を外す。
+  // 記録が空の古いデータは数だけ減らす。記録の一覧と作成済み個数がずれないようにする。
+  const nextList = typeof character === 'string' && character !== '' && currentList.includes(character) ? currentList.filter((c) => c !== character) : currentList.length > 0 ? currentList.slice(0, -1) : currentList
+  const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, progress: eq.preCraftProgress as number, craftedCount: Math.max(craftedCountOf(eq) - 1, 0), craftedCharacters: nextList } : eq))
   return { equipment: nextEquipment, materials: nextMaterials }
 }
 

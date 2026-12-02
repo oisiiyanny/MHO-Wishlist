@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, copiesRegisteredOf, craftedCountOf, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -3147,6 +3147,12 @@ function migrateCopyCounts(storedEquipment: Equipment[], storedMaterials: Materi
     if (item.upgradedTo === undefined) {
       next = { ...next, upgradedTo: 0 }
     }
+    if (item.craftedCharacters !== undefined) {
+      // 作成済みの誰の分の記録を正規化する（重複・文字列以外を除き、作成済み個数を超えない）。
+      // 項目がない古いデータはそのまま（全個数が未記録扱い）。推測でキャラを割り当てない。
+      const cleaned = [...new Set((Array.isArray(item.craftedCharacters) ? item.craftedCharacters : []).filter((character): character is string => typeof character === 'string'))].slice(0, crafted)
+      next = { ...next, craftedCharacters: cleaned }
+    }
     if (item.preCraftProgress !== undefined && crafted < needed) {
       const expected = Math.round((crafted / needed) * 100)
       if (next.progress !== expected) next = { ...next, progress: expected }
@@ -3201,6 +3207,14 @@ function App() {
     window.history.pushState(null, '', `#character/${encodeURIComponent(character)}`)
     window.scrollTo(0, 0)
   }
+  // ウィッシュリストのキャラアイコンを押したとき：キャラ別の欄に切り替えてそのキャラの欄へ移動する。
+  // キャラクターページには行かない（そのキャラの分の作成済みかどうかが分かるようにするため）。
+  function goToEquipmentCharacter(character: string) {
+    setEquipmentViewMode('by-character')
+    window.setTimeout(() => {
+      document.getElementById(`equipment-character-${character}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+  }
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace('#', '')
@@ -3235,6 +3249,7 @@ function App() {
   const [equipmentQuery, setEquipmentQuery] = useState('')
   const [materialQuery, setMaterialQuery] = useState('')
   const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('in-progress')
+  const [equipmentViewMode, setEquipmentViewMode] = useState<'all' | 'by-character'>('all')
   const [equipmentKindFilter, setEquipmentKindFilter] = useState<'all' | 'weapon' | 'armor'>('all')
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
@@ -3260,9 +3275,9 @@ function App() {
   const authUserEmailRef = useRef<string | null>(null)
   const firstAutoSaveRunRef = useRef(true)
   const [creatingEquipment, setCreatingEquipment] = useState<string | null>(null)
-  const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string, character?: string} | null>(null)
   const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
-  const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string, character?: string} | null>(null)
   const [upgradingEquipment, setUpgradingEquipment] = useState<string | null>(null)
   const [showUpgradeDialog, setShowUpgradeDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [cancellingUpgradeEquipment, setCancellingUpgradeEquipment] = useState<string | null>(null)
@@ -3345,7 +3360,9 @@ function App() {
   // 必要数が1個の装備は今まで通り何も表示しない。
   const copiesLabelOf = (item: Equipment): string => {
     const needed = equipmentNeededCount(item)
-    return needed > 1 ? ` ・ 必要数 ${needed}個 ・ 作成済み ${craftedCountOf(item)}/${needed}個` : ''
+    if (needed <= 1) return ''
+    const unrecorded = unrecordedCraftedCountOf(item)
+    return ` ・ 必要数 ${needed}個 ・ 作成済み ${craftedCountOf(item)}/${needed}個${unrecorded > 0 ? `（うち未記録 ${unrecorded}個）` : ''}`
   }
   const wishStatusLabel = (wish: Equipment | undefined): string => {
     if (!wish) return ' 未追加'
@@ -3375,6 +3392,15 @@ function App() {
     const catalogItem = catalogEquipment.find((entry) => entry.name === item.name)
     return catalogItem !== undefined && catalogItem.skill.toLowerCase().includes(query)
   }).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'pinned' ? pinnedEquipmentIds.includes(item.id) : equipmentFilter === 'craftable' ? canCraftEquipment(item.id) : equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100)).filter((item) => equipmentKindFilter === 'all' || (equipmentKindFilter === 'weapon' ? isWeaponEquipment(item) : !isWeaponEquipment(item))).sort((a, b) => equipmentSort === 'progressAsc' ? a.progress - b.progress : equipmentSort === 'progressDesc' ? b.progress - a.progress : equipmentSort === 'easiest' ? (missingMaterialCount(a) - missingMaterialCount(b)) || (b.progress - a.progress) : 0)
+  // キャラ別の欄：表示中の装備を使うキャラごとにまとめる。キャラの順番は characterImages の並び。
+  // 装備があるキャラだけを出し、装備がないキャラの欄は出さない。キャラがない装備は最後の「その他」の欄にまとめる。
+  const equipmentCharacterSections = (() => {
+    const characters = Object.keys(characterImages).filter((character) => visibleEquipment.some((item) => bestSetCharactersOf(item).includes(character)))
+    const sections = characters.map((character) => ({ character, items: visibleEquipment.filter((item) => bestSetCharactersOf(item).includes(character)) }))
+    const others = visibleEquipment.filter((item) => bestSetCharactersOf(item).length === 0)
+    if (others.length > 0) sections.push({ character: '', items: others })
+    return sections
+  })()
   const visibleMaterials = materials.filter((item) => item.name.toLowerCase().includes(materialQuery.toLowerCase().trim())).filter((item) => materialFilter === 'all' || (materialFilter === 'complete' ? item.owned >= item.required : item.owned < item.required)).sort((a, b) => materialSort === 'missing' ? Math.max(b.required - b.owned, 0) - Math.max(a.required - a.owned, 0) : materialSort === 'required' ? b.required - a.required : 0)
   const zeroRequiredMaterials = materials.filter((item) => item.required === 0)
   const skillCatalogEntries = (() => {
@@ -4656,13 +4682,16 @@ function App() {
     return canCancel(equip, materials)
   }
 
-  function handleCraftRequest(equipmentId: string, equipmentName: string) {
+  function handleCraftRequest(equipmentId: string, equipmentName: string, character?: string) {
     if (creatingEquipment) return
     if (!canCraftEquipment(equipmentId)) {
       setActionMessage('素材が不足しているため作成できません。')
       return
     }
-    setShowConfirmDialog({ equipmentId, equipmentName })
+    const equip = equipment.find((e) => e.id === equipmentId)
+    const uncrafted = equip ? uncraftedCharactersOf(equip) : []
+    const selected = character !== undefined && uncrafted.includes(character) ? character : uncrafted[0]
+    setShowConfirmDialog({ equipmentId, equipmentName, character: selected })
   }
 
   function confirmCraft() {
@@ -4678,7 +4707,7 @@ function App() {
       return
     }
 
-    const result = applyCraft(equipment, materials, equipmentId, equipmentNeededCount(equip))
+    const result = applyCraft(equipment, materials, equipmentId, equipmentNeededCount(equip), showConfirmDialog.character)
     if (!result) {
       setCreatingEquipment(null)
       setActionMessage('素材が不足しているため作成できません。')
@@ -4691,19 +4720,22 @@ function App() {
     }
 
     setCreatingEquipment(null)
-    setActionMessage('装備を作成しました！素材を消費しました。')
+    setActionMessage(showConfirmDialog.character ? `${showConfirmDialog.character}の分を作成しました！素材を消費しました。` : '装備を作成しました！素材を消費しました。')
   }
 
   function cancelCraft() {
     setShowConfirmDialog(null)
   }
 
-  function handleCancelCraftRequest(equipmentId: string, equipmentName: string) {
+  function handleCancelCraftRequest(equipmentId: string, equipmentName: string, character?: string) {
     if (!canCancelCraft(equipmentId)) {
       setActionMessage('この装備は作成取り消しできません。')
       return
     }
-    setShowCancelConfirmDialog({ equipmentId, equipmentName })
+    const equip = equipment.find((e) => e.id === equipmentId)
+    const recorded = equip ? craftedCharactersOf(equip) : []
+    const selected = character !== undefined && recorded.includes(character) ? character : recorded[recorded.length - 1]
+    setShowCancelConfirmDialog({ equipmentId, equipmentName, character: selected })
   }
 
   function confirmCancelCraft() {
@@ -4719,7 +4751,7 @@ function App() {
       return
     }
 
-    const result = applyCancelCraft(equipment, materials, equipmentId)
+    const result = applyCancelCraft(equipment, materials, equipmentId, showCancelConfirmDialog.character)
     if (!result) {
       setCancellingEquipment(null)
       setActionMessage('この装備は作成取り消しできません。')
@@ -4729,7 +4761,7 @@ function App() {
     setEquipment(result.equipment)
 
     setCancellingEquipment(null)
-    setActionMessage('装備の作成を取り消しました。素材を返却しました。')
+    setActionMessage(showCancelConfirmDialog.character ? `${showCancelConfirmDialog.character}の分の作成を取り消しました。素材を返却しました。` : '装備の作成を取り消しました。素材を返却しました。')
   }
 
   function cancelCancelCraft() {
@@ -5049,6 +5081,150 @@ function App() {
     authSubmitLabel = '再設定メールをもう一度送る'
   }
 
+  // ウィッシュリストの装備1行。characterContext を渡すと、そのキャラの分の作成済みかどうかを表示し、
+  // 作成・取り消しのときにそのキャラの分として扱う（キャラ別の欄で使う）。渡さない場合は今まで通り。
+  const renderEquipmentRow = (item: Equipment, characterContext?: string) => (
+    <article className="equipment-row" key={item.id}>
+      <div className="equipment-icon">{item.icon}</div>
+      <div className="equipment-info">
+        {editingEquipment?.id === item.id ? (
+          <form className="edit-form" onSubmit={saveEquipmentEdit}>
+            <input name="editEquipmentName" defaultValue={editingEquipment.name} placeholder="装備名" required />
+            <input name="editEquipmentType" defaultValue={editingEquipment.type} placeholder="武器種・防具種" required />
+            <button type="submit">保存</button>
+            <button type="button" onClick={() => setEditingEquipment(null)}>キャンセル</button>
+          </form>
+        ) : (
+          <>
+            <button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}><strong>{item.name}</strong></button>
+            <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}{canCraftEquipment(item.id) && ' ・ 作成可能'}{characterContext === undefined ? copiesLabelOf(item) : ''}</small>
+            {characterContext !== undefined && (
+              <small className={isCraftedFor(item, characterContext) ? 'piece-created' : ''}>{characterContext}の分：{isCraftedFor(item, characterContext) ? '作成済み ✓' : '未作成'}{!isCraftedFor(item, characterContext) && unrecordedCraftedCountOf(item) > 0 ? '（未記録の作成済み分があります）' : ''}</small>
+            )}
+            {bestSetCharactersOf(item).length > 0 && (
+              <span className="wishlist-character-icons" title={`最強装備：${bestSetCharactersOf(item).join('・')}`}>
+                {bestSetCharactersOf(item).flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
+                  <button key={`${character}-${index}`} type="button" className="wishlist-character-icon-button" title={`${character}の欄を見る`} aria-label={`${character}の欄を見る`} onClick={() => goToEquipmentCharacter(character)}>
+                    <img className="wishlist-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+                  </button>
+                )))}
+              </span>
+            )}
+            {bestSetTargetsOfEquipment(item).length > 0 && (
+              <span className="wishlist-targets">
+                {bestSetTargetsOfEquipment(item).map((target) => (
+                  <span key={target} className={`best-set-target best-set-target-${target}`}>{bestSetTargetLabel[target]}</span>
+                ))}
+              </span>
+            )}
+          </>
+        )}
+        <div className="requirements">
+          必要素材{item.requirements.length > 0 ? `（${item.requirements.length}種）` : '' }:
+          {item.requirements.length === 0 ? (
+            <span className="requirement-empty">未設定</span>
+          ) : (
+            item.requirements.map((requirement) => {
+              const material = getMaterial(requirement.materialId)
+              const isComplete = (material?.owned ?? 0) >= requirement.required
+              return (
+                <span className={isComplete ? 'requirement complete' : 'requirement missing'} key={requirement.materialId}>
+                  {material ? (
+                    <>
+                      <button type="button" className="requirement-button" title="押すと所持数が1増えます" aria-label={`${material.name}の所持数を1増やす`} onClick={() => incrementMaterialOwned(material.id)}>
+                        {material.name} {material.owned}/{requirement.required}
+                      </button>
+                      <button type="button" className="requirement-step-button" title="所持数を1減らす" aria-label={`${material.name}の所持数を1減らす`} disabled={material.owned === 0} onClick={() => decrementMaterialOwned(material.id)}>−</button>
+                    </>
+                  ) : (
+                    <>削除済み素材 {requirement.required}</>
+                  )}
+                  <button type="button" aria-label="必要素材を削除" onClick={() => removeRequirement(item.id, requirement.materialId)}>×</button>
+                </span>
+              )
+            })
+          )}
+        </div>
+        <div className="progress-track">
+          <div className="progress-fill" style={{ width: `${item.progress}%` }} />
+        </div>
+        {item.requirements.length > 0 && <small>素材 {item.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length}/{item.requirements.length}種そろった</small>}
+        <label className="inline-control">
+          進捗
+          <input aria-label={`${item.name}の進捗`} type="number" min="0" max="100" value={item.progress} onChange={(event) => updateEquipmentProgress(item.id, Number(event.target.value))} />
+          %
+        </label>
+        <form className="requirement-form" onSubmit={(event) => addRequirement(event, item.id)}>
+          <select name="materialId" defaultValue="" required>
+            <option value="" disabled>必要素材を追加</option>
+            {materials.map((material) => (
+              <option key={material.id} value={material.id}>{material.name}</option>
+            ))}
+          </select>
+          <input name="required" type="number" min="1" placeholder="必要数" required />
+          <button type="submit">追加</button>
+        </form>
+        {isEquipmentComplete(item) && upgradeStagesOf(item).length > 0 && (
+          <div className="upgrade-section">
+            <small>強化：現在 {currentUpgradeStageOf(item)?.label ?? '生産時'}{nextUpgradeStageOf(item) ? ` → 次は ${nextUpgradeStageOf(item)?.label}` : '（最大まで強化済み）'}{equipmentNeededCount(item) > 1 ? `（必要数 ${equipmentNeededCount(item)}個分）` : ''}</small>
+            {nextUpgradeStageOf(item) && (
+              <div className="requirements">
+                次の強化素材:
+                {nextUpgradeStageOf(item)?.materials.map((stageMaterial) => {
+                  const material = materials.find((mat) => mat.name === stageMaterial.name)
+                  const needed = stageMaterial.required * equipmentNeededCount(item)
+                  const owned = material?.owned ?? 0
+                  return (
+                    <span className={owned >= needed ? 'requirement complete' : 'requirement missing'} key={stageMaterial.name}>
+                      {stageMaterial.name} {owned}/{needed}
+                    </span>
+                  )
+                })}
+              </div>
+            )}
+            {!nextUpgradeStageOf(item) && <small>最大まで強化済みです。</small>}
+            {canUpgradeEquipment(item.id) && (
+              <button type="button" className="upgrade-button" onClick={() => handleUpgradeRequest(item.id, item.name)} disabled={upgradingEquipment === item.id} aria-label={`${item.name}を強化`}>
+                {upgradingEquipment === item.id ? '処理中...' : '⬆ 強化する'}
+              </button>
+            )}
+            {canCancelUpgradeEquipment(item.id) && (
+              <button type="button" className="unupgrade-button" onClick={() => handleCancelUpgradeRequest(item.id, item.name)} disabled={cancellingUpgradeEquipment === item.id} aria-label={`${item.name}の強化を取り消す`}>
+                {cancellingUpgradeEquipment === item.id ? '処理中...' : '× 強化を取り消す'}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      <strong className="progress-value">{item.progress}%</strong>
+      {canCraftEquipment(item.id) && (
+        <button
+          type="button"
+          className="craft-button"
+          onClick={() => handleCraftRequest(item.id, item.name, characterContext)}
+          disabled={creatingEquipment === item.id}
+          aria-label={`${item.name}を作成`}
+        >
+          {creatingEquipment === item.id ? '処理中...' : '✓ 作成する'}
+        </button>
+      )}
+      {canCancelCraft(item.id) && (
+        <button
+          type="button"
+          className="uncraft-button"
+          onClick={() => handleCancelCraftRequest(item.id, item.name, characterContext)}
+          disabled={cancellingEquipment === item.id}
+          aria-label={`${item.name}の作成を取り消す`}
+        >
+          {cancellingEquipment === item.id ? '処理中...' : '× 取り消し'}
+        </button>
+      )}
+      <button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingEquipment({ id: item.id, name: item.name, type: item.type })}>✎ 編集</button>
+      <button type="button" className={pinnedEquipmentIds.includes(item.id) ? 'pin-button pinned' : 'pin-button'} aria-label={pinnedEquipmentIds.includes(item.id) ? `${item.name}のピン留めを外す` : `${item.name}をピン留めする`} onClick={() => togglePin(item.id)}>{pinnedEquipmentIds.includes(item.id) ? '📌 ピン留め中' : '📌 ピン留め'}</button>
+      <button type="button" className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeEquipment(item.id)}>×</button>
+    </article>
+  )
+
   return <div className="app">
     <aside className="sidebar">
       <div className="brand"><span className="brand-icon">⚔</span><div><h1>MHO <span>WISHLIST</span></h1><small>HUNTER'S WORKSPACE</small></div></div>
@@ -5069,7 +5245,19 @@ function App() {
         <div className="dialog-overlay" onClick={cancelCraft}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>装備を作成しますか？</h3>
-            <p>{(() => { const info = craftDialogInfo(showConfirmDialog.equipmentId); if (info.needed <= 1) return `${showConfirmDialog.equipmentName}を作成すると、必要素材（合計 ${info.total}個）を消費します。素材が ${info.done}/${info.kinds}種そろった状態 → 作成完了になります。`; return `${showConfirmDialog.equipmentName}を1個作成すると、必要素材（合計 ${info.total}個）を消費します。作成済みが ${info.crafted}個 → ${info.crafted + 1}個になります（必要数 ${info.needed}個）。${info.crafted + 1 >= info.needed ? 'これで全部そろいます。' : ''}` })()}</p>
+            <p>{(() => { const info = craftDialogInfo(showConfirmDialog.equipmentId); if (info.needed <= 1) return `${showConfirmDialog.equipmentName}を作成すると、必要素材（合計 ${info.total}個）を消費します。素材が ${info.done}/${info.kinds}種そろった状態 → 作成完了になります。`; return `${showConfirmDialog.equipmentName}を1個作成すると、必要素材（合計 ${info.total}個）を消費します。作成済みが ${info.crafted}個 → ${info.crafted + 1}個になります（必要数 ${info.needed}個）。${info.crafted + 1 >= info.needed ? 'これで全部そろいます。' : ''}${showConfirmDialog.character ? `${showConfirmDialog.character}の分として記録します。` : ''}` })()}</p>
+            {(() => {
+              const equip = equipment.find((e) => e.id === showConfirmDialog.equipmentId)
+              const uncrafted = equip ? uncraftedCharactersOf(equip) : []
+              if (uncrafted.length <= 1) return null
+              return (
+                <label className="dialog-select-label">誰の分を作成しますか
+                  <select aria-label="誰の分を作成するか" value={showConfirmDialog.character ?? uncrafted[0]} onChange={(event) => setShowConfirmDialog({ ...showConfirmDialog, character: event.target.value })}>
+                    {uncrafted.map((character) => (<option key={character} value={character}>{character}</option>))}
+                  </select>
+                </label>
+              )
+            })()}
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmCraft} disabled={!!creatingEquipment}>
                 {creatingEquipment ? '処理中...' : 'はい'}
@@ -5085,7 +5273,19 @@ function App() {
         <div className="dialog-overlay" onClick={cancelCancelCraft}>
           <div className="dialog" onClick={(e) => e.stopPropagation()}>
             <h3>装備の作成を取り消しますか？</h3>
-            <p>{(() => { const info = cancelDialogInfo(showCancelConfirmDialog.equipmentId); if (info.needed <= 1) return `${showCancelConfirmDialog.equipmentName}の作成を取り消すと、消費した素材が返却されます。`; return `${showCancelConfirmDialog.equipmentName}の作成を1個分取り消すと、1個分の素材が返却されます。（作成済み ${info.crafted}個 → ${info.crafted - 1}個、必要数 ${info.needed}個）` })()}</p>
+            <p>{(() => { const info = cancelDialogInfo(showCancelConfirmDialog.equipmentId); if (info.needed <= 1) return `${showCancelConfirmDialog.equipmentName}の作成を取り消すと、消費した素材が返却されます。`; return `${showCancelConfirmDialog.equipmentName}の作成を1個分取り消すと、${showCancelConfirmDialog.character ? `${showCancelConfirmDialog.character}の分の記録を外して、` : ''}1個分の素材が返却されます。（作成済み ${info.crafted}個 → ${info.crafted - 1}個、必要数 ${info.needed}個）` })()}</p>
+            {(() => {
+              const equip = equipment.find((e) => e.id === showCancelConfirmDialog.equipmentId)
+              const recorded = equip ? craftedCharactersOf(equip) : []
+              if (recorded.length <= 1) return null
+              return (
+                <label className="dialog-select-label">誰の分を取り消しますか
+                  <select aria-label="誰の分を取り消すか" value={showCancelConfirmDialog.character ?? recorded[recorded.length - 1]} onChange={(event) => setShowCancelConfirmDialog({ ...showCancelConfirmDialog, character: event.target.value })}>
+                    {recorded.map((character) => (<option key={character} value={character}>{character}</option>))}
+                  </select>
+                </label>
+              )
+            })()}
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmCancelCraft} disabled={!!cancellingEquipment}>
                 {cancellingEquipment ? '処理中...' : 'はい'}
@@ -5388,148 +5588,21 @@ function App() {
           <div className="list-tools"><label>⌕ <input aria-label="装備を検索" value={equipmentQuery} onChange={(event) => setEquipmentQuery(event.target.value)} placeholder="装備名・武器種・スキルで検索" /></label><span>{visibleEquipment.length} 件表示</span></div>
           <div className="filter-buttons"><button className={equipmentKindFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentKindFilter === 'weapon' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('weapon')}>武器（{equipment.filter((item) => isWeaponEquipment(item)).length}件）</button><button className={equipmentKindFilter === 'armor' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('armor')}>防具（{equipment.filter((item) => !isWeaponEquipment(item)).length}件）</button></div>
           <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成（{equipment.filter((item) => item.progress < 100).length}件）</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成（{equipment.filter((item) => item.progress === 100).length}件）</button><button className={equipmentFilter === 'craftable' ? 'selected' : ''} onClick={() => setEquipmentFilter('craftable')}>作成可能（{equipment.filter((item) => canCraftEquipment(item.id)).length}件）</button><button className={equipmentFilter === 'pinned' ? 'selected' : ''} onClick={() => setEquipmentFilter('pinned')}>ピン留め中（{equipment.filter((item) => pinnedEquipmentIds.includes(item.id)).length}件）</button><label>並び替え <select aria-label="装備一覧の並び替え" value={equipmentSort} onChange={(event) => setEquipmentSort(event.target.value as 'none' | 'progressAsc' | 'progressDesc' | 'easiest')}><option value="none">並び替えなし</option><option value="progressAsc">進捗が低い順</option><option value="progressDesc">進捗が高い順</option><option value="easiest">作りやすい順</option></select></label></div>
-          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。</p>
+          <div className="filter-buttons"><button className={equipmentViewMode === 'all' ? 'selected' : ''} onClick={() => setEquipmentViewMode('all')}>すべて表示</button><button className={equipmentViewMode === 'by-character' ? 'selected' : ''} onClick={() => setEquipmentViewMode('by-character')}>キャラ別</button></div>
+          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。</p>
           <div className="equipment-list">
-            {visibleEquipment.map((item) => (
-
-              <article className="equipment-row" key={item.id}>
-                <div className="equipment-icon">{item.icon}</div>
-                <div className="equipment-info">
-                  {editingEquipment?.id === item.id ? (
-                    <form className="edit-form" onSubmit={saveEquipmentEdit}>
-                      <input name="editEquipmentName" defaultValue={editingEquipment.name} placeholder="装備名" required />
-                      <input name="editEquipmentType" defaultValue={editingEquipment.type} placeholder="武器種・防具種" required />
-                      <button type="submit">保存</button>
-                      <button type="button" onClick={() => setEditingEquipment(null)}>キャンセル</button>
-                    </form>
-                  ) : (
-                    <>
-                      <button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(item.name)}><strong>{item.name}</strong></button>
-                      <small>{item.type} ・ {item.progress === 100 ? '作成完了' : '素材収集中'}{canCraftEquipment(item.id) && ' ・ 作成可能'}{copiesLabelOf(item)}</small>
-                      {bestSetCharactersOf(item).length > 0 && (
-                        <span className="wishlist-character-icons" title={`最強装備：${bestSetCharactersOf(item).join('・')}`}>
-                          {bestSetCharactersOf(item).flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
-                            <button key={`${character}-${index}`} type="button" className="wishlist-character-icon-button" title={`${character}のページを見る`} aria-label={`${character}のページを見る`} onClick={() => goToCharacter(character)}>
-                              <img className="wishlist-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-                            </button>
-                          )))}
-                        </span>
-                      )}
-                      {bestSetTargetsOfEquipment(item).length > 0 && (
-                        <span className="wishlist-targets">
-                          {bestSetTargetsOfEquipment(item).map((target) => (
-                            <span key={target} className={`best-set-target best-set-target-${target}`}>{bestSetTargetLabel[target]}</span>
-                          ))}
-                        </span>
-                      )}
-                    </>
-                  )}
-                  <div className="requirements">
-                    必要素材{item.requirements.length > 0 ? `（${item.requirements.length}種）` : '' }:
-                    {item.requirements.length === 0 ? (
-                      <span className="requirement-empty">未設定</span>
-                    ) : (
-                      item.requirements.map((requirement) => {
-                        const material = getMaterial(requirement.materialId)
-                        const isComplete = (material?.owned ?? 0) >= requirement.required
-                        return (
-                          <span className={isComplete ? 'requirement complete' : 'requirement missing'} key={requirement.materialId}>
-                            {material ? (
-                              <>
-                                <button type="button" className="requirement-button" title="押すと所持数が1増えます" aria-label={`${material.name}の所持数を1増やす`} onClick={() => incrementMaterialOwned(material.id)}>
-                                  {material.name} {material.owned}/{requirement.required}
-                                </button>
-                                <button type="button" className="requirement-step-button" title="所持数を1減らす" aria-label={`${material.name}の所持数を1減らす`} disabled={material.owned === 0} onClick={() => decrementMaterialOwned(material.id)}>−</button>
-                              </>
-                            ) : (
-                              <>削除済み素材 {requirement.required}</>
-                            )}
-                            <button type="button" aria-label="必要素材を削除" onClick={() => removeRequirement(item.id, requirement.materialId)}>×</button>
-                          </span>
-                        )
-                      })
-                    )}
-                  </div>
-                  <div className="progress-track">
-                    <div className="progress-fill" style={{ width: `${item.progress}%` }} />
-                  </div>
-                  {item.requirements.length > 0 && <small>素材 {item.requirements.filter((requirement) => (getMaterial(requirement.materialId)?.owned ?? 0) >= requirement.required).length}/{item.requirements.length}種そろった</small>}
-                  <label className="inline-control">
-                    進捗
-                    <input aria-label={`${item.name}の進捗`} type="number" min="0" max="100" value={item.progress} onChange={(event) => updateEquipmentProgress(item.id, Number(event.target.value))} />
-                    %
-                  </label>
-                  <form className="requirement-form" onSubmit={(event) => addRequirement(event, item.id)}>
-                    <select name="materialId" defaultValue="" required>
-                      <option value="" disabled>必要素材を追加</option>
-                      {materials.map((material) => (
-                        <option key={material.id} value={material.id}>{material.name}</option>
-                      ))}
-                    </select>
-                    <input name="required" type="number" min="1" placeholder="必要数" required />
-                    <button type="submit">追加</button>
-                  </form>
-                  {isEquipmentComplete(item) && upgradeStagesOf(item).length > 0 && (
-                    <div className="upgrade-section">
-                      <small>強化：現在 {currentUpgradeStageOf(item)?.label ?? '生産時'}{nextUpgradeStageOf(item) ? ` → 次は ${nextUpgradeStageOf(item)?.label}` : '（最大まで強化済み）'}{equipmentNeededCount(item) > 1 ? `（必要数 ${equipmentNeededCount(item)}個分）` : ''}</small>
-                      {nextUpgradeStageOf(item) && (
-                        <div className="requirements">
-                          次の強化素材:
-                          {nextUpgradeStageOf(item)?.materials.map((stageMaterial) => {
-                            const material = materials.find((mat) => mat.name === stageMaterial.name)
-                            const needed = stageMaterial.required * equipmentNeededCount(item)
-                            const owned = material?.owned ?? 0
-                            return (
-                              <span className={owned >= needed ? 'requirement complete' : 'requirement missing'} key={stageMaterial.name}>
-                                {stageMaterial.name} {owned}/{needed}
-                              </span>
-                            )
-                          })}
-                        </div>
-                      )}
-                      {!nextUpgradeStageOf(item) && <small>最大まで強化済みです。</small>}
-                      {canUpgradeEquipment(item.id) && (
-                        <button type="button" className="upgrade-button" onClick={() => handleUpgradeRequest(item.id, item.name)} disabled={upgradingEquipment === item.id} aria-label={`${item.name}を強化`}>
-                          {upgradingEquipment === item.id ? '処理中...' : '⬆ 強化する'}
-                        </button>
-                      )}
-                      {canCancelUpgradeEquipment(item.id) && (
-                        <button type="button" className="unupgrade-button" onClick={() => handleCancelUpgradeRequest(item.id, item.name)} disabled={cancellingUpgradeEquipment === item.id} aria-label={`${item.name}の強化を取り消す`}>
-                          {cancellingUpgradeEquipment === item.id ? '処理中...' : '× 強化を取り消す'}
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <strong className="progress-value">{item.progress}%</strong>
-                {canCraftEquipment(item.id) && (
-                  <button
-                    type="button"
-                    className="craft-button"
-                    onClick={() => handleCraftRequest(item.id, item.name)}
-                    disabled={creatingEquipment === item.id}
-                    aria-label={`${item.name}を作成`}
-                  >
-                    {creatingEquipment === item.id ? '処理中...' : '✓ 作成する'}
-                  </button>
-                )}
-                {canCancelCraft(item.id) && (
-                  <button
-                    type="button"
-                    className="uncraft-button"
-                    onClick={() => handleCancelCraftRequest(item.id, item.name)}
-                    disabled={cancellingEquipment === item.id}
-                    aria-label={`${item.name}の作成を取り消す`}
-                  >
-                    {cancellingEquipment === item.id ? '処理中...' : '× 取り消し'}
-                  </button>
-                )}
-                <button type="button" className="edit-button" aria-label={`${item.name}を編集`} onClick={() => setEditingEquipment({ id: item.id, name: item.name, type: item.type })}>✎ 編集</button>
-                <button type="button" className={pinnedEquipmentIds.includes(item.id) ? 'pin-button pinned' : 'pin-button'} aria-label={pinnedEquipmentIds.includes(item.id) ? `${item.name}のピン留めを外す` : `${item.name}をピン留めする`} onClick={() => togglePin(item.id)}>{pinnedEquipmentIds.includes(item.id) ? '📌 ピン留め中' : '📌 ピン留め'}</button>
-                <button type="button" className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeEquipment(item.id)}>×</button>
-              </article>
-
-            ))}
+            {equipmentViewMode === 'all' ? (
+              <>{visibleEquipment.map((item) => renderEquipmentRow(item))}</>
+            ) : (
+              <>
+                {equipmentCharacterSections.map((section) => (
+                  <section key={section.character === '' ? 'others' : section.character} id={section.character === '' ? undefined : `equipment-character-${section.character}`} className="equipment-character-section">
+                    <h4>{section.character === '' ? 'その他（キャラなし）' : section.character}<span>（{section.items.length}件）</span></h4>
+                    {section.items.map((item) => renderEquipmentRow(item, section.character === '' ? undefined : section.character))}
+                  </section>
+                ))}
+              </>
+            )}
             {visibleEquipment.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
           </div>
         </section>)}

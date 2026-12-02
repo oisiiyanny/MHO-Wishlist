@@ -764,3 +764,11 @@
 .weapon-best-set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .weapon-best-set .best-set-target { margin-left: 0; }
 .wishlist-targets .best-set-target { margin-left: 0; }
+/* 作成・取り消しダイアログのキャラ選択。 */
+.dialog-select-label { display: block; color: #c2b7a3; font-size: 14px; text-align: center; margin: 0 0 20px; }
+.dialog-select-label select { display: block; width: 100%; margin-top: 8px; color: #eee5d5; background: #12150f; border: 1px solid #3d4a3a; border-radius: 4px; padding: 10px; font-size: 14px; box-sizing: border-box; }
+/* ウィッシュリストのキャラ別の欄。 */
+.equipment-character-section { border-top: 1px solid #2e3a2f; padding-top: 12px; margin-top: 12px; }
+.equipment-character-section:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.equipment-character-section h4 { color: #f2ebdc; font-size: 15px; margin: 0 0 4px; }
+.equipment-character-section h4 span { color: #8e8474; font-size: 11px; font-weight: 400; }

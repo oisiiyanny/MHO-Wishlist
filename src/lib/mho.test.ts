@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, craftedCountOf, neededCountOf, setMissingMaterials, setProgress, upgradedCountOf, withBestSetCharacter } from './mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material } from './mho'
 
 const materials: Material[] = [
@@ -372,5 +372,100 @@ describe('canCancelUpgrade・applyCancelUpgrade（強化取り消し）', () => 
 
   it('取り消しできない装備は null を返す', () => {
     expect(applyCancelUpgrade([makeEquipment()], materials, 'eq-1', stage)).toBeNull()
+  })
+})
+
+describe('craftedCharactersOf・isCraftedFor・unrecordedCraftedCountOf（誰の分か記録）', () => {
+  const twoCharacters = makeEquipment({ progress: 0, craftedCount: 0, bestSetCharacters: ['エンショウ', 'ミドリ'] })
+
+  it('記録がない古いデータは空の一覧で、全個数が未記録', () => {
+    const old = makeEquipment({ progress: 100, craftedCount: 2, bestSetCharacters: ['エンショウ', 'ミドリ'] })
+    expect(craftedCharactersOf(old)).toEqual([])
+    expect(unrecordedCraftedCountOf(old)).toBe(2)
+    expect(isCraftedFor(old, 'エンショウ')).toBe(false)
+  })
+
+  it('記録がある分だけ未記録は減る', () => {
+    const recorded = makeEquipment({ progress: 50, craftedCount: 2, bestSetCharacters: ['エンショウ', 'ミドリ'], craftedCharacters: ['エンショウ'] })
+    expect(craftedCharactersOf(recorded)).toEqual(['エンショウ'])
+    expect(unrecordedCraftedCountOf(recorded)).toBe(1)
+    expect(isCraftedFor(recorded, 'エンショウ')).toBe(true)
+    expect(isCraftedFor(recorded, 'ミドリ')).toBe(false)
+  })
+
+  it('壊れた値は空の一覧として扱う（重複・文字列以外を除く）', () => {
+    const broken = makeEquipment({ progress: 0, craftedCount: 1, craftedCharacters: ['エンショウ', 'エンショウ', 123 as unknown as string] })
+    expect(craftedCharactersOf(broken)).toEqual(['エンショウ'])
+  })
+
+  it('まだ作成していないキャラだけを返す', () => {
+    const recorded = makeEquipment({ progress: 50, craftedCount: 1, bestSetCharacters: ['エンショウ', 'ミドリ'], craftedCharacters: ['エンショウ'] })
+    expect(uncraftedCharactersOf(recorded)).toEqual(['ミドリ'])
+    expect(uncraftedCharactersOf(twoCharacters)).toEqual(['エンショウ', 'ミドリ'])
+  })
+})
+
+describe('applyCraft（キャラを指定して作成）', () => {
+  const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 45 } : m))
+  const twoCharacters = makeEquipment({ progress: 0, craftedCount: 0, bestSetCharacters: ['エンショウ', 'ミドリ'] })
+
+  it('キャラを指定して作るとそのキャラが記録される', () => {
+    const result = applyCraft([twoCharacters], enough, 'eq-1', 2, 'エンショウ')
+    const crafted = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(crafted?.craftedCharacters).toEqual(['エンショウ'])
+    expect(crafted?.craftedCount).toBe(1)
+    expect(crafted?.progress).toBe(50)
+  })
+
+  it('2人目を作ると記録が追加される', () => {
+    const first = applyCraft([twoCharacters], enough, 'eq-1', 2, 'エンショウ')
+    const second = applyCraft(first?.equipment ?? [], first?.materials ?? [], 'eq-1', 2, 'ミドリ')
+    const crafted = second?.equipment.find((e) => e.id === 'eq-1')
+    expect(crafted?.craftedCharacters).toEqual(['エンショウ', 'ミドリ'])
+    expect(crafted?.craftedCount).toBe(2)
+    expect(crafted?.progress).toBe(100)
+  })
+
+  it('同じキャラを2回指定しても記録は増えない', () => {
+    const first = applyCraft([twoCharacters], enough, 'eq-1', 2, 'エンショウ')
+    const second = applyCraft(first?.equipment ?? [], first?.materials ?? [], 'eq-1', 2, 'エンショウ')
+    const crafted = second?.equipment.find((e) => e.id === 'eq-1')
+    expect(crafted?.craftedCharacters).toEqual(['エンショウ'])
+    expect(crafted?.craftedCount).toBe(2)
+  })
+
+  it('キャラを指定しない作成は記録を変えない（手入力の装備と同じ）', () => {
+    const result = applyCraft([twoCharacters], enough, 'eq-1', 2)
+    const crafted = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(crafted?.craftedCharacters).toEqual([])
+    expect(crafted?.craftedCount).toBe(1)
+    expect(unrecordedCraftedCountOf(crafted as Equipment)).toBe(1)
+  })
+})
+
+describe('applyCancelCraft（キャラを指定して取り消し）', () => {
+  const twoCrafted = makeEquipment({ progress: 100, preCraftProgress: 50, craftedCount: 2, bestSetCharacters: ['エンショウ', 'ミドリ'], craftedCharacters: ['エンショウ', 'ミドリ'] })
+
+  it('指定したキャラを記録から外し、個数を1減らす', () => {
+    const result = applyCancelCraft([twoCrafted], materials, 'eq-1', 'ミドリ')
+    const cancelled = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(cancelled?.craftedCharacters).toEqual(['エンショウ'])
+    expect(cancelled?.craftedCount).toBe(1)
+  })
+
+  it('指定しない取り消しは最後の1人を外す', () => {
+    const result = applyCancelCraft([twoCrafted], materials, 'eq-1')
+    const cancelled = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(cancelled?.craftedCharacters).toEqual(['エンショウ'])
+    expect(cancelled?.craftedCount).toBe(1)
+  })
+
+  it('記録がない古いデータは数だけ減らす', () => {
+    const old = makeEquipment({ progress: 100, preCraftProgress: 85, craftedCount: 2, bestSetCharacters: ['エンショウ', 'ミドリ'] })
+    const result = applyCancelCraft([old], materials, 'eq-1')
+    const cancelled = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(cancelled?.craftedCharacters).toEqual([])
+    expect(cancelled?.craftedCount).toBe(1)
+    expect(unrecordedCraftedCountOf(cancelled as Equipment)).toBe(1)
   })
 })
