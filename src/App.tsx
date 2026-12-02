@@ -3387,13 +3387,17 @@ function App() {
   const totalHuntCount = Object.values(huntCounts).reduce((sum, count) => sum + count, 0)
   const isWeaponEquipment = (item: Equipment) => item.type.startsWith('武器') || (['大剣', '太刀', '双剣', 'ハンマー', 'ランス', 'チャージアックス', 'ヘビィボウガン', '弓'] as readonly string[]).includes(item.type) || catalogWeapons.some((entry) => entry.name === item.name)
   const missingMaterialCount = (item: Equipment) => { const remaining = remainingCopiesOf(item); return item.requirements.reduce((sum, requirement) => sum + Math.max(requirement.required * remaining - (getMaterial(requirement.materialId)?.owned ?? 0), 0), 0) }
-  const visibleEquipment = equipment.filter((item) => {
+  const baseVisibleEquipment = equipment.filter((item) => {
     const query = equipmentQuery.toLowerCase().trim()
     if (`${item.name} ${item.type}`.toLowerCase().includes(query)) return true
     if (bestSetCharactersOf(item).join(' ').toLowerCase().includes(query)) return true
     const catalogItem = catalogEquipment.find((entry) => entry.name === item.name)
     return catalogItem !== undefined && catalogItem.skill.toLowerCase().includes(query)
   }).filter((item) => equipmentFilter === 'all' || (equipmentFilter === 'pinned' ? pinnedEquipmentIds.includes(item.id) : equipmentFilter === 'craftable' ? canCraftEquipment(item.id) : equipmentFilter === 'complete' ? item.progress === 100 : item.progress < 100)).filter((item) => equipmentKindFilter === 'all' || (equipmentKindFilter === 'weapon' ? isWeaponEquipment(item) : !isWeaponEquipment(item))).sort((a, b) => equipmentSort === 'progressAsc' ? a.progress - b.progress : equipmentSort === 'progressDesc' ? b.progress - a.progress : equipmentSort === 'easiest' ? (missingMaterialCount(a) - missingMaterialCount(b)) || (b.progress - a.progress) : 0)
+  // キャラ絞り込み：選ばれたキャラの装備だけにする。検索・タイプ・ステータスの絞り込みと組み合わせで効く。
+  const visibleEquipment = baseVisibleEquipment.filter((item) => selectedCharacterForMaterials === null || bestSetCharactersOf(item).includes(selectedCharacterForMaterials))
+  // アイコン列に出すキャラ：キャラ絞り込み前の装備を使うキャラ（絞り込み中も全アイコンを残し、切り替えられるようにする）。
+  const iconRowCharacters = Object.keys(characterImages).filter((character) => baseVisibleEquipment.some((item) => bestSetCharactersOf(item).includes(character)))
   // キャラ別の欄：表示中の装備を使うキャラごとにまとめる。キャラの順番は characterImages の並び。
   // 装備があるキャラだけを出し、装備がないキャラの欄は出さない。キャラがない装備は最後の「その他」の欄にまとめる。
   const equipmentCharacterSections = (() => {
@@ -5103,13 +5107,14 @@ function App() {
             {characterContext !== undefined && (
               <small className={isCraftedFor(item, characterContext) ? 'piece-created' : ''}>{characterContext}の分：{isCraftedFor(item, characterContext) ? '作成済み ✓' : '未作成'}{!isCraftedFor(item, characterContext) && unrecordedCraftedCountOf(item) > 0 ? '（未記録の作成済み分があります）' : ''}</small>
             )}
-            {bestSetCharactersOf(item).length > 0 && (
+            {equipmentViewMode === 'all' && bestSetCharactersOf(item).length > 0 && (
               <span className="wishlist-character-icons" title={`最強装備：${bestSetCharactersOf(item).join('・')}`}>
-                {bestSetCharactersOf(item).flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
+                {bestSetCharactersOf(item).slice(0, 3).flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
                   <button key={`${character}-${index}`} type="button" className="wishlist-character-icon-button" title={`${character}の欄を見る`} aria-label={`${character}の欄を見る`} onClick={() => goToEquipmentCharacter(character)}>
                     <img className="wishlist-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                   </button>
                 )))}
+                {bestSetCharactersOf(item).length > 3 && (<span className="wishlist-character-more">他{bestSetCharactersOf(item).length - 3}人</span>)}
               </span>
             )}
             {bestSetTargetsOfEquipment(item).length > 0 && (
@@ -5591,11 +5596,11 @@ function App() {
           <div className="filter-buttons"><button className={equipmentKindFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentKindFilter === 'weapon' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('weapon')}>武器（{equipment.filter((item) => isWeaponEquipment(item)).length}件）</button><button className={equipmentKindFilter === 'armor' ? 'selected' : ''} onClick={() => setEquipmentKindFilter('armor')}>防具（{equipment.filter((item) => !isWeaponEquipment(item)).length}件）</button></div>
           <div className="filter-buttons"><button className={equipmentFilter === 'all' ? 'selected' : ''} onClick={() => setEquipmentFilter('all')}>すべて（{equipment.length}件）</button><button className={equipmentFilter === 'in-progress' ? 'selected' : ''} onClick={() => setEquipmentFilter('in-progress')}>未完成（{equipment.filter((item) => item.progress < 100).length}件）</button><button className={equipmentFilter === 'complete' ? 'selected' : ''} onClick={() => setEquipmentFilter('complete')}>完成（{equipment.filter((item) => item.progress === 100).length}件）</button><button className={equipmentFilter === 'craftable' ? 'selected' : ''} onClick={() => setEquipmentFilter('craftable')}>作成可能（{equipment.filter((item) => canCraftEquipment(item.id)).length}件）</button><button className={equipmentFilter === 'pinned' ? 'selected' : ''} onClick={() => setEquipmentFilter('pinned')}>ピン留め中（{equipment.filter((item) => pinnedEquipmentIds.includes(item.id)).length}件）</button><label>並び替え <select aria-label="装備一覧の並び替え" value={equipmentSort} onChange={(event) => setEquipmentSort(event.target.value as 'none' | 'progressAsc' | 'progressDesc' | 'easiest')}><option value="none">並び替えなし</option><option value="progressAsc">進捗が低い順</option><option value="progressDesc">進捗が高い順</option><option value="easiest">作りやすい順</option></select></label></div>
           <div className="filter-buttons"><button className={equipmentViewMode === 'all' ? 'selected' : ''} onClick={() => setEquipmentViewMode('all')}>すべて表示</button><button className={equipmentViewMode === 'by-character' ? 'selected' : ''} onClick={() => setEquipmentViewMode('by-character')}>キャラ別</button></div>
-          {equipmentCharacterSections.some((section) => section.character !== '') && (
+          {iconRowCharacters.length > 0 && (
             <div className="character-material-row">
-              {equipmentCharacterSections.filter((section) => section.character !== '').flatMap((section) => (characterImages[section.character] ?? []).map((src, index) => (
-                <button key={`${section.character}-${index}`} type="button" className={`wishlist-character-icon-button${selectedCharacterForMaterials === section.character ? ' character-material-selected' : ''}`} title={`${section.character}の足りない素材を見る`} aria-label={`${section.character}の足りない素材を見る`} onClick={() => setSelectedCharacterForMaterials(selectedCharacterForMaterials === section.character ? null : section.character)}>
-                  <img className="wishlist-character-icon" src={src} alt={section.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : section.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+              {iconRowCharacters.flatMap((character) => (characterImages[character] ?? []).map((src, index) => (
+                <button key={`${character}-${index}`} type="button" className={`wishlist-character-icon-button${selectedCharacterForMaterials === character ? ' character-material-selected' : ''}`} title={`${character}の装備だけ表示`} aria-label={`${character}の装備だけ表示`} onClick={() => setSelectedCharacterForMaterials(selectedCharacterForMaterials === character ? null : character)}>
+                  <img className="wishlist-character-icon" src={src} alt={character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                 </button>
               )))}
             </div>
@@ -5617,7 +5622,10 @@ function App() {
               </div>
             )
           })()}
-          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。上のキャラのアイコンを押すと、そのキャラの足りない素材の合計が見れます。</p>
+          {selectedCharacterForMaterials !== null && (
+            <p className="character-filter-notice">{selectedCharacterForMaterials}の装備だけ表示中 <button type="button" className="link-button" onClick={() => setSelectedCharacterForMaterials(null)}>解除</button></p>
+          )}
+          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。上のキャラのアイコンを押すと、そのキャラの装備だけに絞り込んで、足りない素材の合計が見れます。</p>
           <div className="equipment-list">
             {equipmentViewMode === 'all' ? (
               <>{visibleEquipment.map((item) => renderEquipmentRow(item))}</>

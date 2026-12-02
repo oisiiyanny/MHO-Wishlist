@@ -291,6 +291,7 @@
   margin-top: 6px;
 }
 
+.wishlist-character-more { color: #8e8474; font-size: 11px; white-space: nowrap; }
 .wishlist-character-icon {
   width: 28px;
   height: 34px;
@@ -776,6 +777,7 @@
 .character-material-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .character-material-selected .wishlist-character-icon { border: 2px solid #F6CE6B; box-shadow: 0 0 0 1px #B8862E; }
 .character-material-panel { margin-top: 10px; padding: 12px; background: #252119; border: 1px solid #423827; border-radius: 6px; }
+.character-filter-notice { color: #deb15b; font-size: 12px; margin: 10px 0 0; }
 .character-material-panel h4 { color: #f2ebdc; font-size: 14px; margin: 0 0 6px; }
 .character-material-panel p { color: #8e8474; font-size: 12px; margin: 0; }
 .character-material-list { list-style: none; margin: 0; padding: 0; }
