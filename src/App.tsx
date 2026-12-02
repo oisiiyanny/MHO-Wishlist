@@ -3211,6 +3211,7 @@ function App() {
   // キャラクターページには行かない（そのキャラの分の作成済みかどうかが分かるようにするため）。
   function goToEquipmentCharacter(character: string) {
     setEquipmentViewMode('by-character')
+    setExpandedEquipmentCharacters((prev) => prev.includes(character) ? prev : [...prev, character])
     window.setTimeout(() => {
       document.getElementById(`equipment-character-${character}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 50)
@@ -3251,6 +3252,8 @@ function App() {
   const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'in-progress' | 'complete' | 'craftable' | 'pinned'>('in-progress')
   const [equipmentViewMode, setEquipmentViewMode] = useState<'all' | 'by-character'>('by-character')
   const [selectedCharacterForMaterials, setSelectedCharacterForMaterials] = useState<string | null>(null)
+  // キャラ別の欄の開閉状態。開いている欄のキー（キャラ名、「その他」は 'other'）だけを持つ。初期値は空＝すべて閉じた状態。
+  const [expandedEquipmentCharacters, setExpandedEquipmentCharacters] = useState<string[]>([])
   const [equipmentKindFilter, setEquipmentKindFilter] = useState<'all' | 'weapon' | 'armor'>('all')
   const [materialFilter, setMaterialFilter] = useState<'all' | 'missing' | 'complete'>('all')
   const [backupMessage, setBackupMessage] = useState('')
@@ -5625,18 +5628,23 @@ function App() {
           {selectedCharacterForMaterials !== null && (
             <p className="character-filter-notice">{selectedCharacterForMaterials}の装備だけ表示中 <button type="button" className="link-button" onClick={() => setSelectedCharacterForMaterials(null)}>解除</button></p>
           )}
-          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。上のキャラのアイコンを押すと、そのキャラの装備だけに絞り込んで、足りない素材の合計が見れます。</p>
+          <p className="equipment-hint">必要素材を押すと、その素材の所持数が1増えます。−を押すと1減ります。キャラ別では、キャラのアイコンを押すとそのキャラの欄に移動します。欄の見出しを押すと、その欄が開く・閉じます。上のキャラのアイコンを押すと、そのキャラの装備だけに絞り込んで、足りない素材の合計が見れます。</p>
           <div className="equipment-list">
             {equipmentViewMode === 'all' ? (
               <>{visibleEquipment.map((item) => renderEquipmentRow(item))}</>
             ) : (
               <>
-                {equipmentCharacterSections.map((section) => (
+                {equipmentCharacterSections.map((section) => {
+                  const sectionKey = section.character === '' ? 'other' : section.character
+                  // 上部のアイコンで絞り込んだキャラの欄は自動で開く。解除したら expanded の状態に戻る。
+                  const isOpen = expandedEquipmentCharacters.includes(sectionKey) || selectedCharacterForMaterials === section.character
+                  return (
                   <section key={section.character === '' ? 'others' : section.character} id={section.character === '' ? undefined : `equipment-character-${section.character}`} className="equipment-character-section">
-                    <h4>{section.character !== '' && (characterImages[section.character] ?? []).map((src, index) => (<img key={index} className="equipment-character-section-icon" src={src} alt={section.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : section.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}{section.character === '' ? 'その他（キャラなし）' : section.character}<span>（{section.items.length}件）</span></h4>
-                    {section.items.map((item) => renderEquipmentRow(item, section.character === '' ? undefined : section.character))}
+                    <h4><button type="button" className="equipment-character-section-toggle" aria-expanded={isOpen} aria-label={`${section.character === '' ? 'その他（キャラなし）' : section.character}の欄を${isOpen ? '閉じる' : '開く'}`} onClick={() => setExpandedEquipmentCharacters((prev) => prev.includes(sectionKey) ? prev.filter((key) => key !== sectionKey) : [...prev, sectionKey])}>{isOpen ? '▾' : '▸'} {section.character !== '' && (characterImages[section.character] ?? []).map((src, index) => (<img key={index} className="equipment-character-section-icon" src={src} alt={section.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : section.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />))}{section.character === '' ? 'その他（キャラなし）' : section.character}<span>（{section.items.length}件）</span></button></h4>
+                    {isOpen && section.items.map((item) => renderEquipmentRow(item, section.character === '' ? undefined : section.character))}
                   </section>
-                ))}
+                  )
+                })}
               </>
             )}
             {visibleEquipment.length === 0 && <p className="empty-state">該当する装備はありません。</p>}
