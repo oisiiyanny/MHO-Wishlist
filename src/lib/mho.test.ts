@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCraft, canCancel, canCraft, craftedCountOf, neededCountOf, setMissingMaterials, setProgress, withBestSetCharacter } from './mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, craftedCountOf, neededCountOf, setMissingMaterials, setProgress, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material } from './mho'
 
 const materials: Material[] = [
@@ -242,5 +242,135 @@ describe('人数分作成（必要数が複数）', () => {
     // 1個作った状態でも取り消しできる（進捗100%でなくてもよい）
     expect(canCancel(makeEquipment({ progress: 33, preCraftProgress: 0, craftedCount: 1 }), materials)).toBe(true)
     expect(canCancel(makeEquipment({ progress: 33, preCraftProgress: 0, craftedCount: 0 }), materials)).toBe(false)
+  })
+})
+
+describe('upgradedCountOf（強化段階の数え方）', () => {
+  it('項目がない旧データは生産時の0とみなす', () => {
+    expect(upgradedCountOf(makeEquipment())).toBe(0)
+  })
+
+  it('項目があるデータはその値をそのまま使う', () => {
+    expect(upgradedCountOf(makeEquipment({ upgradedTo: 3 }))).toBe(3)
+  })
+
+  it('負の数や小数は0以上の整数に直す', () => {
+    expect(upgradedCountOf(makeEquipment({ upgradedTo: -2 }))).toBe(0)
+    expect(upgradedCountOf(makeEquipment({ upgradedTo: 1.8 }))).toBe(1)
+  })
+})
+
+describe('canUpgrade（強化できるかどうか）', () => {
+  const stage = [{ name: '竜の上鱗', required: 2 }, { name: '獄炎石', required: 3 }]
+  const crafted = makeEquipment({ progress: 100, craftedCount: 1 })
+
+  it('作成が終わっていて段階の素材がそろっていれば強化できる', () => {
+    const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 20 } : m))
+    expect(canUpgrade(crafted, enough, stage)).toBe(true)
+  })
+
+  it('未作成の装備は強化できない', () => {
+    const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 20 } : m))
+    expect(canUpgrade(makeEquipment({ progress: 85, craftedCount: 0 }), enough, stage)).toBe(false)
+  })
+
+  it('段階の素材が足りないときは強化できない', () => {
+    expect(canUpgrade(crafted, materials, [{ name: '竜の上鱗', required: 13 }, { name: '獄炎石', required: 3 }])).toBe(false)
+  })
+
+  it('段階の素材が素材管理にないときは強化できない', () => {
+    expect(canUpgrade(crafted, materials, [{ name: '存在しない素材', required: 1 }])).toBe(false)
+  })
+
+  it('強化段階がない（段階の素材が空の）装備は強化できない', () => {
+    const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 20 } : m))
+    expect(canUpgrade(crafted, enough, [])).toBe(false)
+  })
+
+  it('必要数が2個の装備は2個分の素材が必要', () => {
+    const two = makeEquipment({ progress: 100, craftedCount: 2, bestSetCharacters: ['主人公', 'エンショウ'] })
+    const oneCopy = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 2 } : m))
+    expect(canUpgrade(two, oneCopy, stage, 2)).toBe(false)
+    const twoCopies = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 4 } : m))
+    expect(canUpgrade(two, twoCopies, stage, 2)).toBe(true)
+  })
+})
+
+describe('applyUpgrade（強化の実行）', () => {
+  const stage = [{ name: '竜の上鱗', required: 2 }, { name: '獄炎石', required: 3 }]
+  const crafted = makeEquipment({ progress: 100, craftedCount: 1 })
+  const enough = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 20 } : m))
+
+  it('段階の素材を消費し、強化段階が1増える（進捗・作成済み個数は変わらない）', () => {
+    const result = applyUpgrade([crafted], enough, 'eq-1', stage)
+    expect(result).not.toBeNull()
+    expect(result?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(18)
+    expect(result?.materials.find((m) => m.id === 'mat-ore')?.owned).toBe(12)
+    const upgraded = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(upgraded?.upgradedTo).toBe(1)
+    expect(upgraded?.progress).toBe(100)
+    expect(upgraded?.craftedCount).toBe(1)
+  })
+
+  it('強化できない装備は null を返し、元のデータを変えない', () => {
+    const result = applyUpgrade([crafted], materials, 'eq-1', [{ name: '竜の上鱗', required: 13 }, { name: '獄炎石', required: 3 }])
+    expect(result).toBeNull()
+    expect(materials.find((m) => m.id === 'mat-scale')?.owned).toBe(12)
+  })
+
+  it('強化を繰り返すと段階が1つずつ上がる', () => {
+    const first = applyUpgrade([crafted], enough, 'eq-1', stage)
+    expect(first?.equipment.find((e) => e.id === 'eq-1')?.upgradedTo).toBe(1)
+    const second = applyUpgrade(first?.equipment ?? [], first?.materials ?? [], 'eq-1', stage)
+    expect(second?.equipment.find((e) => e.id === 'eq-1')?.upgradedTo).toBe(2)
+    expect(second?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(16)
+  })
+
+  it('必要数が2個の装備は1段階で2個分の素材を消費する', () => {
+    const two = makeEquipment({ progress: 100, craftedCount: 2, bestSetCharacters: ['主人公', 'エンショウ'] })
+    const rich = materials.map((m) => (m.id === 'mat-scale' ? { ...m, owned: 20 } : m))
+    const result = applyUpgrade([two], rich, 'eq-1', stage, 2)
+    expect(result?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(16)
+    expect(result?.equipment.find((e) => e.id === 'eq-1')?.upgradedTo).toBe(1)
+  })
+})
+
+describe('canCancelUpgrade・applyCancelUpgrade（強化取り消し）', () => {
+  const stage = [{ name: '竜の上鱗', required: 2 }, { name: '獄炎石', required: 3 }]
+  const upgraded = makeEquipment({ progress: 100, craftedCount: 1, upgradedTo: 2 })
+
+  it('強化していない装備は取り消しできない', () => {
+    expect(canCancelUpgrade(makeEquipment({ progress: 100, craftedCount: 1 }), materials, stage)).toBe(false)
+  })
+
+  it('強化済みで段階の素材が素材管理にあれば取り消しできる', () => {
+    expect(canCancelUpgrade(upgraded, materials, stage)).toBe(true)
+  })
+
+  it('段階の素材が削除されている装備は取り消しできない', () => {
+    expect(canCancelUpgrade(upgraded, materials, [{ name: '存在しない素材', required: 1 }])).toBe(false)
+  })
+
+  it('取り消すと段階の素材が返却され、強化段階が1減る', () => {
+    const result = applyCancelUpgrade([upgraded], materials, 'eq-1', stage)
+    expect(result).not.toBeNull()
+    expect(result?.materials.find((m) => m.id === 'mat-scale')?.owned).toBe(14)
+    expect(result?.materials.find((m) => m.id === 'mat-ore')?.owned).toBe(18)
+    const downgraded = result?.equipment.find((e) => e.id === 'eq-1')
+    expect(downgraded?.upgradedTo).toBe(1)
+    expect(downgraded?.progress).toBe(100)
+    expect(downgraded?.craftedCount).toBe(1)
+  })
+
+  it('取り消しを繰り返すと生産時に戻る（0より下がらない）', () => {
+    const first = applyCancelUpgrade([upgraded], materials, 'eq-1', stage)
+    expect(first?.equipment.find((e) => e.id === 'eq-1')?.upgradedTo).toBe(1)
+    const second = applyCancelUpgrade(first?.equipment ?? [], first?.materials ?? [], 'eq-1', stage)
+    expect(second?.equipment.find((e) => e.id === 'eq-1')?.upgradedTo).toBe(0)
+    expect(applyCancelUpgrade(second?.equipment ?? [], second?.materials ?? [], 'eq-1', stage)).toBeNull()
+  })
+
+  it('取り消しできない装備は null を返す', () => {
+    expect(applyCancelUpgrade([makeEquipment()], materials, 'eq-1', stage)).toBeNull()
   })
 })

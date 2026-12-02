@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCraft, bestSetCharactersOf, canCancel, canCraft, copiesRegisteredOf, craftedCountOf, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, withBestSetCharacter } from './lib/mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, copiesRegisteredOf, craftedCountOf, neededCountOf, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -3144,6 +3144,9 @@ function migrateCopyCounts(storedEquipment: Equipment[], storedMaterials: Materi
     if (item.craftedCount === undefined || item.copiesRegistered === undefined) {
       next = { ...next, craftedCount: crafted, copiesRegistered: next.copiesRegistered ?? registered }
     }
+    if (item.upgradedTo === undefined) {
+      next = { ...next, upgradedTo: 0 }
+    }
     if (item.preCraftProgress !== undefined && crafted < needed) {
       const expected = Math.round((crafted / needed) * 100)
       if (next.progress !== expected) next = { ...next, progress: expected }
@@ -3260,6 +3263,10 @@ function App() {
   const [showConfirmDialog, setShowConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [cancellingEquipment, setCancellingEquipment] = useState<string | null>(null)
   const [showCancelConfirmDialog, setShowCancelConfirmDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const [upgradingEquipment, setUpgradingEquipment] = useState<string | null>(null)
+  const [showUpgradeDialog, setShowUpgradeDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
+  const [cancellingUpgradeEquipment, setCancellingUpgradeEquipment] = useState<string | null>(null)
+  const [showCancelUpgradeDialog, setShowCancelUpgradeDialog] = useState<{equipmentId: string, equipmentName: string} | null>(null)
   const [editingEquipment, setEditingEquipment] = useState<{ id: string; name: string; type: string } | null>(null)
   const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; required: number } | null>(null)
   const [ownedDraft, setOwnedDraft] = useState<Record<string, string>>({})
@@ -4148,7 +4155,7 @@ function App() {
     const nextMaterials = [...materials]
     const requirements = registerCatalogMaterials(nextMaterials, catalogMaterials, extraMaterials, copies)
     setMaterials(nextMaterials)
-    setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: 0, icon, requirements, craftedCount: 0, copiesRegistered: copies }])
+    setEquipment((items) => [...items, { id: crypto.randomUUID(), name, type, progress: 0, icon, requirements, craftedCount: 0, copiesRegistered: copies, upgradedTo: 0 }])
     setActionMessage(`「${name}」をウィッシュリストに追加しました。`)
   }
 
@@ -4171,7 +4178,7 @@ function App() {
       const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
       const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
       const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
-      newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies })
+      newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies, upgradedTo: 0 })
     })
     setMaterials(nextMaterials)
     setEquipment((items) => [...items, ...newEntries])
@@ -4286,7 +4293,7 @@ function App() {
         const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
         const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
         const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
-        newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies })
+        newEntries.push({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies, upgradedTo: 0 })
         return
       }
       const weapon = catalogWeapons.find((item) => item.name === baseName)
@@ -4294,7 +4301,7 @@ function App() {
         const upgradeMaterials = weapon.upgrades.flatMap((upgrade) => upgrade.materials)
         const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
         const requirements = registerCatalogMaterials(nextMaterials, weapon.materials, upgradeMaterials, copies)
-        newEntries.push({ id: crypto.randomUUID(), name: weapon.name, type: `武器・${weapon.weaponType}`, progress: 0, icon: '⚔', requirements, craftedCount: 0, copiesRegistered: copies })
+        newEntries.push({ id: crypto.randomUUID(), name: weapon.name, type: `武器・${weapon.weaponType}`, progress: 0, icon: '⚔', requirements, craftedCount: 0, copiesRegistered: copies, upgradedTo: 0 })
       }
     })
     if (newEntries.length === 0) return
@@ -4344,7 +4351,7 @@ function App() {
         const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
         const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
         const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
-        newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: `武器・${catalog.weaponType}`, progress: 0, icon: '⚔', requirements, craftedCount: 0, copiesRegistered: copies }, set.character))
+        newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: `武器・${catalog.weaponType}`, progress: 0, icon: '⚔', requirements, craftedCount: 0, copiesRegistered: copies, upgradedTo: 0 }, set.character))
         return
       }
       const catalog = catalogEquipment.find((item) => item.id === piece.catalogId)
@@ -4370,7 +4377,7 @@ function App() {
       const upgradeMaterials = catalog.upgrades.flatMap((upgrade) => upgrade.materials)
       const copies = 1 // 新しく追加する分は1個（あとから別キャラのセットを追加したときに増える）
       const requirements = registerCatalogMaterials(nextMaterials, catalog.materials, upgradeMaterials, copies)
-      newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies }, set.character))
+      newEntries.push(withBestSetCharacter({ id: crypto.randomUUID(), name: catalog.name, type: catalog.type, progress: 0, icon: '🛡', requirements, craftedCount: 0, copiesRegistered: copies, upgradedTo: 0 }, set.character))
     })
     if (newEntries.length === 0 && alreadyAddedNames.length === 0) return
     if (newEntries.length > 0 || increasedNames.length > 0) setMaterials(nextMaterials)
@@ -4583,6 +4590,66 @@ function App() {
     return { crafted: craftedCountOf(equip), needed: equipmentNeededCount(equip) }
   }
 
+  // 装備の図鑑エントリ（防具・武器のどちらか）。手入力の装備は図鑑にないため undefined。
+  function catalogEntryOf(equip: Equipment): CatalogEquipment | CatalogWeapon | undefined {
+    return catalogEquipment.find((item) => item.name === equip.name) ?? catalogWeapons.find((item) => item.name === equip.name)
+  }
+
+  // 強化段階の一覧（図鑑の upgrades）。図鑑にない装備や強化段階がない装備は空。
+  function upgradeStagesOf(equip: Equipment): { label: string; materials: CatalogMaterial[] }[] {
+    return catalogEntryOf(equip)?.upgrades ?? []
+  }
+
+  // 次の強化段階。最大まで強化済みなら undefined。
+  function nextUpgradeStageOf(equip: Equipment): { label: string; materials: CatalogMaterial[] } | undefined {
+    return upgradeStagesOf(equip)[upgradedCountOf(equip)]
+  }
+
+  // 今の強化段階（1つ前に強化した段階）。生産時は undefined。
+  function currentUpgradeStageOf(equip: Equipment): { label: string; materials: CatalogMaterial[] } | undefined {
+    const count = upgradedCountOf(equip)
+    return count > 0 ? upgradeStagesOf(equip)[count - 1] : undefined
+  }
+
+  function canUpgradeEquipment(equipmentId: string): boolean {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return false
+    const next = nextUpgradeStageOf(equip)
+    if (!next) return false
+    return canUpgrade(equip, materials, next.materials, equipmentNeededCount(equip))
+  }
+
+  function canCancelUpgradeEquipment(equipmentId: string): boolean {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return false
+    const current = currentUpgradeStageOf(equip)
+    if (!current) return false
+    return canCancelUpgrade(equip, materials, current.materials)
+  }
+
+  // 強化確認ダイアログ用：次の段階の素材の合計個数と、そろっている種類数・全種類数を返す。
+  // 合計個数は必要数個分（複数キャラで使う装備はその人数分）の素材を数える。
+  function upgradeDialogInfo(equipmentId: string): { total: number; done: number; kinds: number; needed: number } {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return { total: 0, done: 0, kinds: 0, needed: 1 }
+    const next = nextUpgradeStageOf(equip)
+    const needed = equipmentNeededCount(equip)
+    if (!next) return { total: 0, done: 0, kinds: 0, needed }
+    return {
+      total: next.materials.reduce((sum, material) => sum + material.required * needed, 0),
+      done: next.materials.filter((material) => (materials.find((mat) => mat.name === material.name)?.owned ?? 0) >= material.required * needed).length,
+      kinds: next.materials.length,
+      needed,
+    }
+  }
+
+  // 強化取り消し確認ダイアログ用：必要数を返す。
+  function cancelUpgradeDialogInfo(equipmentId: string): { needed: number } {
+    const equip = equipment.find((e) => e.id === equipmentId)
+    if (!equip) return { needed: 1 }
+    return { needed: equipmentNeededCount(equip) }
+  }
+
   function canCancelCraft(equipmentId: string): boolean {
     const equip = equipment.find((e) => e.id === equipmentId)
     if (!equip) return false
@@ -4667,6 +4734,85 @@ function App() {
 
   function cancelCancelCraft() {
     setShowCancelConfirmDialog(null)
+  }
+
+  function handleUpgradeRequest(equipmentId: string, equipmentName: string) {
+    if (upgradingEquipment) return
+    if (!canUpgradeEquipment(equipmentId)) {
+      setActionMessage('素材が不足しているため強化できません。')
+      return
+    }
+    setShowUpgradeDialog({ equipmentId, equipmentName })
+  }
+
+  function confirmUpgrade() {
+    if (!showUpgradeDialog || upgradingEquipment) return
+    const { equipmentId } = showUpgradeDialog
+    setUpgradingEquipment(equipmentId)
+    setShowUpgradeDialog(null)
+
+    const equip = equipment.find((e) => e.id === equipmentId)
+    const next = equip ? nextUpgradeStageOf(equip) : undefined
+    if (!equip || !next) {
+      setUpgradingEquipment(null)
+      setActionMessage('強化できません。')
+      return
+    }
+
+    const result = applyUpgrade(equipment, materials, equipmentId, next.materials, equipmentNeededCount(equip))
+    if (!result) {
+      setUpgradingEquipment(null)
+      setActionMessage('素材が不足しているため強化できません。')
+      return
+    }
+    setMaterials(result.materials)
+    setEquipment(result.equipment)
+
+    setUpgradingEquipment(null)
+    setActionMessage(`装備を強化しました！${next.label}になりました。素材を消費しました。`)
+  }
+
+  function cancelUpgrade() {
+    setShowUpgradeDialog(null)
+  }
+
+  function handleCancelUpgradeRequest(equipmentId: string, equipmentName: string) {
+    if (!canCancelUpgradeEquipment(equipmentId)) {
+      setActionMessage('この装備は強化取り消しできません。')
+      return
+    }
+    setShowCancelUpgradeDialog({ equipmentId, equipmentName })
+  }
+
+  function confirmCancelUpgrade() {
+    if (!showCancelUpgradeDialog || cancellingUpgradeEquipment) return
+    const { equipmentId } = showCancelUpgradeDialog
+    setCancellingUpgradeEquipment(equipmentId)
+    setShowCancelUpgradeDialog(null)
+
+    const equip = equipment.find((e) => e.id === equipmentId)
+    const current = equip ? currentUpgradeStageOf(equip) : undefined
+    if (!equip || !current) {
+      setCancellingUpgradeEquipment(null)
+      setActionMessage('強化の取り消しができません。')
+      return
+    }
+
+    const result = applyCancelUpgrade(equipment, materials, equipmentId, current.materials, equipmentNeededCount(equip))
+    if (!result) {
+      setCancellingUpgradeEquipment(null)
+      setActionMessage('強化の取り消しができません。')
+      return
+    }
+    setMaterials(result.materials)
+    setEquipment(result.equipment)
+
+    setCancellingUpgradeEquipment(null)
+    setActionMessage('装備の強化を取り消しました。素材を返却しました。')
+  }
+
+  function cancelCancelUpgrade() {
+    setShowCancelUpgradeDialog(null)
   }
 
   function isAuthRateLimitError(error: unknown): boolean {
@@ -4945,6 +5091,38 @@ function App() {
                 {cancellingEquipment ? '処理中...' : 'はい'}
               </button>
               <button className="dialog-button cancel" onClick={cancelCancelCraft} disabled={!!cancellingEquipment}>
+                いいえ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showUpgradeDialog && (
+        <div className="dialog-overlay" onClick={cancelUpgrade}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>装備を強化しますか？</h3>
+            <p>{(() => { const equip = equipment.find((e) => e.id === showUpgradeDialog.equipmentId); const next = equip ? nextUpgradeStageOf(equip) : undefined; const info = upgradeDialogInfo(showUpgradeDialog.equipmentId); if (!next) return '強化できません。'; if (info.needed <= 1) return `${showUpgradeDialog.equipmentName}を${next.label}に強化すると、必要素材（合計 ${info.total}個）を消費します。素材が ${info.done}/${info.kinds}種そろっています。`; return `${showUpgradeDialog.equipmentName}を${next.label}に強化すると、必要素材（合計 ${info.total}個、必要数 ${info.needed}個分）を消費します。素材が ${info.done}/${info.kinds}種そろっています。` })()}</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmUpgrade} disabled={!!upgradingEquipment}>
+                {upgradingEquipment ? '処理中...' : 'はい'}
+              </button>
+              <button className="dialog-button cancel" onClick={cancelUpgrade} disabled={!!upgradingEquipment}>
+                いいえ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showCancelUpgradeDialog && (
+        <div className="dialog-overlay" onClick={cancelCancelUpgrade}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>装備の強化を取り消しますか？</h3>
+            <p>{(() => { const equip = equipment.find((e) => e.id === showCancelUpgradeDialog.equipmentId); const current = equip ? currentUpgradeStageOf(equip) : undefined; const info = cancelUpgradeDialogInfo(showCancelUpgradeDialog.equipmentId); if (!current) return '強化の取り消しができません。'; if (info.needed <= 1) return `${showCancelUpgradeDialog.equipmentName}の${current.label}への強化を取り消すと、消費した素材が返却されます。`; return `${showCancelUpgradeDialog.equipmentName}の${current.label}への強化を1段階分取り消すと、1段階分の素材（必要数 ${info.needed}個分）が返却されます。` })()}</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmCancelUpgrade} disabled={!!cancellingUpgradeEquipment}>
+                {cancellingUpgradeEquipment ? '処理中...' : 'はい'}
+              </button>
+              <button className="dialog-button cancel" onClick={cancelCancelUpgrade} disabled={!!cancellingUpgradeEquipment}>
                 いいえ
               </button>
             </div>
@@ -5291,6 +5469,37 @@ function App() {
                     <input name="required" type="number" min="1" placeholder="必要数" required />
                     <button type="submit">追加</button>
                   </form>
+                  {isEquipmentComplete(item) && upgradeStagesOf(item).length > 0 && (
+                    <div className="upgrade-section">
+                      <small>強化：現在 {currentUpgradeStageOf(item)?.label ?? '生産時'}{nextUpgradeStageOf(item) ? ` → 次は ${nextUpgradeStageOf(item)?.label}` : '（最大まで強化済み）'}{equipmentNeededCount(item) > 1 ? `（必要数 ${equipmentNeededCount(item)}個分）` : ''}</small>
+                      {nextUpgradeStageOf(item) && (
+                        <div className="requirements">
+                          次の強化素材:
+                          {nextUpgradeStageOf(item)?.materials.map((stageMaterial) => {
+                            const material = materials.find((mat) => mat.name === stageMaterial.name)
+                            const needed = stageMaterial.required * equipmentNeededCount(item)
+                            const owned = material?.owned ?? 0
+                            return (
+                              <span className={owned >= needed ? 'requirement complete' : 'requirement missing'} key={stageMaterial.name}>
+                                {stageMaterial.name} {owned}/{needed}
+                              </span>
+                            )
+                          })}
+                        </div>
+                      )}
+                      {!nextUpgradeStageOf(item) && <small>最大まで強化済みです。</small>}
+                      {canUpgradeEquipment(item.id) && (
+                        <button type="button" className="upgrade-button" onClick={() => handleUpgradeRequest(item.id, item.name)} disabled={upgradingEquipment === item.id} aria-label={`${item.name}を強化`}>
+                          {upgradingEquipment === item.id ? '処理中...' : '⬆ 強化する'}
+                        </button>
+                      )}
+                      {canCancelUpgradeEquipment(item.id) && (
+                        <button type="button" className="unupgrade-button" onClick={() => handleCancelUpgradeRequest(item.id, item.name)} disabled={cancellingUpgradeEquipment === item.id} aria-label={`${item.name}の強化を取り消す`}>
+                          {cancellingUpgradeEquipment === item.id ? '処理中...' : '× 強化を取り消す'}
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
                 <strong className="progress-value">{item.progress}%</strong>
                 {canCraftEquipment(item.id) && (

@@ -90,6 +90,67 @@
   cursor: not-allowed;
 }
 
+/* 強化機能 */
+.upgrade-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #4a4030;
+}
+
+.upgrade-section .requirements {
+  margin-top: 4px;
+}
+
+.upgrade-button {
+  color: #f0cd6e;
+  background: rgba(232, 184, 75, 0.15);
+  border: 1px solid #725126;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  margin-right: 8px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.upgrade-button:hover:not(:disabled) {
+  background: rgba(232, 184, 75, 0.25);
+  border-color: #a8832f;
+}
+
+.upgrade-button:disabled {
+  color: #766e61;
+  background: rgba(232, 184, 75, 0.05);
+  border-color: #4a4030;
+  cursor: not-allowed;
+}
+
+.unupgrade-button {
+  color: #e9a054;
+  background: rgba(233, 160, 84, 0.15);
+  border: 1px solid #a9784a;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  margin-right: 8px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.unupgrade-button:hover:not(:disabled) {
+  background: rgba(233, 160, 84, 0.25);
+  border-color: #c98c54;
+}
+
+.unupgrade-button:disabled {
+  color: #766e61;
+  background: rgba(233, 160, 84, 0.05);
+  border-color: #4a4030;
+  cursor: not-allowed;
+}
+
 .action-message {
   margin: 10px 0 -6px;
   color: #b8d18b;

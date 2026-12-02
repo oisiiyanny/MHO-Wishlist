@@ -3,7 +3,7 @@
 // ここでは画面の状態（useState）を触らない。データを受け取り、新しいデータを返すだけ。
 
 export type Requirement = { materialId: string; required: number }
-export type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number; bestSetCharacters?: string[]; craftedCount?: number; copiesRegistered?: number }
+export type Equipment = { id: string; name: string; type: string; progress: number; icon: string; requirements: Requirement[]; preCraftProgress?: number; bestSetCharacters?: string[]; craftedCount?: number; copiesRegistered?: number; upgradedTo?: number }
 export type Material = { id: string; name: string; owned: number; required: number }
 export type EquipmentSet = { id: string; name: string; equipmentIds: string[] }
 
@@ -90,6 +90,64 @@ export function applyCancelCraft(equipment: Equipment[], materials: Material[], 
     return req ? { ...mat, owned: mat.owned + req.required } : mat
   })
   const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, progress: eq.preCraftProgress as number, craftedCount: Math.max(craftedCountOf(eq) - 1, 0) } : eq))
+  return { equipment: nextEquipment, materials: nextMaterials }
+}
+
+export type UpgradeStageMaterial = { name: string; required: number }
+
+// 今までに強化した段階の数。旧データ（項目なし）は生産時の0として扱う。
+// 壊れた値（数値以外・負の数）も0として扱う。
+export function upgradedCountOf(equip: Equipment): number {
+  return typeof equip.upgradedTo === 'number' ? Math.max(Math.floor(equip.upgradedTo), 0) : 0
+}
+
+// 強化できるかどうか。作成が終わっている（必要数まで作り済み）ことが条件。
+// 次の段階の素材がすべて素材管理にあり、必要数×個数分そろっていること。
+// 段階の素材が空（強化段階がない・最大まで強化済み）のときは強化できない。
+export function canUpgrade(equip: Equipment, materials: Material[], stageMaterials: UpgradeStageMaterial[], neededCount = 1): boolean {
+  if (craftedCountOf(equip) < Math.max(neededCount, 1)) return false
+  if (stageMaterials.length === 0) return false
+  const copies = Math.max(neededCount, 1)
+  return stageMaterials.every((stage) => {
+    const mat = materials.find((m) => m.name === stage.name)
+    if (!mat) return false
+    return mat.owned >= stage.required * copies
+  })
+}
+
+// 強化を取り消せるかどうか。1段階以上強化してあり、今の段階の素材が
+// すべて素材管理にあること（削除された素材があるときは取り消せない）。
+export function canCancelUpgrade(equip: Equipment, materials: Material[], stageMaterials: UpgradeStageMaterial[]): boolean {
+  if (upgradedCountOf(equip) <= 0) return false
+  if (stageMaterials.length === 0) return false
+  return stageMaterials.every((stage) => materials.some((m) => m.name === stage.name))
+}
+
+// 強化を1段階だけ実行する。段階の素材を必要数個分だけ消費し、強化段階を1増やす。
+// 強化できない場合は null を返す。元の配列は変更しない。進捗・作成済み個数は変えない。
+export function applyUpgrade(equipment: Equipment[], materials: Material[], equipmentId: string, stageMaterials: UpgradeStageMaterial[], neededCount = 1): { equipment: Equipment[]; materials: Material[] } | null {
+  const equip = equipment.find((e) => e.id === equipmentId)
+  if (!equip || !canUpgrade(equip, materials, stageMaterials, neededCount)) return null
+  const copies = Math.max(neededCount, 1)
+  const nextMaterials = materials.map((mat) => {
+    const stage = stageMaterials.find((s) => s.name === mat.name)
+    return stage ? { ...mat, owned: Math.max(mat.owned - stage.required * copies, 0) } : mat
+  })
+  const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, upgradedTo: upgradedCountOf(eq) + 1 } : eq))
+  return { equipment: nextEquipment, materials: nextMaterials }
+}
+
+// 強化取り消しを1段階だけ実行する。今の段階の素材を必要数個分だけ返却し、強化段階を1減らす。
+// 取り消しできない場合は null を返す。元の配列は変更しない。進捗・作成済み個数は変えない。
+export function applyCancelUpgrade(equipment: Equipment[], materials: Material[], equipmentId: string, stageMaterials: UpgradeStageMaterial[], neededCount = 1): { equipment: Equipment[]; materials: Material[] } | null {
+  const equip = equipment.find((e) => e.id === equipmentId)
+  if (!equip || !canCancelUpgrade(equip, materials, stageMaterials)) return null
+  const copies = Math.max(neededCount, 1)
+  const nextMaterials = materials.map((mat) => {
+    const stage = stageMaterials.find((s) => s.name === mat.name)
+    return stage ? { ...mat, owned: mat.owned + stage.required * copies } : mat
+  })
+  const nextEquipment = equipment.map((eq) => (eq.id === equipmentId ? { ...eq, upgradedTo: Math.max(upgradedCountOf(eq) - 1, 0) } : eq))
   return { equipment: nextEquipment, materials: nextMaterials }
 }
 
