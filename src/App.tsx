@@ -2476,7 +2476,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '857', element: '水 428', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種泥魚竜の鱗Ⅴ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '988', element: '水 494', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種泥魚竜の鱗Ⅵ', required: 4 }, { name: '融光種泥魚竜の甲殻Ⅵ', required: 4 }] },
   ], upgradeNote: 'R8からは融光種ウォーターキャノンに改名します。' },
-  { id: 'catalog-wpn-radiant-kagachi-boar', name: '融光種カガチノシシⅢ', weaponType: 'ヘビィボウガン', feature: '雷属性のヘビィボウガン。主人公の最強装備（雷属性）に使う。', attack: 251, element: '雷 126', crit: '5.2%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-wpn-radiant-kagachi-boar', name: '融光種カガチノシシⅢ', weaponType: 'ヘビィボウガン', feature: '雷属性のヘビィボウガン。主人公の最強装備（雷属性）はイルミナルアサルトを使う。', attack: 251, element: '雷 126', crit: '5.2%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }], upgrades: [
     { label: 'R8・Ⅲ（強化）', attack: '318', element: '雷 159', crit: '5.6%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '394', element: '雷 197', crit: '6.0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
     { label: 'R10・Ⅳ（強化）', attack: '479', element: '雷 240', crit: '6.4%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅳ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅳ', required: 3 }] },
@@ -2485,7 +2485,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '787', element: '雷 394', crit: '7.6%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '908', element: '雷 454', crit: '8.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅵ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-rosettes', name: 'ロゼッテスⅢ', weaponType: 'ヘビィボウガン', feature: '氷属性のヘビィボウガン。主人公の最強装備（氷属性）に使う。通常種レイギエナの武器。', attack: 346, element: '氷 173', crit: '0%', rarity: 8, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-wpn-rosettes', name: 'ロゼッテスⅢ', weaponType: 'ヘビィボウガン', feature: '氷属性のヘビィボウガン。主人公の最強装備（氷属性）はカーディアーカを使う。通常種レイギエナの武器。', attack: 346, element: '氷 173', crit: '0%', rarity: 8, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9・Ⅲ（強化）', attack: '429', element: '氷 215', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
     { label: 'R10・Ⅳ（強化）', attack: '521', element: '氷 261', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅳ', required: 3 }, { name: 'レイギエナの爪Ⅳ', required: 3 }] },
     { label: 'R11・Ⅳ（強化）', attack: '624', element: '氷 312', crit: '0%', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'レイギエナの皮Ⅳ', required: 4 }, { name: 'レイギエナの爪Ⅳ', required: 4 }] },
@@ -2493,7 +2493,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '857', element: '氷 428', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'レイギエナの皮Ⅴ', required: 4 }, { name: 'レイギエナの爪Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '988', element: '氷 494', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: 'レイギエナの皮Ⅵ', required: 4 }, { name: 'レイギエナの爪Ⅵ', required: 4 }] },
   ], upgradeNote: 'R10からはロゼッテス改に改名します。' },
-  { id: 'catalog-wpn-ryukotsu-cannon', name: '龍骨砲Ⅰ', weaponType: 'ヘビィボウガン', feature: '龍属性のヘビィボウガン。主人公の最強装備（龍属性）に使う。', attack: 111, element: '龍 55', crit: '0%', rarity: 4, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '太古の大骨', required: 1 }], upgrades: [
+  { id: 'catalog-wpn-ryukotsu-cannon', name: '龍骨砲Ⅰ', weaponType: 'ヘビィボウガン', feature: '龍属性のヘビィボウガン。主人公の最強装備（龍属性）は黒鋼の砲筒を使う。', attack: 111, element: '龍 55', crit: '0%', rarity: 4, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '太古の大骨', required: 1 }], upgrades: [
     { label: 'R5・Ⅰ（強化）', attack: '154', element: '龍 77', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }, { name: '太古の大骨', required: 2 }] },
     { label: 'R6・Ⅱ（強化）', attack: '206', element: '龍 103', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }, { name: '太古の大骨', required: 2 }] },
     { label: 'R7・Ⅱ（強化）', attack: '268', element: '龍 134', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '竜骨【小】', required: 3 }, { name: '太古の大骨', required: 3 }] },
@@ -2505,7 +2505,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '839', element: '龍 419', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '967', element: '龍 484', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-ryukotsu-greatsword', name: '龍骨大剣Ⅰ', weaponType: '大剣', feature: '龍属性の大剣。エンショウの最強装備に使う。', attack: 111, element: '龍 55', crit: '0%', rarity: 4, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '太古の大骨', required: 1 }], upgrades: [
+  { id: 'catalog-wpn-ryukotsu-greatsword', name: '龍骨大剣Ⅰ', weaponType: '大剣', feature: '龍属性の大剣。エンショウの最強装備は融光種塊剣ラドバルクを使う。', attack: 111, element: '龍 55', crit: '0%', rarity: 4, materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '太古の大骨', required: 1 }], upgrades: [
     { label: 'R5・Ⅰ（強化）', attack: '154', element: '龍 77', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }, { name: '太古の大骨', required: 2 }] },
     { label: 'R6・Ⅱ（強化）', attack: '206', element: '龍 103', crit: '0%', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }, { name: '太古の大骨', required: 2 }] },
     { label: 'R7・Ⅱ（強化）', attack: '268', element: '龍 134', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '竜骨【小】', required: 3 }, { name: '太古の大骨', required: 3 }] },
@@ -2526,7 +2526,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '884', element: '雷 442', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1019', element: '雷 510', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅵ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-hiryu-katana', name: '飛竜刀【紅葉】Ⅱ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備に使う。', attack: 201, element: '火 100', crit: '3.6%', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-hiryu-katana', name: '飛竜刀【紅葉】Ⅱ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備では融光種飛竜刀【朱】を使う。', attack: 201, element: '火 100', crit: '3.6%', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
     { label: 'R7・Ⅱ（強化）', attack: '261', element: '火 131', crit: '3.9%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の鱗Ⅱ', required: 3 }, { name: '火竜の甲殻Ⅱ', required: 3 }] },
     { label: 'R8・Ⅲ（強化）', attack: '331', element: '火 165', crit: '4.2%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '410', element: '火 205', crit: '4.5%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
@@ -2536,7 +2536,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '818', element: '火 409', crit: '5.7%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '火竜の鱗Ⅴ', required: 4 }, { name: '火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '944', element: '火 472', crit: '6.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '火竜の鱗Ⅵ', required: 4 }, { name: '火竜の甲殻Ⅵ', required: 4 }] },
   ], upgradeNote: 'R8からは飛竜刀【朱】に改名します。' },
-  { id: 'catalog-wpn-black-steel-dualblades', name: '黒鋼の双剣Ⅱ', weaponType: '双剣', feature: '龍属性の双剣。クレスの最強装備に使う。', attack: 206, element: '龍 103', crit: '0%', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }, { name: '大地の結晶', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-black-steel-dualblades', name: '黒鋼の双剣Ⅱ', weaponType: '双剣', feature: '龍属性の双剣。クレスの最強装備は融光種血吸いの鎖鎌を使う。', attack: 206, element: '龍 103', crit: '0%', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'マカライト鉱石', required: 2 }, { name: '大地の結晶', required: 2 }], upgrades: [
     { label: 'R7・Ⅱ（強化）', attack: '268', element: '龍 134', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'マカライト鉱石', required: 3 }, { name: '大地の結晶', required: 3 }] },
     { label: 'R8・Ⅲ（強化）', attack: '339', element: '龍 170', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'マカライト鉱石', required: 3 }, { name: '大地の結晶', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '420', element: '龍 210', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'マカライト鉱石', required: 3 }, { name: '大地の結晶', required: 3 }] },
