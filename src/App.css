@@ -624,6 +624,8 @@
 .wishlist-character-icon-button { padding: 0; border: none; background: none; cursor: pointer; display: inline-flex; border-radius: 6px; line-height: 0; }
 /* 最強装備ページで選択中のキャラクターのポートレートを押せるボタンにする。 */
 .character-filter-image-button { padding: 0; border: none; background: none; cursor: pointer; display: inline-flex; border-radius: 8px; line-height: 0; }
+/* 最強装備のセット名の横のキャラクターアイコンを押せるボタンにする。見た目は今までどおり（56×68px）。 */
+.character-title-image-button { padding: 0; border: none; background: none; cursor: pointer; display: inline-flex; border-radius: 8px; line-height: 0; }
 
 /* スマホ表示のレイアウト崩れ対策 (2026-11-30): 横にはみ出す要素の折り返し */
 @media (max-width: 700px) {

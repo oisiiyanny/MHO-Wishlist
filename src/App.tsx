@@ -3629,7 +3629,9 @@ function App() {
         <div className="catalog-info">
           <div className="character-title">
             {(characterImages[set.character] ?? []).map((src, index) => (
-              <img key={index} className="character-image" src={src} alt={set.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : set.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+              <button key={index} type="button" className="character-title-image-button" title={`${set.character}のページを見る`} aria-label={`${set.character}のページを見る`} onClick={() => goToCharacter(set.character)}>
+                <img className="character-image" src={src} alt={set.character === '主人公' ? (index === 0 ? '主人公（男性）' : '主人公（女性）') : set.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+              </button>
             ))}
             <strong>{set.name}</strong>
           </div>
