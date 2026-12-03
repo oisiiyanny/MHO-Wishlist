@@ -346,3 +346,13 @@ export function removePartyFromCollection(collection: PartyCollection, index: nu
   const activeIndex = base.activeIndex === index ? Math.max(index - 1, 0) : base.activeIndex > index ? base.activeIndex - 1 : base.activeIndex
   return { parties, activeIndex }
 }
+
+// パーティの名前を変える。空文字・空白だけの名前や、ほかのパーティと重複する名前は受け付けない（そのまま返す）。
+export function renamePartyInCollection(collection: PartyCollection, index: number, name: string): PartyCollection {
+  const base = migratePartyCollection(collection)
+  if (index < 0 || index >= base.parties.length) return base
+  const trimmed = name.trim()
+  if (trimmed === '') return base
+  if (base.parties.some((entry, i) => i !== index && entry.name.trim() === trimmed)) return base
+  return { ...base, parties: base.parties.map((entry, i) => i === index ? { ...entry, name: trimmed } : entry) }
+}

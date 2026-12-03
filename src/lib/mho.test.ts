@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
 
 const materials: Material[] = [
@@ -611,6 +611,15 @@ describe('パーティ編成（重複チェック）', () => {
       const removed = removePartyFromCollection(collection, 2)
       expect(removed.parties).toHaveLength(2)
       expect(removed.activeIndex).toBe(1)
+    })
+    it('パーティ名は空・空白だけ・重複は受け付けない', () => {
+      const two = addPartyToCollection(emptyPartyCollection())
+      expect(renamePartyInCollection(two, 1, '').parties[1].name).toBe('パーティ2')
+      expect(renamePartyInCollection(two, 1, '   ').parties[1].name).toBe('パーティ2')
+      expect(renamePartyInCollection(two, 1, 'パーティ1').parties[1].name).toBe('パーティ2')
+      expect(renamePartyInCollection(two, 1, 'パーティ1 ').parties[1].name).toBe('パーティ2')
+      expect(renamePartyInCollection(two, 1, '火パーティ').parties[1].name).toBe('火パーティ')
+      expect(renamePartyInCollection(two, 1, '  火パーティ  ').parties[1].name).toBe('火パーティ')
     })
   })
 })

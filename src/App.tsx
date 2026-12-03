@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, PartyCollection, PartyMember, PartyState, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -3343,9 +3343,11 @@ function App() {
   function goToEquipmentCharacter(character: string) {
     setEquipmentViewMode('by-character')
     setExpandedEquipmentCharacters((prev) => prev.includes(character) ? prev : [...prev, character])
-    window.setTimeout(() => {
-      document.getElementById(`equipment-character-${character}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 50)
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.getElementById(`equipment-character-${character}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    })
   }
   useEffect(() => {
     const onHashChange = () => {
@@ -3869,7 +3871,7 @@ function App() {
   }
   const activePartyName = partyCollection.parties[activePartyIndex]?.name ?? `パーティ${activePartyIndex + 1}`
   const renameActiveParty = (name: string) => {
-    setPartyCollection((prev) => ({ ...prev, parties: prev.parties.map((entry, index) => index === activePartyIndex ? { ...entry, name } : entry) }))
+    setPartyCollection((prev) => renamePartyInCollection(prev, activePartyIndex, name))
   }
   const addParty = () => {
     setPartyCollection((prev) => addPartyToCollection(prev))
@@ -3932,7 +3934,7 @@ function App() {
             )}
             {esouOption && (<p className="party-esou-note">{esouOption.label}：{esouOption.sets}（コア：{esouOption.core}）</p>)}
             {esouOption && esouTips.length > 0 && (<p className="party-esou-note">心得：{esouTips.join(' ')}</p>)}
-            <label className="party-select-label">Buddy <select aria-label={`${partySlotLabels[index]}のBuddy`} value={member.buddy} onChange={(event) => updatePartyMember(index, { ...member, buddy: event.target.value })}><option value="">未選択</option>{partyBuddies.map((buddy) => (<option key={buddy.name} value={buddy.name}>{partyBuddyDisplayName(buddy)}{buddy.typeJa !== '' ? `（${buddy.typeJa}）` : ''}</option>))}</select></label>
+            <label className="party-select-label">オトモ <select aria-label={`${partySlotLabels[index]}のオトモ`} value={member.buddy} onChange={(event) => updatePartyMember(index, { ...member, buddy: event.target.value })}><option value="">未選択</option>{partyBuddies.map((buddy) => (<option key={buddy.name} value={buddy.name}>{partyBuddyDisplayName(buddy)}{buddy.typeJa !== '' ? `（${buddy.typeJa}）` : ''}</option>))}</select></label>
             {selectedBuddy && (<p className="party-buddy-note">{selectedBuddy.effect}</p>)}
           </>
         )}
