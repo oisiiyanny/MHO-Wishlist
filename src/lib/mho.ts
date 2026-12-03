@@ -223,32 +223,47 @@ export function characterMissingMaterials(equipment: Equipment[], materials: Mat
   }).filter((entry) => entry.missing > 0).sort((a, b) => b.missing - a.missing)
 }
 
-// パーティ編成。メイン1人＋サブ3人の枠。各枠はキャラ・最強装備ビルド・Buddy（オトモ）の選択。
-export type PartyMember = { character: string; buildSetId: string; buddy: string }
+// パーティ編成。メイン1人＋サブ3人の枠。各枠はキャラ・最強装備ビルド・Buddy（オトモ）・絵装の選択。
+export type PartyMember = { character: string; buildSetId: string; buddy: string; esouChoice: string }
 export type PartyState = { main: PartyMember; subs: PartyMember[] }
 
 export function emptyPartyMember(): PartyMember {
-  return { character: '', buildSetId: '', buddy: '' }
+  return { character: '', buildSetId: '', buddy: '', esouChoice: '' }
 }
 
 export function emptyPartyState(): PartyState {
   return { main: emptyPartyMember(), subs: [emptyPartyMember(), emptyPartyMember(), emptyPartyMember()] }
 }
 
-// パーティの全メンバー（メイン＋サブ3人）。壊れた値の場合は空の枠で補う。
+// パーティの全メンバー（メイン＋サブ3人）。壊れた値の場合は空の枠で補う。古いデータにない絵装の選択は「おすすめ絵装」扱いにする。
 export function partyMembers(party: PartyState): PartyMember[] {
   if (!party || typeof party !== 'object') return [emptyPartyMember(), emptyPartyMember(), emptyPartyMember(), emptyPartyMember()]
-  const main = party.main && typeof party.main === 'object' ? party.main : emptyPartyMember()
-  const subs = Array.isArray(party.subs) ? party.subs.slice(0, 3) : []
+  const normalizeMember = (member: unknown): PartyMember => {
+    if (!member || typeof member !== 'object') return emptyPartyMember()
+    const m = member as Partial<PartyMember>
+    return {
+      character: typeof m.character === 'string' ? m.character : '',
+      buildSetId: typeof m.buildSetId === 'string' ? m.buildSetId : '',
+      buddy: typeof m.buddy === 'string' ? m.buddy : '',
+      esouChoice: typeof m.esouChoice === 'string' ? m.esouChoice : 'main',
+    }
+  }
+  const main = normalizeMember(party.main)
+  const subs = Array.isArray(party.subs) ? party.subs.slice(0, 3).map(normalizeMember) : []
   while (subs.length < 3) subs.push(emptyPartyMember())
-  return [main, ...subs.map((sub) => (sub && typeof sub === 'object' ? sub : emptyPartyMember()))]
+  return [main, ...subs]
 }
 
 // パーティの状態が正しい形かどうか（古いバックアップや壊れた値を読み込んだときのガード）。
 export function isValidPartyState(value: unknown): value is PartyState {
   if (!value || typeof value !== 'object') return false
   const party = value as PartyState
-  const memberOk = (member: unknown): member is PartyMember => Boolean(member && typeof member === 'object' && typeof (member as PartyMember).character === 'string' && typeof (member as PartyMember).buildSetId === 'string' && typeof (member as PartyMember).buddy === 'string')
+  const memberOk = (member: unknown): member is PartyMember => {
+    if (!member || typeof member !== 'object') return false
+    const m = member as Partial<PartyMember>
+    // esouChoice は push190 で追加した項目で、古いデータにはないのでなくてもよい。
+    return typeof m.character === 'string' && typeof m.buildSetId === 'string' && typeof m.buddy === 'string' && (m.esouChoice === undefined || typeof m.esouChoice === 'string')
+  }
   return memberOk(party.main) && Array.isArray(party.subs) && party.subs.length === 3 && party.subs.every(memberOk)
 }
 

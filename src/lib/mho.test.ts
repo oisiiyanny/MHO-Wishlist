@@ -518,7 +518,7 @@ describe('characterMissingMaterials（キャラの足りない素材）', () => 
 })
 
 describe('パーティ編成（重複チェック）', () => {
-  const party: PartyState = { main: { character: 'ミドリ', buildSetId: 'best-set-midori', buddy: 'Barim' }, subs: [{ character: 'フィーヤ', buildSetId: '', buddy: '' }, { character: 'リュウノスケ', buildSetId: '', buddy: '' }, { character: '', buildSetId: '', buddy: '' }] }
+  const party: PartyState = { main: { character: 'ミドリ', buildSetId: 'best-set-midori', buddy: 'Barim', esouChoice: 'main' }, subs: [{ character: 'フィーヤ', buildSetId: '', buddy: '', esouChoice: '' }, { character: 'リュウノスケ', buildSetId: '', buddy: '', esouChoice: '' }, { character: '', buildSetId: '', buddy: '', esouChoice: '' }] }
 
   it('空のパーティは重複なしでメンバーは4人分', () => {
     expect(partyHasDuplicateCharacter(emptyPartyState())).toBe(false)
@@ -526,7 +526,7 @@ describe('パーティ編成（重複チェック）', () => {
   })
 
   it('同じキャラが2つの枠に入ると重複あり', () => {
-    const dup: PartyState = { main: { character: 'ミドリ', buildSetId: '', buddy: '' }, subs: [{ character: 'ミドリ', buildSetId: '', buddy: '' }, emptyPartyMember(), emptyPartyMember()] }
+    const dup: PartyState = { main: { character: 'ミドリ', buildSetId: '', buddy: '', esouChoice: '' }, subs: [{ character: 'ミドリ', buildSetId: '', buddy: '', esouChoice: '' }, emptyPartyMember(), emptyPartyMember()] }
     expect(partyHasDuplicateCharacter(dup)).toBe(true)
     expect(partyHasDuplicateCharacter(party)).toBe(false)
   })
@@ -543,5 +543,20 @@ describe('パーティ編成（重複チェック）', () => {
     expect(isValidPartyState({ main: { character: 'ミドリ' } })).toBe(false)
     expect(isValidPartyState(null)).toBe(false)
     expect(partyMembers(null as unknown as PartyState)).toHaveLength(4)
+  })
+
+  it('絵装の選択は空で始まり、古いデータはおすすめ絵装扱いになる', () => {
+    expect(emptyPartyMember().esouChoice).toBe('')
+    const old = { main: { character: 'ミドリ', buildSetId: '', buddy: '' }, subs: [emptyPartyMember(), emptyPartyMember(), emptyPartyMember()] } as unknown as PartyState
+    expect(partyMembers(old)[0].esouChoice).toBe('main')
+    const explicit = { main: { character: 'ミドリ', buildSetId: '', buddy: '', esouChoice: '' }, subs: [emptyPartyMember(), emptyPartyMember(), emptyPartyMember()] }
+    expect(partyMembers(explicit)[0].esouChoice).toBe('')
+  })
+
+  it('絵装の選択がない古いデータも正しい形と判定する', () => {
+    const old = { main: { character: 'ミドリ', buildSetId: '', buddy: '' }, subs: [{ character: '', buildSetId: '', buddy: '' }, { character: '', buildSetId: '', buddy: '' }, { character: '', buildSetId: '', buddy: '' }] } as unknown as PartyState
+    expect(isValidPartyState(old)).toBe(true)
+    const broken = { main: { character: 'ミドリ', buildSetId: '', buddy: '', esouChoice: 1 }, subs: [emptyPartyMember(), emptyPartyMember(), emptyPartyMember()] } as unknown as PartyState
+    expect(isValidPartyState(broken)).toBe(false)
   })
 })

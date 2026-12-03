@@ -815,10 +815,8 @@
 .party-slots { display: grid; gap: 12px; margin: 12px 0; }
 .party-slot { border: 1px solid #3a342a; border-radius: 8px; padding: 12px; background: #1d1a14; }
 .party-slot h4 { margin: 0 0 8px; color: #F6CE6B; font-size: 14px; }
-.party-character-picker { display: flex; flex-wrap: wrap; gap: 6px; }
-.party-character-button { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; padding: 4px; color: #dccfbc; background: #29251e; border: 1px solid #443b2c; border-radius: 6px; cursor: pointer; font-size: 11px; }
-.party-character-button.selected { border-color: #E8B84B; box-shadow: 0 0 8px rgba(232, 184, 75, .35); }
-.party-character-button:disabled { opacity: .35; cursor: not-allowed; }
+.party-character-select { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.party-character-select .party-select-label { margin-top: 0; }
 .party-character-icons { display: flex; gap: 2px; }
 .party-character-icon { width: 28px; height: 34px; object-fit: cover; border-radius: 4px; }
 .party-character-meta { color: #8e8474; font-size: 12px; margin: 8px 0 0; }

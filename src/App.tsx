@@ -2963,6 +2963,57 @@ const characterEsou: Record<string, CharacterEsou> = {
   'ヘイズ': { core: '支援型＝アンジャナフ／メイン型＝トビカガチ（通常種。別候補：融光種ドスギルオス）', sets: '支援型＝恩恵4セット＋武技2セット／メイン型＝湧雷4セット＋武技2セット', tips: ['サブ運用では味方の大技に奥義を合わせる。', 'メイン運用では奥義の後に赤牙連斬りを続け、狩印の爆発による12ヒットを狙う。'], source: 'https://tori-game.com/heizuesou/' },
 }
 
+// パーティ用の絵装の選択肢。記事で確認できたものだけ（esou-data.md・characterEsou の内容）。
+// 「おすすめ絵装」が基本で、記事に「別案」や型別の選択肢があるキャラはそれも入れる。推測で絵装は作らない。
+type PartyEsouChoice = { id: string; label: string; sets: string; core: string }
+const partyEsouChoices: Record<string, PartyEsouChoice[]> = {
+  '主人公': [{ id: 'main', label: 'おすすめ絵装', sets: '武器と同じ属性4セット＋鋼龍の嵐威2セット（火：灼炎／水：水御／雷：湧雷／氷：氷霜／龍：破竜）', core: 'クシャルダオラ（火属性ならルガ・エアルダ）' }],
+  'エンショウ': [
+    { id: 'main', label: 'おすすめ絵装', sets: '破竜4セット＋猛力2セット', core: '融光種アンジャナフ（破壊済み部位を狙うならクシャルダオラ、溜めにくい相手にはディアブロス亜種、控えの奥義目的なら融光種リオレイア亜種・共鳴4セット）' },
+    { id: 'alt', label: '別案', sets: '破竜4セット＋鋼龍の嵐威2セット', core: '融光種アンジャナフ（破壊済み部位を狙うならクシャルダオラ、溜めにくい相手にはディアブロス亜種、控えの奥義目的なら融光種リオレイア亜種・共鳴4セット）' },
+  ],
+  'ブリックス': [{ id: 'main', label: 'おすすめ絵装', sets: '導き4セット＋湧雷2セット（百戦錬磨の師範Ⅰに到達後は湧雷2セットを追加）', core: 'ツィツィヤック' }],
+  'ミドリ': [
+    { id: 'main', label: 'おすすめ絵装', sets: '灼炎4セット＋武技2セット', core: 'ルガ・エアルダ（破壊済み部位を狙うならクシャルダオラ、代用：融光種リオレイア）' },
+    { id: 'resonance', label: '共鳴2セット', sets: '灼炎4セット＋共鳴2セット', core: 'ルガ・エアルダ（破壊済み部位を狙うならクシャルダオラ、代用：融光種リオレイア）' },
+    { id: 'alt', label: '別案', sets: '灼炎4セット＋鋼龍の嵐威2セット', core: 'ルガ・エアルダ（破壊済み部位を狙うならクシャルダオラ、代用：融光種リオレイア）' },
+  ],
+  'リュウノスケ': [{ id: 'main', label: 'おすすめ絵装', sets: '恩恵4セット＋灼炎2セット（百戦錬磨の師範Ⅰに到達後は灼炎2セットを追加）', core: 'アンジャナフ' }],
+  'クレス': [
+    { id: 'main', label: 'おすすめ絵装', sets: '武技4セット＋共鳴2セット', core: 'リオレイア亜種（自分で攻めるなら融光種オドガロン）' },
+    { id: 'alt', label: '別案', sets: '武技4セット＋破竜2セット', core: 'リオレイア亜種（自分で攻めるなら融光種オドガロン）' },
+  ],
+  'ラヤ': [{ id: 'main', label: 'おすすめ絵装', sets: '導き4セット＋灼炎2セット（百戦錬磨の師範Ⅰに到達後は灼炎2セットを追加）', core: 'リオレウス（連撃ダメージ重視なら融光種クルルヤック）' }],
+  'アケニア': [
+    { id: 'support', label: '支援型', sets: '守護4セット＋破竜2セット', core: '融光種ジュラトドス' },
+    { id: 'main-type', label: 'メイン型', sets: '破竜4セット＋守護2セット', core: 'ディアブロス亜種' },
+  ],
+  'フォリオ': [{ id: 'main', label: 'おすすめ絵装', sets: '水御4セット＋共鳴2セット', core: '融光種ボルボロス' }],
+  'ロード': [
+    { id: 'main', label: 'おすすめ絵装', sets: '氷霜4セット＋猛力2セット', core: 'レイギエナ（溜めを多用するなら融光種ラドバルキン、破壊済みの頭を狙うならクシャルダオラ・S0限定）' },
+    { id: 'alt', label: '別案', sets: '氷霜4セット＋鋼龍の嵐威2セット', core: 'レイギエナ（溜めを多用するなら融光種ラドバルキン、破壊済みの頭を狙うならクシャルダオラ・S0限定）' },
+  ],
+  'ペペ': [
+    { id: 'main', label: 'おすすめ絵装', sets: '水御4セット＋導き2セット', core: '融光種パオウルムー（破壊済み部位を狙うならクシャルダオラ、代用：ボルボロス）' },
+    { id: 'alt', label: '別案', sets: '水御4セット＋鋼龍の嵐威2セット', core: '融光種パオウルムー（破壊済み部位を狙うならクシャルダオラ、代用：ボルボロス）' },
+  ],
+  'ルカ': [
+    { id: 'main', label: 'おすすめ絵装', sets: '湧雷4セット＋武技2セット', core: '融光種トビカガチ（S0で破壊済み部位を狙うならクシャルダオラ）' },
+    { id: 'resonance', label: '共鳴2セット', sets: '湧雷4セット＋共鳴2セット', core: '融光種トビカガチ（S0で破壊済み部位を狙うならクシャルダオラ）' },
+    { id: 'alt', label: '別案', sets: '湧雷4セット＋鋼龍の嵐威2セット', core: '融光種トビカガチ（S0で破壊済み部位を狙うならクシャルダオラ）' },
+  ],
+  'スティリア': [{ id: 'main', label: 'おすすめ絵装', sets: '氷霜4セット＋恩恵2セット（特典解放前は氷霜4セットのみ）', core: 'レイギエナ（1凸ならクシャルダオラ、支援目的ならアンジャナフ）' }],
+  'マドレ': [
+    { id: 'main', label: 'おすすめ絵装', sets: '水御4セット＋恩恵2セット', core: 'アンジャナフ（火力重視ならボルボロス）' },
+    { id: 'support', label: 'サポート型', sets: '恩恵4セット', core: 'アンジャナフ（火力重視ならボルボロス）' },
+  ],
+  'フィーヤ': [{ id: 'main', label: 'おすすめ絵装', sets: '灼炎4セット＋導き2セット（特典解放前は灼炎4セットのみ）', core: '融光種リオレウス（溜めにくい相手にはリオレイア、奥義で味方を支えるならリオレウス）' }],
+  'ヘイズ': [
+    { id: 'support', label: '支援型', sets: '恩恵4セット＋武技2セット', core: 'アンジャナフ' },
+    { id: 'main-type', label: 'メイン型', sets: '湧雷4セット＋武技2セット', core: 'トビカガチ（通常種。別候補：融光種ドスギルオス）' },
+  ],
+}
+
 // 冒険者のタイプ（極撃・巧作・支援）の英語名→日本語名。
 // gamewithのBest Teams記事（Assaultは大ダメージ、Disruptorは制圧・デバフ、Supportはバフ・回復）と
 // game8の連携技の表（極撃は制圧してダメージ、巧作は回避して弱体化、支援は奥義チャージ）で照合した。
@@ -3804,7 +3855,10 @@ function App() {
   )
   const renderPartySlot = (index: number) => {
     const member = partySlotMember(index)
-    const esou = member.character === '' ? undefined : characterEsou[member.character]
+    const esouOptions = member.character === '' ? [] : (partyEsouChoices[member.character] ?? [])
+    const esouOption = member.esouChoice === '' ? undefined : (esouOptions.find((option) => option.id === member.esouChoice) ?? esouOptions[0])
+    const esouSelectValue = esouOption ? esouOption.id : ''
+    const esouTips = member.character === '' ? [] : (characterEsou[member.character]?.tips ?? [])
     const sets = member.character === '' ? [] : catalogBestSets.filter((set) => set.character === member.character)
     const selectedSet = sets.find((set) => set.id === member.buildSetId)
     const selectedBuddy = partyBuddies.find((buddy) => buddy.name === member.buddy)
@@ -3816,26 +3870,24 @@ function App() {
     return (
       <article className="party-slot" key={index}>
         <h4>{partySlotLabels[index]}</h4>
-        <div className="party-character-picker" role="group" aria-label={`${partySlotLabels[index]}のキャラクターを選ぶ`}>
-          <button type="button" className={member.character === '' ? 'party-character-button selected' : 'party-character-button'} aria-pressed={member.character === ''} onClick={() => updatePartyMember(index, { ...member, character: '', buildSetId: '' })}>未選択</button>
-          {Object.keys(characterImages).map((character) => {
-            const used = isPartyCharacterUsed(party, character, index)
-            return (
-              <button key={character} type="button" className={member.character === character ? 'party-character-button selected' : 'party-character-button'} disabled={used} title={used ? 'ほかの枠で選ばれています' : `${character}を選ぶ`} aria-pressed={member.character === character} onClick={() => updatePartyMember(index, { ...member, character, buildSetId: '' })}>
-                <span className="party-character-icons">{(characterImages[character] ?? []).map((src, imageIndex) => (
-                  <img key={imageIndex} className="party-character-icon" src={src} alt={character === '主人公' ? (imageIndex === 0 ? '主人公（男性）' : '主人公（女性）') : character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-                ))}</span>
-                <span>{character}</span>
-              </button>
-            )
-          })}
+        <div className="party-character-select">
+          <label className="party-select-label">キャラクター <select aria-label={`${partySlotLabels[index]}のキャラクター`} value={member.character} onChange={(event) => updatePartyMember(index, { ...member, character: event.target.value, buildSetId: '', esouChoice: '' })}><option value="">未選択</option>{Object.keys(characterImages).map((character) => (<option key={character} value={character} disabled={isPartyCharacterUsed(party, character, index)}>{character}</option>))}</select></label>
+          {member.character !== '' && (
+            <span className="party-character-icons">{(characterImages[member.character] ?? []).map((src, imageIndex) => (
+              <img key={imageIndex} className="party-character-icon" src={src} alt={member.character === '主人公' ? (imageIndex === 0 ? '主人公（男性）' : '主人公（女性）') : member.character} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            ))}</span>
+          )}
         </div>
         {member.character !== '' && (
           <>
             {metaParts.length > 0 && (<p className="party-character-meta">{metaParts.join(' ・ ')}</p>)}
             <label className="party-select-label">最強装備 <select aria-label={`${partySlotLabels[index]}の最強装備ビルド`} value={member.buildSetId} onChange={(event) => updatePartyMember(index, { ...member, buildSetId: event.target.value })}><option value="">未選択</option>{sets.map((set) => (<option key={set.id} value={set.id}>{set.name}</option>))}</select></label>
             {selectedSet && (<p className="party-build-note">{selectedSet.build ?? 'おすすめ'} ・ {bestSetTargetLabel[selectedSet.target]} ・ {selectedSet.setSkill}</p>)}
-            {esou && (<p className="party-esou-note">おすすめ絵装：{esou.sets}（コア：{esou.core}）</p>)}
+            {esouOptions.length > 0 && (
+              <label className="party-select-label">絵装 <select aria-label={`${partySlotLabels[index]}の絵装`} value={esouSelectValue} onChange={(event) => updatePartyMember(index, { ...member, esouChoice: event.target.value })}><option value="">未選択</option>{esouOptions.map((option) => (<option key={option.id} value={option.id}>{option.label}</option>))}</select></label>
+            )}
+            {esouOption && (<p className="party-esou-note">{esouOption.label}：{esouOption.sets}（コア：{esouOption.core}）</p>)}
+            {esouOption && esouTips.length > 0 && (<p className="party-esou-note">心得：{esouTips.join(' ')}</p>)}
             <label className="party-select-label">Buddy <select aria-label={`${partySlotLabels[index]}のBuddy`} value={member.buddy} onChange={(event) => updatePartyMember(index, { ...member, buddy: event.target.value })}><option value="">未選択</option>{partyBuddies.map((buddy) => (<option key={buddy.name} value={buddy.name}>{buddy.name}{buddy.typeJa !== '' ? `（${buddy.typeJa}）` : ''}</option>))}</select></label>
             {selectedBuddy && (<p className="party-buddy-note">{selectedBuddy.effect}</p>)}
           </>
