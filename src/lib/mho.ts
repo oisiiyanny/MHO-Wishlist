@@ -222,3 +222,44 @@ export function characterMissingMaterials(equipment: Equipment[], materials: Mat
     return { name: material?.name ?? '削除された素材', required, owned: material?.owned ?? 0, missing: Math.max(required - (material?.owned ?? 0), 0) }
   }).filter((entry) => entry.missing > 0).sort((a, b) => b.missing - a.missing)
 }
+
+// パーティ編成。メイン1人＋サブ3人の枠。各枠はキャラ・最強装備ビルド・Buddy（オトモ）の選択。
+export type PartyMember = { character: string; buildSetId: string; buddy: string }
+export type PartyState = { main: PartyMember; subs: PartyMember[] }
+
+export function emptyPartyMember(): PartyMember {
+  return { character: '', buildSetId: '', buddy: '' }
+}
+
+export function emptyPartyState(): PartyState {
+  return { main: emptyPartyMember(), subs: [emptyPartyMember(), emptyPartyMember(), emptyPartyMember()] }
+}
+
+// パーティの全メンバー（メイン＋サブ3人）。壊れた値の場合は空の枠で補う。
+export function partyMembers(party: PartyState): PartyMember[] {
+  if (!party || typeof party !== 'object') return [emptyPartyMember(), emptyPartyMember(), emptyPartyMember(), emptyPartyMember()]
+  const main = party.main && typeof party.main === 'object' ? party.main : emptyPartyMember()
+  const subs = Array.isArray(party.subs) ? party.subs.slice(0, 3) : []
+  while (subs.length < 3) subs.push(emptyPartyMember())
+  return [main, ...subs.map((sub) => (sub && typeof sub === 'object' ? sub : emptyPartyMember()))]
+}
+
+// パーティの状態が正しい形かどうか（古いバックアップや壊れた値を読み込んだときのガード）。
+export function isValidPartyState(value: unknown): value is PartyState {
+  if (!value || typeof value !== 'object') return false
+  const party = value as PartyState
+  const memberOk = (member: unknown): member is PartyMember => Boolean(member && typeof member === 'object' && typeof (member as PartyMember).character === 'string' && typeof (member as PartyMember).buildSetId === 'string' && typeof (member as PartyMember).buddy === 'string')
+  return memberOk(party.main) && Array.isArray(party.subs) && party.subs.length === 3 && party.subs.every(memberOk)
+}
+
+// 同じキャラが2つの枠に入っているかどうか。
+export function partyHasDuplicateCharacter(party: PartyState): boolean {
+  const names = partyMembers(party).map((member) => member.character).filter((character) => character !== '')
+  return new Set(names).size !== names.length
+}
+
+// そのキャラが、指定した枠以外で使われているかどうか（枠は0=メイン、1〜3=サブ）。
+export function isPartyCharacterUsed(party: PartyState, character: string, exceptIndex: number): boolean {
+  if (character === '') return false
+  return partyMembers(party).some((member, index) => index !== exceptIndex && member.character === character)
+}

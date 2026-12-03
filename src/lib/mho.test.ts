@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, isCraftedFor, neededCountOf, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
-import type { Equipment, EquipmentSet, Material } from './mho'
+import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyState, neededCountOf, partyHasDuplicateCharacter, partyMembers, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import type { Equipment, EquipmentSet, Material, PartyState } from './mho'
 
 const materials: Material[] = [
   { id: 'mat-scale', name: '竜の上鱗', owned: 12, required: 20 },
@@ -514,5 +514,34 @@ describe('characterMissingMaterials（キャラの足りない素材）', () => 
   it('削除された素材は「削除された素材」として所持0で数える', () => {
     const deleted = makeEquipment({ id: 'eq-d1', name: '削除素材の装備', bestSetCharacters: ['ミドリ'], requirements: [{ materialId: 'deleted', required: 3 }] })
     expect(characterMissingMaterials([deleted], materials, 'ミドリ')).toEqual([{ name: '削除された素材', required: 3, owned: 0, missing: 3 }])
+  })
+})
+
+describe('パーティ編成（重複チェック）', () => {
+  const party: PartyState = { main: { character: 'ミドリ', buildSetId: 'best-set-midori', buddy: 'Barim' }, subs: [{ character: 'フィーヤ', buildSetId: '', buddy: '' }, { character: 'リュウノスケ', buildSetId: '', buddy: '' }, { character: '', buildSetId: '', buddy: '' }] }
+
+  it('空のパーティは重複なしでメンバーは4人分', () => {
+    expect(partyHasDuplicateCharacter(emptyPartyState())).toBe(false)
+    expect(partyMembers(emptyPartyState())).toHaveLength(4)
+  })
+
+  it('同じキャラが2つの枠に入ると重複あり', () => {
+    const dup: PartyState = { main: { character: 'ミドリ', buildSetId: '', buddy: '' }, subs: [{ character: 'ミドリ', buildSetId: '', buddy: '' }, emptyPartyMember(), emptyPartyMember()] }
+    expect(partyHasDuplicateCharacter(dup)).toBe(true)
+    expect(partyHasDuplicateCharacter(party)).toBe(false)
+  })
+
+  it('指定した枠以外で使われているキャラが分かる', () => {
+    expect(isPartyCharacterUsed(party, 'フィーヤ', 0)).toBe(true)
+    expect(isPartyCharacterUsed(party, 'フィーヤ', 1)).toBe(false)
+    expect(isPartyCharacterUsed(party, 'スティリア', 0)).toBe(false)
+    expect(isPartyCharacterUsed(party, '', 0)).toBe(false)
+  })
+
+  it('壊れた値は正しい形ではないと判定し、メンバーは空の枠で補う', () => {
+    expect(isValidPartyState(emptyPartyState())).toBe(true)
+    expect(isValidPartyState({ main: { character: 'ミドリ' } })).toBe(false)
+    expect(isValidPartyState(null)).toBe(false)
+    expect(partyMembers(null as unknown as PartyState)).toHaveLength(4)
   })
 })
