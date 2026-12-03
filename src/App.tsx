@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyState, neededCountOf, partyHasDuplicateCharacter, partyMembers, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
-import type { Equipment, EquipmentSet, Material, PartyMember, PartyState, Requirement } from './lib/mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import type { Equipment, EquipmentSet, Material, PartyCollection, PartyMember, PartyState, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
 // デフォルトのサンプル装備・素材はなし（2026-11-30に相棒の要望で削除）。
@@ -2864,7 +2864,7 @@ const catalogWeapons: CatalogWeapon[] = [
 ]
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; build?: string; target: 'normal' | 'radiant' | 'general'; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
-type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks: Record<string, boolean>; party: PartyState }
+type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks: Record<string, boolean>; party: PartyCollection }
 type RecentView = { kind: 'equipment' | 'weapon'; id: string }
 
 // キャラクターのポートレート画像 (Monster Hunter Wiki の Profile Icon)。
@@ -3046,14 +3046,26 @@ const partyElementTeams: PartyElementTeam[] = [
   { element: '龍', lead: { character: 'クレス', role: 'リーダー' }, members: [{ character: 'アケニア', role: 'メンバー' }, { character: 'フィーヤ', role: 'メンバー' }, { character: 'スティリア', role: 'メンバー' }], note: '龍バフを重ね、シールドと制圧で安全に戦う。アケニアをメインにしてもよい。' },
 ]
 
-// Buddy（オトモ）。gamewithのBest Teams記事に書いてあるものだけを載せる。
-// BarimとRavingeは奥義チャージ速度アップ。Aryoは抜刀攻撃で火属性ダメージアップ、Elwinは弓の最高チャージ攻撃で氷属性ダメージアップ。
+// Buddy（オトモ）。gamewithのBest Teams記事とBuddy Tier List、game8の最強オトモランキングに書いてあるものだけを載せる。
+// タイプはgame8の最強オトモランキングの表示（極撃／巧作／支援）で確認できたものだけ入れる。Ario・Tidal Sound・Sand Echo は記事にタイプの明記がないので空にする。
 type PartyBuddy = { name: string; typeJa: string; effect: string }
 const partyBuddies: PartyBuddy[] = [
   { name: 'Barim', typeJa: '巧作', effect: '奥義チャージ速度アップ。巧作タイプの冒険者に合う。' },
   { name: 'Ravinge', typeJa: '支援', effect: '奥義チャージ速度アップ。支援タイプの冒険者に合う。' },
-  { name: 'Aryo', typeJa: '', effect: '抜刀攻撃で発動し、火属性ダメージアップ。フィーヤに合う。' },
-  { name: 'Elwin', typeJa: '', effect: '弓の最高チャージ攻撃で発動し、氷属性ダメージアップ。スティリアに合う。' },
+  { name: 'Aryo', typeJa: '巧作', effect: '抜刀攻撃で発動し、火属性ダメージアップ。フィーヤに合う。' },
+  { name: 'Elwin', typeJa: '支援', effect: '弓の最高チャージ攻撃で発動し、氷属性ダメージアップ。スティリアに合う。' },
+  { name: 'Kojiro', typeJa: '極撃', effect: '裂破ダメージで火属性+30%・10秒、全員の与ダメージ+2%。ミドリに合う。' },
+  { name: 'Devu', typeJa: '巧作', effect: '連撃ダメージで龍属性ダメージアップ。奥義でモンスターの被ダメージ+15%。クレスに合う。' },
+  { name: 'Nailu', typeJa: '支援', effect: 'シールド付与で龍属性+30%。奥義で全員の会心率アップ。アケニアに合う。' },
+  { name: 'Pheasant', typeJa: '支援', effect: 'ヘイズのモチーフ。回復とバフを配り、奥義で全員の攻撃に麻痺を付与。' },
+  { name: 'Daisho', typeJa: '極撃', effect: 'かわす・剛猛で龍属性+21%・10秒。エンショウに合う。' },
+  { name: 'Pipa', typeJa: '極撃', effect: '貫通ダメージで雷属性+25%。ルカに合う。' },
+  { name: 'Hoppy', typeJa: '巧作', effect: '滞空時に水属性+28%、全員+3.5%。ペペに合う。' },
+  { name: 'Nako', typeJa: '巧作', effect: 'SR。奥義で麻痺、制圧中のモンスターへのダメージアップ。' },
+  { name: 'Ro', typeJa: '極撃', effect: '溜めダメージで氷属性+15%・10秒。ロードに合う。' },
+  { name: 'Ario', typeJa: '', effect: '汎用性の高い回復オトモ。ほぼすべてのコンテンツで使える。' },
+  { name: 'Tidal Sound', typeJa: '', effect: 'ダメージ軽減と状態異常の解除。高難度で役立つ。' },
+  { name: 'Sand Echo', typeJa: '', effect: 'モンスターの行動を妨害し、毒を付与。双剣・弓などのスタミナを使う武器に合う。' },
 ]
 
 // そのキャラクターの最強装備セットで使われている武器種の一覧。
@@ -3354,7 +3366,14 @@ function App() {
   const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
   const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => readStorage<string[]>('mho-pinned-equipment', []))
   const [bestSetChecks, setBestSetChecks] = useState<Record<string, boolean>>(() => readStorage<Record<string, boolean>>('mho-best-set-checks', {}))
-  const [party, setParty] = useState<PartyState>(() => { const saved = readStorage<PartyState | null>('mho-party', null); return saved && isValidPartyState(saved) ? saved : emptyPartyState() })
+  const [partyCollection, setPartyCollection] = useState<PartyCollection>(() => migratePartyCollection(readStorage('mho-party', null)))
+  const activePartyIndex = partyCollection.activeIndex >= 0 && partyCollection.activeIndex < partyCollection.parties.length ? partyCollection.activeIndex : 0
+  const party = partyCollection.parties[activePartyIndex]?.state ?? emptyPartyState()
+  const setParty = (next: PartyState) => {
+    setPartyCollection((prev) => ({ ...prev, parties: prev.parties.map((entry, index) => index === activePartyIndex ? { ...entry, state: next } : entry) }))
+  }
+  const [pendingPartyCopy, setPendingPartyCopy] = useState<{ name: string; characters: string[] } | null>(null)
+  const [pendingPartyDeleteIndex, setPendingPartyDeleteIndex] = useState<number | null>(null)
   const [showAutoBackupDialog, setShowAutoBackupDialog] = useState(false)
   const [restoreSnapshot, setRestoreSnapshot] = useState<AutoBackupSnapshot | null>(null)
   const [recentlyViewed, setRecentlyViewed] = useState<RecentView[]>(() => readStorage<RecentView[]>('mho-recently-viewed', []))
@@ -3441,12 +3460,12 @@ function App() {
   useEffect(() => { window.localStorage.setItem('mho-hunt-counts', JSON.stringify(huntCounts)) }, [huntCounts])
   useEffect(() => { window.localStorage.setItem('mho-pinned-equipment', JSON.stringify(pinnedEquipmentIds)) }, [pinnedEquipmentIds])
   useEffect(() => { window.localStorage.setItem('mho-best-set-checks', JSON.stringify(bestSetChecks)) }, [bestSetChecks])
-  useEffect(() => { window.localStorage.setItem('mho-party', JSON.stringify(party)) }, [party])
+  useEffect(() => { window.localStorage.setItem('mho-party', JSON.stringify(partyCollection)) }, [partyCollection])
   useEffect(() => { window.localStorage.setItem('mho-recently-viewed', JSON.stringify(recentlyViewed)) }, [recentlyViewed])
   useEffect(() => {
-    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party }
+    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection }
     window.localStorage.setItem('mho-auto-backup', JSON.stringify(snapshot))
-  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party])
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, partyCollection])
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
@@ -3472,10 +3491,10 @@ function App() {
     if (firstAutoSaveRunRef.current) { firstAutoSaveRunRef.current = false; return }
     if (!authUserEmailRef.current || !autoSaveReadyRef.current) return
     const timer = window.setTimeout(() => {
-      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
+      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party])
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, partyCollection])
 
   // 人数分作成の表示・判定用ヘルパー。必要数は追加した最強装備セットのキャラの人数。
   const isEquipmentComplete = (item: Equipment): boolean => craftedCountOf(item) >= equipmentNeededCount(item)
@@ -3843,6 +3862,27 @@ function App() {
     const members = partyMembers(party)
     members[index] = member
     setParty({ main: members[0], subs: [members[1], members[2], members[3]] })
+  }
+  const activePartyName = partyCollection.parties[activePartyIndex]?.name ?? `パーティ${activePartyIndex + 1}`
+  const renameActiveParty = (name: string) => {
+    setPartyCollection((prev) => ({ ...prev, parties: prev.parties.map((entry, index) => index === activePartyIndex ? { ...entry, name } : entry) }))
+  }
+  const addParty = () => {
+    setPartyCollection((prev) => addPartyToCollection(prev))
+    setActionMessage('パーティを追加しました。')
+  }
+  const confirmPartyCopy = () => {
+    if (!pendingPartyCopy) return
+    setParty(partyStateFromCharacters(pendingPartyCopy.characters))
+    setActionMessage(`「${pendingPartyCopy.name}」を自分のパーティにコピーしました。`)
+    setPendingPartyCopy(null)
+  }
+  const confirmPartyDelete = () => {
+    if (pendingPartyDeleteIndex === null) return
+    const name = partyCollection.parties[pendingPartyDeleteIndex]?.name ?? ''
+    setPartyCollection((prev) => removePartyFromCollection(prev, pendingPartyDeleteIndex))
+    setActionMessage(`「${name}」を削除しました。`)
+    setPendingPartyDeleteIndex(null)
   }
   const renderPartyTeamMember = (member: PartyTeamMember) => (
     <span className="party-team-member" key={member.character + member.role}>
@@ -5151,7 +5191,7 @@ function App() {
 
   async function pushToCloud() {
     try {
-      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party })
+      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection })
       autoSaveReadyRef.current = true
       setCloudConnected(true)
       setSyncMessage('クラウドに保存しました。')
@@ -5176,7 +5216,7 @@ function App() {
       setHuntCounts(data.huntCounts)
       setPinnedEquipmentIds(data.pinnedEquipmentIds)
       if (data.bestSetChecks && typeof data.bestSetChecks === 'object' && !Array.isArray(data.bestSetChecks)) setBestSetChecks(data.bestSetChecks)
-      if (data.party && isValidPartyState(data.party)) setParty(data.party)
+      if (data.party) setPartyCollection(migratePartyCollection(data.party))
       setSyncMessage('クラウドから読み込みました。')
     } catch {
       setSyncMessage('クラウドからの読み込みに失敗しました。')
@@ -5207,7 +5247,7 @@ function App() {
     if (Array.isArray(restoreSnapshot.sets)) setEquipmentSets(restoreSnapshot.sets)
     if (restoreSnapshot.huntCounts && typeof restoreSnapshot.huntCounts === 'object' && !Array.isArray(restoreSnapshot.huntCounts)) setHuntCounts(restoreSnapshot.huntCounts)
     if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds(restoreSnapshot.pinnedEquipmentIds)
-    if (restoreSnapshot.party && isValidPartyState(restoreSnapshot.party)) setParty(restoreSnapshot.party)
+    if (restoreSnapshot.party) setPartyCollection(migratePartyCollection(restoreSnapshot.party))
     if (restoreSnapshot.bestSetChecks && typeof restoreSnapshot.bestSetChecks === 'object' && !Array.isArray(restoreSnapshot.bestSetChecks)) setBestSetChecks(restoreSnapshot.bestSetChecks)
     setShowAutoBackupDialog(false)
     setBackupMessage('自動保存されたバックアップから復元しました。')
@@ -5235,7 +5275,7 @@ function App() {
   }
 
   function downloadBackup() {
-    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party }, null, 2)
+    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
@@ -5251,7 +5291,7 @@ function App() {
     const file = event.target.files?.[0]
     if (!file) return
     try {
-      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyState }
+      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
       const migratedBackup = migrateCopyCounts(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), backup.materials)
       setEquipment(migratedBackup.equipment)
@@ -5260,7 +5300,7 @@ function App() {
       if (backup.huntCounts && typeof backup.huntCounts === 'object' && !Array.isArray(backup.huntCounts)) setHuntCounts(backup.huntCounts)
       if (Array.isArray(backup.pinnedEquipmentIds)) setPinnedEquipmentIds(backup.pinnedEquipmentIds)
       if (backup.bestSetChecks && typeof backup.bestSetChecks === 'object' && !Array.isArray(backup.bestSetChecks)) setBestSetChecks(backup.bestSetChecks)
-      if (backup.party && isValidPartyState(backup.party)) setParty(backup.party)
+      if (backup.party) setPartyCollection(migratePartyCollection(backup.party))
       setBackupMessage('バックアップを復元しました。')
     } catch {
       setBackupMessage('復元できませんでした。MHO Wishlistのバックアップファイルを選択してください。')
@@ -5592,6 +5632,30 @@ function App() {
             <div className="dialog-actions">
               <button className="dialog-button confirm" onClick={confirmDeleteSet}>はい</button>
               <button className="dialog-button cancel" onClick={() => setShowDeleteSetDialog(null)}>いいえ</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {pendingPartyCopy && (
+        <div className="dialog-overlay" onClick={() => setPendingPartyCopy(null)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>「{pendingPartyCopy.name}」を自分のパーティにコピーしますか？</h3>
+            <p>今のパーティ（{activePartyName}）の内容は上書きされます。最強装備・絵装・Buddy は未選択になります。</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmPartyCopy}>はい</button>
+              <button className="dialog-button cancel" onClick={() => setPendingPartyCopy(null)}>いいえ</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {pendingPartyDeleteIndex !== null && (
+        <div className="dialog-overlay" onClick={() => setPendingPartyDeleteIndex(null)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h3>「{partyCollection.parties[pendingPartyDeleteIndex]?.name ?? ''}」を削除しますか？</h3>
+            <p>削除したパーティは元に戻せません。</p>
+            <div className="dialog-actions">
+              <button className="dialog-button confirm" onClick={confirmPartyDelete}>はい</button>
+              <button className="dialog-button cancel" onClick={() => setPendingPartyDeleteIndex(null)}>いいえ</button>
             </div>
           </div>
         </div>
@@ -6401,7 +6465,7 @@ function App() {
       </section>)}
       {page === 'party' && (<section className="panel catalog-panel" id="party">
         <div className="panel-heading"><div><p className="eyebrow">PARTY</p><h3>パーティ編成</h3></div></div>
-        <p className="catalog-note">メイン1人＋サブ3人のパーティを記録するページ。メインは自分で操作するキャラ、サブは奥義で援護するキャラ。上の「gamewithのおすすめ編成」は参照用、下の「自分のパーティ」に自分の編成を書く。</p>
+        <p className="catalog-note">メイン1人＋サブ3人のパーティを記録するページ。メインは自分で操作するキャラ、サブは奥義で援護するキャラ。上の「gamewithのおすすめ編成」は参照用、下の「自分のパーティ」に自分の編成を書く。パーティは10個まで作れて、名前を付けて切り替えられる。</p>
         <h4 className="best-set-weapon-heading">gamewithのおすすめ編成</h4>
         <div className="party-teams">
           {partyRecommendedTeams.map((team) => (
@@ -6411,6 +6475,7 @@ function App() {
               <div className="party-team-row"><span>メイン：</span>{renderPartyTeamMember(team.main)}</div>
               <div className="party-team-row"><span>サブ：</span>{team.subs.map((member) => renderPartyTeamMember(member))}</div>
               {team.swaps.length > 0 && (<details className="party-swaps"><summary>入れ替え候補</summary><ul>{team.swaps.map((swap, swapIndex) => (<li key={swapIndex}><button type="button" className="link-button" onClick={() => goToCharacter(swap.character)}>{swap.character}</button> → {swap.replaces}：{swap.note}</li>))}</ul></details>)}
+              <button type="button" className="party-copy-button" onClick={() => setPendingPartyCopy({ name: team.name, characters: [team.main.character, ...team.subs.map((member) => member.character)] })}>自分のパーティにコピー</button>
             </article>
           ))}
         </div>
@@ -6422,6 +6487,7 @@ function App() {
               <div className="party-team-row"><span>リーダー：</span>{renderPartyTeamMember(team.lead)}</div>
               <div className="party-team-row"><span>メンバー：</span>{team.members.map((member) => renderPartyTeamMember(member))}</div>
               <p>{team.note}</p>
+              <button type="button" className="party-copy-button" onClick={() => setPendingPartyCopy({ name: `${team.element}属性チーム`, characters: [team.lead.character, ...team.members.map((member) => member.character)] })}>自分のパーティにコピー</button>
             </article>
           ))}
         </div>
@@ -6431,8 +6497,14 @@ function App() {
           {partyBuddies.map((buddy) => (<li key={buddy.name}><strong>{buddy.name}</strong>{buddy.typeJa !== '' ? `（${buddy.typeJa}）` : ''}：{buddy.effect}</li>))}
         </ul>
         <p>タイプの説明：極撃は大ダメージ、巧作は制圧・デバフ、支援はバフ・回復が得意。メイン以外は巧作か支援で固め、属性共鳴も意識する。オトモの種類はオトモアイルー（極撃）・オトモメドリー（支援）・オトモルタコン（巧作）で、ルタコン系のBuddyは巧作タイプの冒険者と似たデバフ系の効果を持つ。</p>
-        <p className="catalog-note">出典：gamewith（Best Teams and Team Comps）。game8の「最強パーティと編成のコツ」でも照合した。チームやBuddyは記事に書いてあるものだけを載せている。</p>
+        <p className="catalog-note">出典：gamewith（Best Teams and Team Comps、Buddy Tier List）。game8の「最強パーティと編成のコツ」「最強オトモランキング」でも照合した。チームやBuddyは記事に書いてあるものだけを載せている。</p>
         <h4 className="best-set-weapon-heading">自分のパーティ</h4>
+        <div className="party-manager">
+          <label className="party-select-label">パーティ <select aria-label="編集中のパーティ" value={activePartyIndex} onChange={(event) => setPartyCollection((prev) => ({ ...prev, activeIndex: Number(event.target.value) }))}>{partyCollection.parties.map((entry, index) => (<option key={index} value={index}>{entry.name !== '' ? entry.name : `パーティ${index + 1}`}</option>))}</select></label>
+          <label className="party-select-label">名前 <input className="party-manager-name" type="text" aria-label="パーティの名前" value={activePartyName} onChange={(event) => renameActiveParty(event.target.value)} /></label>
+          <button type="button" className="party-manager-button" disabled={partyCollection.parties.length >= 10} onClick={addParty}>＋ 追加</button>
+          <button type="button" className="party-manager-button" disabled={partyCollection.parties.length <= 1} onClick={() => setPendingPartyDeleteIndex(activePartyIndex)}>削除</button>
+        </div>
         {partyHasDuplicateCharacter(party) && (<p className="party-warning">同じキャラが2つの枠に入っています。1つのキャラは1つの枠だけにしてください。</p>)}
         <div className="party-slots">
           {[0, 1, 2, 3].map((index) => renderPartySlot(index))}

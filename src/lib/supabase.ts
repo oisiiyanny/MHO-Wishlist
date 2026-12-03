@@ -7,8 +7,8 @@
 
 import { createClient } from '@supabase/supabase-js'
 import type { AuthChangeEvent, User } from '@supabase/supabase-js'
-import type { Equipment, EquipmentSet, Material, PartyState } from './mho'
-import { emptyPartyState, isValidPartyState } from './mho'
+import type { Equipment, EquipmentSet, Material, PartyCollection } from './mho'
+import { migratePartyCollection } from './mho'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
@@ -19,7 +19,7 @@ export function isSupabaseConfigured(): boolean {
 
 const supabase = url && anonKey ? createClient(url, anonKey) : null
 
-export type CloudData = { equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyState }
+export type CloudData = { equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection }
 
 // ログイン中のユーザーを返す。ログインしていない場合は null
 export async function getCurrentUser(): Promise<User | null> {
@@ -105,6 +105,6 @@ export async function pullFromSupabase(): Promise<CloudData | null> {
     huntCounts: parsed.huntCounts && typeof parsed.huntCounts === 'object' && !Array.isArray(parsed.huntCounts) ? (parsed.huntCounts as Record<string, number>) : {},
     pinnedEquipmentIds: Array.isArray(parsed.pinnedEquipmentIds) ? parsed.pinnedEquipmentIds : [],
     bestSetChecks: parsed.bestSetChecks && typeof parsed.bestSetChecks === 'object' && !Array.isArray(parsed.bestSetChecks) ? (parsed.bestSetChecks as Record<string, boolean>) : {},
-    party: isValidPartyState(parsed.party) ? parsed.party : emptyPartyState(),
+    party: parsed.party === undefined ? undefined : migratePartyCollection(parsed.party),
   }
 }

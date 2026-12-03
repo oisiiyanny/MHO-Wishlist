@@ -824,3 +824,11 @@
 .party-select-label select { margin-left: 6px; color: #dccfbc; background: #12150f; border: 1px solid #3d4a3a; border-radius: 3px; padding: 5px; font-size: 13px; max-width: 100%; }
 .party-build-note, .party-esou-note, .party-buddy-note { color: #8e8474; font-size: 12px; margin: 6px 0 0; line-height: 1.6; }
 .party-warning { color: #e57373; font-size: 13px; }
+.party-manager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.party-manager .party-select-label { margin-top: 0; }
+.party-manager-name { margin-left: 6px; color: #dccfbc; background: #12150f; border: 1px solid #3d4a3a; border-radius: 3px; padding: 5px; font-size: 13px; }
+.party-manager-button { color: #c9b998; background: transparent; border: 1px solid #4a4030; border-radius: 4px; padding: 7px 9px; cursor: pointer; font-size: 11px; }
+.party-manager-button:hover:not(:disabled) { color: #F2C063; border-color: #87652f; }
+.party-manager-button:disabled { opacity: 0.4; cursor: default; }
+.party-copy-button { color: #c9b998; background: transparent; border: 1px solid #4a4030; border-radius: 4px; padding: 7px 9px; cursor: pointer; font-size: 11px; margin-top: 8px; }
+.party-copy-button:hover { color: #F2C063; border-color: #87652f; }

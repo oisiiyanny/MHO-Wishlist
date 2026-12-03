@@ -278,3 +278,71 @@ export function isPartyCharacterUsed(party: PartyState, character: string, excep
   if (character === '') return false
   return partyMembers(party).some((member, index) => index !== exceptIndex && member.character === character)
 }
+
+// 複数のパーティ（名前付き）。localStorage 'mho-party' にはこの形で保存する。
+export type NamedParty = { name: string; state: PartyState }
+export type PartyCollection = { parties: NamedParty[]; activeIndex: number }
+
+export function emptyPartyCollection(): PartyCollection {
+  return { parties: [{ name: 'パーティ1', state: emptyPartyState() }], activeIndex: 0 }
+}
+
+// パーティの状態を正しい形に直す（壊れた値は空の枠で補う）。
+function normalizePartyState(value: unknown): PartyState {
+  const members = partyMembers(value as PartyState)
+  return { main: members[0], subs: [members[1], members[2], members[3]] }
+}
+
+// パーティの集まりを正しい形に直す。古い単一パーティ（PartyState）も受け付け、最初のパーティ（パーティ1）にする。
+export function migratePartyCollection(value: unknown): PartyCollection {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    const v = value as { parties?: unknown; activeIndex?: unknown; main?: unknown; subs?: unknown }
+    if (Array.isArray(v.parties) && v.parties.length > 0) {
+      const parties: NamedParty[] = v.parties.slice(0, 10).map((entry, index) => {
+        const e = (entry && typeof entry === 'object' ? entry : {}) as Partial<NamedParty>
+        return { name: typeof e.name === 'string' && e.name.trim() !== '' ? e.name : `パーティ${index + 1}`, state: normalizePartyState(e.state) }
+      })
+      const activeIndex = typeof v.activeIndex === 'number' && Number.isFinite(v.activeIndex) ? Math.min(Math.max(Math.floor(v.activeIndex), 0), parties.length - 1) : 0
+      return { parties, activeIndex }
+    }
+    if (v.main !== undefined || v.subs !== undefined) {
+      return { parties: [{ name: 'パーティ1', state: normalizePartyState(value) }], activeIndex: 0 }
+    }
+  }
+  return emptyPartyCollection()
+}
+
+// パーティの集まりが正しい形かどうか（バックアップやクラウドから読み込んだときのガード）。
+export function isValidPartyCollection(value: unknown): value is PartyCollection {
+  if (!value || typeof value !== 'object') return false
+  const v = value as PartyCollection
+  return Array.isArray(v.parties) && v.parties.length >= 1 && v.parties.length <= 10 &&
+    v.parties.every((entry) => entry && typeof entry === 'object' && typeof entry.name === 'string' && entry.name !== '' && isValidPartyState(entry.state)) &&
+    typeof v.activeIndex === 'number' && Number.isInteger(v.activeIndex) && v.activeIndex >= 0 && v.activeIndex < v.parties.length
+}
+
+// おすすめ編成の4人（メイン＋サブ3人）のキャラ名から、新しいパーティを作る。最強装備・絵装・Buddy は未選択のままにする。
+export function partyStateFromCharacters(characters: string[]): PartyState {
+  const members = [0, 1, 2, 3].map((index) => ({ ...emptyPartyMember(), character: typeof characters[index] === 'string' ? characters[index] : '' }))
+  return { main: members[0], subs: [members[1], members[2], members[3]] }
+}
+
+// パーティを追加する（上限10。追加したパーティを選択する）。上限に達していたらそのまま返す。
+export function addPartyToCollection(collection: PartyCollection): PartyCollection {
+  const base = migratePartyCollection(collection)
+  if (base.parties.length >= 10) return base
+  const usedNames = new Set(base.parties.map((entry) => entry.name))
+  let n = 1
+  while (usedNames.has(`パーティ${n}`)) n++
+  return { parties: [...base.parties, { name: `パーティ${n}`, state: emptyPartyState() }], activeIndex: base.parties.length }
+}
+
+// パーティを削除する（最低1つ残す。削除したのが選択中の場合は、ひとつ前のパーティを選ぶ）。
+export function removePartyFromCollection(collection: PartyCollection, index: number): PartyCollection {
+  const base = migratePartyCollection(collection)
+  if (base.parties.length <= 1) return base
+  if (index < 0 || index >= base.parties.length) return base
+  const parties = base.parties.filter((_, i) => i !== index)
+  const activeIndex = base.activeIndex === index ? Math.max(index - 1, 0) : base.activeIndex > index ? base.activeIndex - 1 : base.activeIndex
+  return { parties, activeIndex }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyState, neededCountOf, partyHasDuplicateCharacter, partyMembers, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
-import type { Equipment, EquipmentSet, Material, PartyState } from './mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import type { Equipment, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
 
 const materials: Material[] = [
   { id: 'mat-scale', name: '竜の上鱗', owned: 12, required: 20 },
@@ -558,5 +558,59 @@ describe('パーティ編成（重複チェック）', () => {
     expect(isValidPartyState(old)).toBe(true)
     const broken = { main: { character: 'ミドリ', buildSetId: '', buddy: '', esouChoice: 1 }, subs: [emptyPartyMember(), emptyPartyMember(), emptyPartyMember()] } as unknown as PartyState
     expect(isValidPartyState(broken)).toBe(false)
+  })
+
+  describe('複数パーティ', () => {
+    it('古い単一パーティを最初のパーティ（パーティ1）に移行する', () => {
+      const migrated = migratePartyCollection(party)
+      expect(migrated.parties).toHaveLength(1)
+      expect(migrated.parties[0].name).toBe('パーティ1')
+      expect(migrated.parties[0].state.main.character).toBe('ミドリ')
+      expect(migrated.activeIndex).toBe(0)
+      expect(isValidPartyCollection(migrated)).toBe(true)
+    })
+    it('新しい形のデータはそのまま読める', () => {
+      const collection = migratePartyCollection(party)
+      const again = migratePartyCollection(collection)
+      expect(again.parties).toHaveLength(1)
+      expect(again.parties[0].state.main.character).toBe('ミドリ')
+      expect(isValidPartyCollection(again)).toBe(true)
+    })
+    it('壊れた値は空のパーティ1つになる', () => {
+      expect(migratePartyCollection(null).parties).toHaveLength(1)
+      expect(migratePartyCollection({}).parties).toHaveLength(1)
+      expect(migratePartyCollection([]).parties).toHaveLength(1)
+      expect(migratePartyCollection('x').parties).toHaveLength(1)
+      expect(migratePartyCollection(undefined).parties).toHaveLength(1)
+    })
+    it('おすすめ編成のコピーで4人のキャラが入り、装備・絵装・Buddyは未選択', () => {
+      const copied = partyStateFromCharacters(['ミドリ', 'フィーヤ', 'リュウノスケ', 'スティリア'])
+      expect(partyMembers(copied).map((m) => m.character)).toEqual(['ミドリ', 'フィーヤ', 'リュウノスケ', 'スティリア'])
+      expect(partyMembers(copied).every((m) => m.buildSetId === '' && m.buddy === '' && m.esouChoice === '')).toBe(true)
+    })
+    it('パーティを追加できる（上限10）', () => {
+      const added = addPartyToCollection(emptyPartyCollection())
+      expect(added.parties).toHaveLength(2)
+      expect(added.parties[1].name).toBe('パーティ2')
+      expect(added.activeIndex).toBe(1)
+      let many: PartyCollection = emptyPartyCollection()
+      for (let i = 0; i < 20; i++) many = addPartyToCollection(many)
+      expect(many.parties).toHaveLength(10)
+    })
+    it('パーティを削除できるが最低1つ残る', () => {
+      const two = addPartyToCollection(emptyPartyCollection())
+      const removed = removePartyFromCollection(two, 1)
+      expect(removed.parties).toHaveLength(1)
+      expect(removed.activeIndex).toBe(0)
+      expect(removePartyFromCollection(emptyPartyCollection(), 0).parties).toHaveLength(1)
+    })
+    it('選択中のパーティを削除するとひとつ前が選ばれる', () => {
+      let collection = emptyPartyCollection()
+      collection = addPartyToCollection(collection)
+      collection = addPartyToCollection(collection)
+      const removed = removePartyFromCollection(collection, 2)
+      expect(removed.parties).toHaveLength(2)
+      expect(removed.activeIndex).toBe(1)
+    })
   })
 })
