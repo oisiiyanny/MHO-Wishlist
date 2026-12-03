@@ -3048,21 +3048,25 @@ const partyElementTeams: PartyElementTeam[] = [
 
 // Buddy（オトモ）。gamewithのBest Teams記事とBuddy Tier List、game8の最強オトモランキングに書いてあるものだけを載せる。
 // タイプはgame8の最強オトモランキングの表示（極撃／巧作／支援）で確認できたものだけ入れる。Ario・Tidal Sound・Sand Echo は記事にタイプの明記がないので空にする。
-type PartyBuddy = { name: string; typeJa: string; effect: string }
+type PartyBuddy = { name: string; nameJa?: string; typeJa: string; effect: string }
+
+function partyBuddyDisplayName(buddy: PartyBuddy): string {
+  return buddy.nameJa ?? buddy.name
+}
 const partyBuddies: PartyBuddy[] = [
   { name: 'Barim', typeJa: '巧作', effect: '奥義チャージ速度アップ。巧作タイプの冒険者に合う。' },
   { name: 'Ravinge', typeJa: '支援', effect: '奥義チャージ速度アップ。支援タイプの冒険者に合う。' },
-  { name: 'Aryo', typeJa: '巧作', effect: '抜刀攻撃で発動し、火属性ダメージアップ。フィーヤに合う。' },
-  { name: 'Elwin', typeJa: '支援', effect: '弓の最高チャージ攻撃で発動し、氷属性ダメージアップ。スティリアに合う。' },
-  { name: 'Kojiro', typeJa: '極撃', effect: '裂破ダメージで火属性+30%・10秒、全員の与ダメージ+2%。ミドリに合う。' },
-  { name: 'Devu', typeJa: '巧作', effect: '連撃ダメージで龍属性ダメージアップ。奥義でモンスターの被ダメージ+15%。クレスに合う。' },
-  { name: 'Nailu', typeJa: '支援', effect: 'シールド付与で龍属性+30%。奥義で全員の会心率アップ。アケニアに合う。' },
-  { name: 'Pheasant', typeJa: '支援', effect: 'ヘイズのモチーフ。回復とバフを配り、奥義で全員の攻撃に麻痺を付与。' },
-  { name: 'Daisho', typeJa: '極撃', effect: 'かわす・剛猛で龍属性+21%・10秒。エンショウに合う。' },
-  { name: 'Pipa', typeJa: '極撃', effect: '貫通ダメージで雷属性+25%。ルカに合う。' },
-  { name: 'Hoppy', typeJa: '巧作', effect: '滞空時に水属性+28%、全員+3.5%。ペペに合う。' },
+  { name: 'Aryo', nameJa: 'ジェルタ', typeJa: '巧作', effect: '抜刀攻撃で発動し、火属性ダメージアップ。フィーヤに合う。' },
+  { name: 'Elwin', nameJa: 'イスターヴ', typeJa: '支援', effect: '弓の最高チャージ攻撃で発動し、氷属性ダメージアップ。スティリアに合う。' },
+  { name: 'Kojiro', nameJa: 'コジロー', typeJa: '極撃', effect: '裂破ダメージで火属性+30%・10秒、全員の与ダメージ+2%。ミドリに合う。' },
+  { name: 'Devu', nameJa: 'ネーガル', typeJa: '巧作', effect: '連撃ダメージで龍属性ダメージアップ。奥義でモンスターの被ダメージ+15%。クレスに合う。' },
+  { name: 'Nailu', nameJa: 'ナイール', typeJa: '支援', effect: 'シールド付与で龍属性+30%。奥義で全員の会心率アップ。アケニアに合う。' },
+  { name: 'Pheasant', nameJa: 'スクーガ', typeJa: '支援', effect: 'ヘイズのモチーフ。回復とバフを配り、奥義で全員の攻撃に麻痺を付与。' },
+  { name: 'Daisho', nameJa: 'タイショウ', typeJa: '極撃', effect: 'かわす・剛猛で龍属性+21%・10秒。エンショウに合う。' },
+  { name: 'Pipa', nameJa: 'シュミル', typeJa: '極撃', effect: '貫通ダメージで雷属性+25%。ルカに合う。' },
+  { name: 'Hoppy', nameJa: 'デルシャン', typeJa: '巧作', effect: '滞空時に水属性+28%、全員+3.5%。ペペに合う。' },
   { name: 'Nako', typeJa: '巧作', effect: 'SR。奥義で麻痺、制圧中のモンスターへのダメージアップ。' },
-  { name: 'Ro', typeJa: '極撃', effect: '溜めダメージで氷属性+15%・10秒。ロードに合う。' },
+  { name: 'Ro', nameJa: 'クローラ', typeJa: '極撃', effect: '溜めダメージで氷属性+15%・10秒。ロードに合う。' },
   { name: 'Ario', typeJa: '', effect: '汎用性の高い回復オトモ。ほぼすべてのコンテンツで使える。' },
   { name: 'Tidal Sound', typeJa: '', effect: 'ダメージ軽減と状態異常の解除。高難度で役立つ。' },
   { name: 'Sand Echo', typeJa: '', effect: 'モンスターの行動を妨害し、毒を付与。双剣・弓などのスタミナを使う武器に合う。' },
@@ -3928,7 +3932,7 @@ function App() {
             )}
             {esouOption && (<p className="party-esou-note">{esouOption.label}：{esouOption.sets}（コア：{esouOption.core}）</p>)}
             {esouOption && esouTips.length > 0 && (<p className="party-esou-note">心得：{esouTips.join(' ')}</p>)}
-            <label className="party-select-label">Buddy <select aria-label={`${partySlotLabels[index]}のBuddy`} value={member.buddy} onChange={(event) => updatePartyMember(index, { ...member, buddy: event.target.value })}><option value="">未選択</option>{partyBuddies.map((buddy) => (<option key={buddy.name} value={buddy.name}>{buddy.name}{buddy.typeJa !== '' ? `（${buddy.typeJa}）` : ''}</option>))}</select></label>
+            <label className="party-select-label">Buddy <select aria-label={`${partySlotLabels[index]}のBuddy`} value={member.buddy} onChange={(event) => updatePartyMember(index, { ...member, buddy: event.target.value })}><option value="">未選択</option>{partyBuddies.map((buddy) => (<option key={buddy.name} value={buddy.name}>{partyBuddyDisplayName(buddy)}{buddy.typeJa !== '' ? `（${buddy.typeJa}）` : ''}</option>))}</select></label>
             {selectedBuddy && (<p className="party-buddy-note">{selectedBuddy.effect}</p>)}
           </>
         )}
