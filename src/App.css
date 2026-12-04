@@ -759,7 +759,7 @@
 .best-set-table th, .best-set-table td { border: 1px solid #3a342a; padding: 5px 8px; text-align: left; vertical-align: top; }
 .best-set-table th { color: #F6CE6B; font-size: 11px; }
 .best-set-table td:first-child { color: #dccfbc; white-space: nowrap; }
-.best-set-table td:nth-child(2) { color: #e9e1d2; }
+.best-set-table td:nth-child(2) { color: #e9e1d2; white-space: nowrap; }
 .best-set-table td:nth-child(3) { color: #8e8474; }
 .best-set-table th:nth-child(4), .best-set-table td:nth-child(4) { text-align: center; white-space: nowrap; }
 .best-set-check-button { background: none; border: none; cursor: pointer; font-size: 15px; color: #8e8474; padding: 0 4px; }
