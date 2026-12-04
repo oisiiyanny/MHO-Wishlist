@@ -977,8 +977,17 @@ const catalogEquipment: CatalogEquipment[] = [
   { id: 'catalog-dianero-helm', name: 'ディアネロヘルムⅥ', type: '防具・頭', skill: '龍属性ダメージUP Lv2 / 怖いもの無し Lv1 / ガードテクニック Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '上質な黒巻き角Ⅵ', required: 4 }, { name: '角竜の骨髄Ⅵ', required: 4 }], upgrades: [
     { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '上質な黒巻き角Ⅵ', required: 4 }, { name: '角竜の骨髄Ⅵ', required: 4 }] },
   ] },
+  { id: 'catalog-dianero-mail', name: 'ディアネロメイルⅥ', type: '防具・胴', skill: '変形強化 Lv2 / 怖いもの無し Lv1 / ガードテクニック Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '黒角竜の堅甲Ⅵ', required: 4 }], upgrades: [
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '黒角竜の堅甲Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-dianero-arms', name: 'ディアネロアームⅥ', type: '防具・腕', skill: '気絶耐性 Lv2 / 振動耐性 Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }], upgrades: [
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }] },
+  ] },
   { id: 'catalog-dianero-coil', name: 'ディアネロコイルⅥ', type: '防具・腰', skill: '龍属性ダメージUP Lv3 / 気絶耐性 Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }, { name: '角竜の尾甲Ⅵ', required: 4 }], upgrades: [
     { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }, { name: '角竜の尾甲Ⅵ', required: 4 }] },
+  ] },
+  { id: 'catalog-dianero-greaves', name: 'ディアネログリーヴⅥ', type: '防具・脚', skill: '気力変換 Lv3 / ガードテクニック Lv1', source: '黒ディアブロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }], upgrades: [
+    { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }] },
   ] },
   { id: 'catalog-talos-arms', name: 'タロスアームⅠ', type: '防具・腕', skill: '龍属性ダメージUP Lv1（R8〜Lv2） / 体力強化 Lv1（R10のみ） / 会心撃【属性】 Lv1', source: 'カンタロス（小型モンスター）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'カンタロスの甲殻', required: 1 }, { name: 'カンタロスの羽', required: 1 }], upgrades: [
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'カンタロスの甲殻', required: 2 }, { name: 'カンタロスの羽', required: 2 }] },
@@ -1327,11 +1336,11 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種骨鎚竜の鱗Ⅴ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅴ', required: 4 }, { name: '融光種竜骨塊Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '194', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種骨鎚竜の鱗Ⅵ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅵ', required: 4 }, { name: '融光種竜骨塊Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-dianero-helm', name: '融光種ディアネロヘルムⅥ', type: '防具・頭', skill: 'ガード強化 Lv1 / 耐震 Lv2', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種黒角竜の堅殻Ⅵ', required: 4 }, { name: '融光種黒角竜の上ねじれた角Ⅵ', required: 4 }, { name: '融光種角竜の骨髄Ⅵ', required: 4 }], upgrades: [] },
-  { id: 'catalog-rad-dianero-mail', name: '融光種ディアネロメイルⅥ', type: '防具・胴', skill: '見切り Lv2 / 融光怪力 Lv1 / 制圧回復 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種黒角竜の堅殻Ⅵ', required: 4 }, { name: '融光種黒角竜の堅甲Ⅵ', required: 4 }], upgrades: [] },
-  { id: 'catalog-rad-dianero-arms', name: '融光種ディアネロアームⅥ', type: '防具・腕', skill: '攻めの守勢 Lv3 / 耐震 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }], upgrades: [] },
-  { id: 'catalog-rad-dianero-coil', name: '融光種ディアネロコイルⅥ', type: '防具・腰', skill: '融光怪力 Lv2 / 制圧回復 Lv1 / 見切り Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }, { name: '融光種角竜の尾甲Ⅵ', required: 4 }], upgrades: [] },
-  { id: 'catalog-rad-dianero-greaves', name: '融光種ディアネログリーヴⅥ', type: '防具・脚', skill: '見切り Lv2 / 融光怪力 Lv1 / 制圧回復 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種黒角竜の堅殻Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }], upgrades: [] },
+  { id: 'catalog-rad-dianero-helm', name: '融光種ディアネロヘルムⅥ', type: '防具・頭', skill: '鉄壁ガード Lv1 / 耐震 Lv2', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種黒角竜の堅殻Ⅵ', required: 4 }, { name: '融光種黒角竜の上ねじれた角Ⅵ', required: 4 }, { name: '融光種角竜の骨髄Ⅵ', required: 4 }], upgrades: [] },
+  { id: 'catalog-rad-dianero-mail', name: '融光種ディアネロメイルⅥ', type: '防具・胴', skill: '洞察 Lv2 / 融光怪力 Lv1 / 制圧回復 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種黒角竜の堅殻Ⅵ', required: 4 }, { name: '融光種黒角竜の堅甲Ⅵ', required: 4 }], upgrades: [] },
+  { id: 'catalog-rad-dianero-arms', name: '融光種ディアネロアームⅥ', type: '防具・腕', skill: '防御反撃 Lv3 / 耐震 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }], upgrades: [] },
+  { id: 'catalog-rad-dianero-coil', name: '融光種ディアネロコイルⅥ', type: '防具・腰', skill: '融光怪力 Lv2 / 制圧回復 Lv1 / 洞察 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }, { name: '融光種角竜の尾甲Ⅵ', required: 4 }], upgrades: [] },
+  { id: 'catalog-rad-dianero-greaves', name: '融光種ディアネログリーヴⅥ', type: '防具・脚', skill: '洞察 Lv2 / 融光怪力 Lv1 / 制圧回復 Lv1', source: '融光種黒ディアブロス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種黒角竜の堅殻Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }], upgrades: [] },
   { id: 'catalog-rad-reus-helm', name: '融光種レウスヘルムⅤ', type: '防具・頭', skill: '威嚇 Lv2 / 制圧回復 Lv1', source: '融光種リオレウス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
     { label: 'R12（強化）', defense: '166', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R13（強化）', defense: '180', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
@@ -2342,7 +2351,7 @@ const catalogMonsters: CatalogMonster[] = [
   { id: 'catalog-mon-barroth', name: 'ボルボロス', species: '獣竜種', weakness: '火', field: '熱砂の平原', radiant: true, materials: ['ボルボロスの甲殻Ⅰ', 'ボルボロスの頭殻Ⅰ', 'ボルボロスの爪Ⅰ', 'ボルボロスの背甲Ⅰ', 'ボルボロスの尻尾Ⅰ'], radiantMaterials: ['融光種土砂竜の甲殻Ⅱ', '融光種土砂竜の背甲Ⅱ', '融光種土砂竜の爪Ⅱ', '融光種土砂竜の頭殻Ⅱ', '融光種土砂竜の尻尾Ⅱ'], note: '', image: 'https://monsterhunterwiki.org/images/b/b0/MHOutlanders-Barroth_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/5/5e/MHOutlanders-Radiant_Barroth_Icon.png' },
   { id: 'catalog-mon-radobaan', name: 'ラドバルキン', species: '獣竜種', weakness: '龍', field: '—', radiant: true, materials: ['ラドバルキンの鱗Ⅲ', 'ラドバルキンの甲殻Ⅲ', 'ラドバルキンの油殻Ⅲ', 'ラドバルキンの骨髄Ⅲ', '竜骨塊Ⅲ'], radiantMaterials: ['融光種竜骨塊Ⅴ', '融光種骨鎚竜の鱗Ⅴ', '融光種骨鎚竜の甲殻Ⅴ', '融光種骨鎚竜の黒油殻Ⅴ', '融光種骨鎚竜の骨髄Ⅴ'], note: '', image: 'https://monsterhunterwiki.org/images/e/e5/MHOutlanders-Radobaan_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/8/86/MHOutlanders-Radiant_Radobaan_Icon.png' },
   { id: 'catalog-mon-girros', name: 'ドスギルオス', species: '牙竜種', weakness: '水', field: '巨木の原野・朽ち果ての淵', radiant: true, materials: ['痺賊竜の鱗Ⅰ', '痺賊竜の牙Ⅰ', '痺賊竜の頭巾殻Ⅰ', '痺賊竜の尻尾Ⅰ'], radiantMaterials: ['融光種痺賊竜の鱗Ⅲ', '融光種痺賊竜の牙Ⅲ', '融光種痺賊竜の皮Ⅲ', '融光種痺賊竜の尻尾Ⅲ', '融光種痺賊竜の頭巾殻Ⅲ'], note: '部位破壊：頭→頭巾殻、前脚→皮、尻尾→尻尾', image: 'https://monsterhunterwiki.org/images/e/eb/MHOutlanders-Great_Girros_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/e/ec/MHOutlanders-Radiant_Great_Girros_Icon.png' },
-  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '—', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], radiantMaterials: ['融光種黒角竜の堅殻Ⅵ', '融光種黒角竜の堅甲Ⅵ', '融光種黒角竜の上ねじれた角Ⅵ', '融光種角竜の骨髄Ⅵ', '融光種角竜の牙Ⅵ', '融光種角竜の尾甲Ⅵ'], note: '', image: 'https://monsterhunterwiki.org/images/d/d1/MHOutlanders-Black_Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/2a/MHOutlanders-Radiant_Black_Diablos_Icon.png' },
+  { id: 'catalog-mon-blackdiablos', name: '黒ディアブロス', species: '飛竜種', weakness: '氷', field: '熱砂の平原', radiant: true, materials: ['黒ディアブロスの甲殻', '黒ディアブロスの背甲', '黒ディアブロスの牙', '黒ディアブロスの尾甲', 'ねじれた角', '大角', '竜玉', '黒ディアブロスの逆鱗'], radiantMaterials: ['融光種黒角竜の堅殻Ⅵ', '融光種黒角竜の堅甲Ⅵ', '融光種黒角竜の上ねじれた角Ⅵ', '融光種角竜の骨髄Ⅵ', '融光種角竜の牙Ⅵ', '融光種角竜の尾甲Ⅵ'], note: '', image: 'https://monsterhunterwiki.org/images/d/d1/MHOutlanders-Black_Diablos_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/2a/MHOutlanders-Radiant_Black_Diablos_Icon.png' },
   { id: 'catalog-mon-tzitzi', name: 'ツィツィヤック', species: '鳥竜種', weakness: '雷', field: '瑰麗岩礁', radiant: true, materials: ['ツィツィヤックの鱗Ⅲ', 'ツィツィヤックの皮Ⅲ', 'ツィツィヤックの爪Ⅲ', '眩鳥の発光膜Ⅲ', 'ツィツィヤックの尻尾', 'ツィツィヤックの逆鱗', '閃光袋'], radiantMaterials: ['融光種眩鳥の鱗Ⅳ', '融光種眩鳥の発光膜Ⅳ', '融光種眩鳥の皮Ⅳ', '融光種眩鳥の爪Ⅳ'], note: '弱点部位は発光器官', image: 'https://monsterhunterwiki.org/images/2/2b/MHOutlanders-Tzitzi-Ya-Ku_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/2/26/MHOutlanders-Radiant_Tzitzi-Ya-Ku_Icon.png' },
   { id: 'catalog-mon-pinkrathian', name: '桜火竜リオレイア', species: '飛竜種', weakness: '龍', field: '熱砂の平原・朽ち果ての淵・瑰麗岩礁', radiant: true, materials: ['桜火竜の上鱗Ⅳ', '桜火竜の堅殻Ⅳ', '雌火竜の翼膜Ⅳ', '雌火竜の棘Ⅳ', '雌火竜の逆鱗Ⅳ', '雌火竜の甲殻Ⅳ'], radiantMaterials: ['融光種桜火竜の上鱗Ⅴ', '融光種桜火竜の堅殻Ⅴ', '融光種雌火竜の甲殻Ⅴ', '融光種雌火竜の翼膜Ⅴ', '融光種雌火竜の棘Ⅴ', '融光種雌火竜の逆鱗Ⅴ'], note: 'リオレイア亜種', image: 'https://monsterhunterwiki.org/images/c/c4/MHOutlanders-Pink_Rathian_Icon.png', radiantImage: 'https://monsterhunterwiki.org/images/d/d4/MHOutlanders-Radiant_Pink_Rathian_Icon.png' },
   { id: 'catalog-mon-nergigante', name: 'ネルギガンテ', species: '古龍種', weakness: '雷', field: '—', radiant: false, materials: ['ネルギガンテの鱗', 'ネルギガンテの甲殻', 'ネルギガンテの堅殻', 'ネルギガンテの角', 'ネルギガンテの再生の鱗', 'ネルギガンテの尻尾', 'ネルギガンテの宝玉', '古龍の骨'], note: '2026/12/04（金）正午から解禁予定。イベント「ネルギガンテ襲来」は12/04〜12/17', image: 'https://monsterhunterwiki.org/images/3/3b/MHOutlanders-Nergigante_Icon.png' },
@@ -4729,11 +4738,11 @@ function App() {
   // 誤って結びつかないようにするため。「ねじれた角」は対応表がある場合だけ
   // 対応表で判定し、「ねじれた角Ⅲ」（通常種の素材）に結びつかないようにする。
   const monsterDropAliases: Record<string, string[]> = {
-    '黒ディアブロスの甲殻': ['黒角竜の堅殻Ⅵ', '融光種黒角竜の堅殻Ⅵ'],
-    '黒ディアブロスの背甲': ['黒角竜の堅甲Ⅵ', '融光種黒角竜の堅甲Ⅵ'],
-    '黒ディアブロスの牙': ['角竜の牙Ⅵ', '融光種角竜の牙Ⅵ'],
-    '黒ディアブロスの尾甲': ['角竜の尾甲Ⅵ', '融光種角竜の尾甲Ⅵ'],
-    'ねじれた角': ['上質な黒巻き角Ⅵ', '融光種黒角竜の上ねじれた角Ⅵ'],
+    '黒ディアブロスの甲殻': ['黒角竜の堅殻Ⅵ'],
+    '黒ディアブロスの背甲': ['黒角竜の堅甲Ⅵ'],
+    '黒ディアブロスの牙': ['角竜の牙Ⅵ'],
+    '黒ディアブロスの尾甲': ['角竜の尾甲Ⅵ'],
+    'ねじれた角': ['上質な黒巻き角Ⅵ'],
   }
 
   function monsterDropMatchesMaterial(dropName: string, materialName: string, useAliases = true): boolean {
