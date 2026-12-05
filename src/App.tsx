@@ -1001,7 +1001,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }, { name: '融光種痺賊竜の頭巾殻Ⅵ', required: 4 }] },
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }, { name: '融光種痺賊竜の頭巾殻Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-girros-arms', name: '融光種ギルオスアームⅢ', type: '防具・腕', skill: '連撃強化 Lv2（R10〜Lv3） / のけぞり軽減 Lv1', source: '融光種ドスギルオス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅲ', required: 1 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 2 }, { name: '融光種痺賊竜の皮Ⅲ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-girros-arms', name: '融光種ギルオスアームⅢ', type: '防具・腕', skill: '連撃強化 Lv2（R10〜Lv3） / のけぞり軽減 Lv1', source: '融光種ドスギルオス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の皮Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の皮Ⅳ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の皮Ⅳ', required: 3 }] },
@@ -1044,7 +1044,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種浮空竜の鱗Ⅴ', required: 4 }, { name: '融光種ゴム質の甲殻Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種浮空竜の鱗Ⅵ', required: 4 }, { name: '融光種ゴム質の甲殻Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-pukei-mail', name: '融光種プケプケメイルⅠ', type: '防具・胴', skill: '弓スキル強化 Lv1（R5〜Lv2） / 制圧回復 Lv1（R5〜） / 狩人の第六感 Lv1（R7〜）', source: '融光種プケプケ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種毒妖鳥の鱗Ⅰ', required: 2 }, { name: '融光種毒妖鳥の甲殻Ⅰ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-pukei-mail', name: '融光種プケプケメイルⅠ', type: '防具・胴', skill: '弓スキル強化 Lv1（R5〜Lv2） / 制圧回復 Lv1（R5〜） / 狩人の第六感 Lv1（R7〜）', source: '融光種プケプケ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種毒妖鳥の鱗Ⅰ', required: 1 }, { name: '融光種毒妖鳥の甲殻Ⅰ', required: 1 }], upgrades: [
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種毒妖鳥の鱗Ⅱ', required: 2 }, { name: '融光種毒妖鳥の甲殻Ⅱ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種毒妖鳥の鱗Ⅱ', required: 2 }, { name: '融光種毒妖鳥の甲殻Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種毒妖鳥の鱗Ⅲ', required: 3 }, { name: '融光種毒妖鳥の甲殻Ⅲ', required: 3 }] },
@@ -1056,7 +1056,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種毒妖鳥の鱗Ⅵ', required: 4 }, { name: '融光種毒妖鳥の甲殻Ⅵ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種毒妖鳥の鱗Ⅵ', required: 4 }, { name: '融光種毒妖鳥の甲殻Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-pukei-greaves', name: '融光種プケプケグリーヴⅠ', type: '防具・脚', skill: '弓スキル強化 Lv1（R5〜Lv2） / 環境の活用 Lv1（R5〜） / 無垢 Lv1（R7〜）', source: '融光種プケプケ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種毒妖鳥の甲殻Ⅰ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-pukei-greaves', name: '融光種プケプケグリーヴⅠ', type: '防具・脚', skill: '弓スキル強化 Lv1（R5〜Lv2） / 環境の活用 Lv1（R5〜） / 無垢 Lv1（R7〜）', source: '融光種プケプケ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '融光種毒妖鳥の甲殻Ⅰ', required: 1 }], upgrades: [
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種毒妖鳥の甲殻Ⅱ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種毒妖鳥の甲殻Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種毒妖鳥の甲殻Ⅲ', required: 3 }] },
@@ -1068,7 +1068,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種毒妖鳥の甲殻Ⅵ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種毒妖鳥の甲殻Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-kadachi-arms', name: '融光種カガチアームⅢ', type: '防具・腕', skill: '弓スキル強化 Lv1（R10〜Lv2） / 雷耐性強化 Lv1 / ポテンシャル解放 Lv1', source: '融光種トビカガチ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅲ', required: 1 }, { name: '融光種飛雷竜の鱗Ⅲ', required: 2 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 2 }, { name: '融光種飛雷竜の爪Ⅲ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-kadachi-arms', name: '融光種カガチアームⅢ', type: '防具・腕', skill: '弓スキル強化 Lv1（R10〜Lv2） / 雷耐性強化 Lv1 / ポテンシャル解放 Lv1', source: '融光種トビカガチ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の鱗Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }, { name: '融光種飛雷竜の爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の鱗Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }, { name: '融光種飛雷竜の爪Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の鱗Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }, { name: '融光種飛雷竜の爪Ⅲ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の鱗Ⅳ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅳ', required: 3 }, { name: '融光種飛雷竜の爪Ⅳ', required: 3 }] },
@@ -1484,13 +1484,13 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の皮Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }] },
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の皮Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-girros-greaves', name: '融光種ギルオスグリーヴⅢ', type: '防具・脚', skill: '体力回復 Lv2 / のけぞり軽減 Lv1', source: '融光種ドスギルオス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の皮Ⅲ', required: 3 }, { name: '融光種痺賊竜の牙Ⅲ', required: 3 }], upgrades: [
-    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の皮Ⅲ', required: 3 }, { name: '融光種痺賊竜の牙Ⅲ', required: 3 }] },
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の皮Ⅳ', required: 3 }, { name: '融光種痺賊竜の牙Ⅳ', required: 3 }] },
-    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の皮Ⅳ', required: 3 }, { name: '融光種痺賊竜の牙Ⅳ', required: 3 }] },
-    { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種痺賊竜の皮Ⅴ', required: 4 }, { name: '融光種痺賊竜の牙Ⅴ', required: 4 }] },
-    { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の皮Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }] },
-    { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の皮Ⅵ', required: 4 }, { name: '融光種痺賊竜の牙Ⅵ', required: 4 }] },
+  { id: 'catalog-rad-girros-greaves', name: '融光種ギルオスグリーヴⅢ', type: '防具・脚', skill: '体力回復 Lv2 / のけぞり軽減 Lv1', source: '融光種ドスギルオス（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の皮Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅲ', required: 3 }, { name: '融光種痺賊竜の皮Ⅲ', required: 3 }] },
+    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の皮Ⅳ', required: 3 }] },
+    { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種痺賊竜の鱗Ⅳ', required: 3 }, { name: '融光種痺賊竜の皮Ⅳ', required: 3 }] },
+    { label: 'R12（強化）', defense: '165', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅴ', required: 4 }, { name: '融光種痺賊竜の皮Ⅴ', required: 4 }] },
+    { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅵ', required: 4 }, { name: '融光種痺賊竜の皮Ⅵ', required: 4 }] },
+    { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種痺賊竜の鱗Ⅵ', required: 4 }, { name: '融光種痺賊竜の皮Ⅵ', required: 4 }] },
   ] },
   { id: 'catalog-rad-kulu-helm', name: '融光種クルルヘルムⅡ', type: '防具・頭', skill: '鬼人の修羅 Lv2 / アイテム専門家 Lv1（R7〜） / 弱点攻撃 Lv1（R9〜）', source: '融光種クルルヤック（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種掻鳥の鱗Ⅱ', required: 2 }, { name: '融光種掻鳥のクチバシⅡ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種掻鳥の鱗Ⅱ', required: 2 }, { name: '融光種掻鳥のクチバシⅡ', required: 2 }] },
@@ -2517,7 +2517,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '839', element: '龍 419', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '967', element: '龍 484', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '太古の大骨', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-radiant-lightning-punish', name: '融光種ライトニングパニッシュⅢ', weaponType: '大剣', feature: '雷属性の大剣。ブリックスの最強装備に使う。', attack: 282, element: '雷 141', crit: '0%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 1 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 2 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-radiant-lightning-punish', name: '融光種ライトニングパニッシュⅢ', weaponType: '大剣', feature: '雷属性の大剣。ブリックスの最強装備に使う。', attack: 282, element: '雷 141', crit: '0%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }], upgrades: [
     { label: 'R8・Ⅲ（強化）', attack: '357', element: '雷 179', crit: '0%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '443', element: '雷 221', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
     { label: 'R10・Ⅳ（強化）', attack: '538', element: '雷 269', crit: '0%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅳ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅳ', required: 3 }] },
@@ -2584,7 +2584,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '895', element: '氷 448', crit: '-6.3%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の甲殻Ⅴ', required: 4 }, { name: '角竜の牙Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1032', element: '氷 516', crit: '-6.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '角竜の甲殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-radiant-hirai-bow', name: '融光種飛雷弓イテカガチⅢ', weaponType: '弓', feature: '雷属性の弓。ルカの最強装備に使う。', attack: 276, element: '雷 138', crit: '1.9%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 1 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 2 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-radiant-hirai-bow', name: '融光種飛雷弓イテカガチⅢ', weaponType: '弓', feature: '雷属性の弓。ルカの最強装備に使う。', attack: 276, element: '雷 138', crit: '1.9%', rarity: 7, materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R8・Ⅲ（強化）', attack: '350', element: '雷 175', crit: '2.1%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '433', element: '雷 217', crit: '2.2%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅲ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅲ', required: 3 }] },
     { label: 'R10・Ⅳ（強化）', attack: '526', element: '雷 263', crit: '2.4%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '融光種飛雷竜の毛皮Ⅳ', required: 3 }, { name: '融光種飛雷竜の皮膜Ⅳ', required: 3 }] },
@@ -2593,7 +2593,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '865', element: '雷 432', crit: '2.9%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '997', element: '雷 498', crit: '3.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅵ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-radiant-fernlike', name: '融光種ファーンライクⅤ', weaponType: '弓', feature: '氷属性の弓。スティリアの最強装備に使う。R11から直接生産できる。', attack: 624, element: '氷 312', crit: '0%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 1 }, { name: '融光種風漂竜の皮Ⅴ', required: 2 }, { name: '融光種風漂竜の爪Ⅴ', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-radiant-fernlike', name: '融光種ファーンライクⅤ', weaponType: '弓', feature: '氷属性の弓。スティリアの最強装備に使う。R11から直接生産できる。', attack: 624, element: '氷 312', crit: '0%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種風漂竜の爪Ⅴ', required: 4 }, { name: '融光種風漂竜の皮Ⅴ', required: 4 }], upgrades: [
     { label: 'R12・Ⅴ（強化）', attack: '735', element: '氷 368', crit: '0%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種風漂竜の皮Ⅴ', required: 4 }, { name: '融光種風漂竜の爪Ⅴ', required: 4 }] },
     { label: 'R13・Ⅴ（強化）', attack: '857', element: '氷 428', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種風漂竜の皮Ⅴ', required: 4 }, { name: '融光種風漂竜の爪Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '988', element: '氷 494', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種風漂竜の皮Ⅵ', required: 4 }, { name: '融光種風漂竜の爪Ⅵ', required: 4 }] },
@@ -2866,7 +2866,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '818', element: '龍 409', crit: '5.7%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種惨爪竜の鱗Ⅴ', required: 4 }, { name: '融光種惨爪竜の硬筋Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '944', element: '龍 472', crit: '6%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種惨爪竜の鱗Ⅵ', required: 4 }, { name: '融光種惨爪竜の硬筋Ⅵ', required: 4 }] },
   ], upgradeNote: 'R11から龍属性になります。' },
-  { id: 'catalog-wpn-tyrant-bros', name: 'タイラントブロスⅥ', weaponType: 'チャージアックス', feature: '無属性のチャージアックス。黒ディアブロスの武器。R13は無属性で、R14から氷属性がつく。', attack: 935, element: '—', crit: '-8.4%', rarity: 13, materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }], upgrades: [
+  { id: 'catalog-wpn-tyrant-bros', name: 'タイラントブロスⅥ', weaponType: 'チャージアックス', feature: '無属性のチャージアックス。黒ディアブロスの武器。R13は無属性で、R14から氷属性がつく。', attack: 935, element: '—', crit: '-8.4%', rarity: 13, materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }], upgrades: [
     { label: 'R14・Ⅵ（強化）', attack: '1078', element: '氷 539', crit: '-8.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
   { id: 'catalog-wpn-cera-coilbender', name: '角王弓ゲイルホーンⅥ', weaponType: '弓', feature: '無属性の弓。黒ディアブロスの武器。R13は無属性で、R14から氷属性がつく。', attack: 935, element: '—', crit: '-8.4%', rarity: 13, materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '黒角竜の堅殻Ⅵ', required: 4 }, { name: '角竜の牙Ⅵ', required: 4 }], upgrades: [
