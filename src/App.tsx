@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migrateBestSetChecks, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, PartyCollection, PartyMember, PartyState, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -20,7 +20,6 @@ type CatalogEquipment = { id: string; name: string; type: string; skill: string;
 // （https://gamewith.jp/mhoutlanders/584297）と BlueStacks の生産ガイド。
 // 文章のコピーではなく、生産に必要な素材の一覧を自分でまとめたもの。2026-11-28 確認。
 const catalogEquipment: CatalogEquipment[] = [
-  { id: 'catalog-pukei-helm', name: 'プケプケヘルムⅠ', type: '防具・頭', skill: '—', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }], upgrades: [] },
   { id: 'catalog-pukei-mail', name: 'プケプケメイルⅠ', type: '防具・胴', skill: '溜めパワーショット Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の甲殻Ⅰ', required: 1 }] },
@@ -240,7 +239,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '竜骨【小】', required: 3 }] },
   ] },
   // --- プケプケ装備（弓用） ---
-  { id: 'catalog-pukei-hood', name: 'プケフードⅠ', type: '防具・頭', skill: '弾道強化 Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-pukei-hood', name: 'プケプケヘルムⅠ', type: '防具・頭', skill: '弾道強化 Lv1', source: 'プケプケ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '毒妖鳥の鱗Ⅰ', required: 1 }, { name: '毒妖鳥の喉袋Ⅰ', required: 1 }] },
@@ -645,9 +644,6 @@ const catalogEquipment: CatalogEquipment[] = [
   ] },
   { id: 'catalog-legiana-mail', name: 'ギエナメイルⅢ', type: '防具・胴', skill: '弱点攻撃 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
-  ] },
-  { id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', type: '防具・腕', skill: '弱点攻撃 Lv1 / 加護 Lv1 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
-    { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }] },
   ] },
   { id: 'catalog-legiana-coil', name: 'ギエナコイルⅢ', type: '防具・腰', skill: '加護 Lv2 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }] },
@@ -3293,6 +3289,16 @@ const equipmentNeededCount = (item: Equipment): number => neededCountOf(item)
 // copiesRegistered が既に必要数と等しい装備は何もしないため、どの端末で
 // 何回呼んでも同じ結果になる。手入力の進捗（作成ボタンを使わず100%にした
 // もの）は、作成前の進捗が残っているものだけ進捗を戻す。
+// 重複装備の整理（2026-12-05）：削除したカタログIDを残す方のIDへ移行する。
+// 'catalog-legiana-vambrace' は 'catalog-giena-arm' と、'catalog-pukei-helm' は
+// 'catalog-pukei-hood' と同一装備。'catalog-pukei-hood' の表示名も
+// 「プケプケヘルムⅠ」に直す（カタログの改名を保存済みデータにも反映する）。
+const duplicateEquipmentIdMigrations: Record<string, { toId: string; toName: string }> = {
+  'catalog-legiana-vambrace': { toId: 'catalog-giena-arm', toName: 'ギエナアームⅢ' },
+  'catalog-pukei-helm': { toId: 'catalog-pukei-hood', toName: 'プケプケヘルムⅠ' },
+  'catalog-pukei-hood': { toId: 'catalog-pukei-hood', toName: 'プケプケヘルムⅠ' },
+}
+
 function migrateCopyCounts(storedEquipment: Equipment[], storedMaterials: Material[]): { equipment: Equipment[]; materials: Material[] } {
   let nextMaterials = [...storedMaterials]
   // 素材名の改名（2026-12-02）：「ボルボロスの頭皮」→「ボルボロスの頭殻」。
@@ -3430,11 +3436,11 @@ function App() {
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
-  const [equipment, setEquipment] = useState<Equipment[]>(() => migrateCopyCounts(readStoredEquipment(), readStorage('mho-materials', sampleMaterials)).equipment)
-  const [materials, setMaterials] = useState<Material[]>(() => migrateCopyCounts(readStoredEquipment(), readStorage('mho-materials', sampleMaterials)).materials)
-  const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
+  const [equipment, setEquipment] = useState<Equipment[]>(() => migrateCopyCounts(migrateEquipmentIds(readStoredEquipment(), duplicateEquipmentIdMigrations), readStorage('mho-materials', sampleMaterials)).equipment)
+  const [materials, setMaterials] = useState<Material[]>(() => migrateCopyCounts(migrateEquipmentIds(readStoredEquipment(), duplicateEquipmentIdMigrations), readStorage('mho-materials', sampleMaterials)).materials)
+  const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => migrateEquipmentSetIds(readStorage<EquipmentSet[]>('mho-equipment-sets', []), duplicateEquipmentIdMigrations))
   const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
-  const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => readStorage<string[]>('mho-pinned-equipment', []))
+  const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => [...new Set(readStorage<string[]>('mho-pinned-equipment', []).map((id) => migrateEquipmentId(id, duplicateEquipmentIdMigrations)))])
   // セットIDからそのセットのキャラを引く（最強装備チェックの移行用）。
   const bestSetCharacterById = (setId: string): string | undefined => catalogBestSets.find((set) => set.id === setId)?.character
   const [bestSetChecks, setBestSetChecks] = useState<Record<string, boolean>>(() => migrateBestSetChecks(readStorage<Record<string, boolean>>('mho-best-set-checks', {}), bestSetCharacterById))
@@ -5283,12 +5289,12 @@ function App() {
         setSyncMessage('クラウドに保存されたデータがありません。')
         return
       }
-      const migrated = migrateCopyCounts(data.equipment, data.materials)
+      const migrated = migrateCopyCounts(migrateEquipmentIds(data.equipment, duplicateEquipmentIdMigrations), data.materials)
       setEquipment(migrated.equipment)
       setMaterials(migrated.materials)
-      setEquipmentSets(data.sets)
+      setEquipmentSets(migrateEquipmentSetIds(data.sets, duplicateEquipmentIdMigrations))
       setHuntCounts(data.huntCounts)
-      setPinnedEquipmentIds(data.pinnedEquipmentIds)
+      setPinnedEquipmentIds([...new Set(data.pinnedEquipmentIds.map((id) => migrateEquipmentId(id, duplicateEquipmentIdMigrations)))])
       if (data.bestSetChecks && typeof data.bestSetChecks === 'object' && !Array.isArray(data.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(data.bestSetChecks, bestSetCharacterById))
       if (data.party) setPartyCollection(migratePartyCollection(data.party))
       setSyncMessage('クラウドから読み込みました。')
@@ -5315,12 +5321,12 @@ function App() {
 
   function confirmAutoBackupRestore() {
     if (!restoreSnapshot) return
-    const migratedAutoBackup = migrateCopyCounts(restoreSnapshot.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), restoreSnapshot.materials)
+    const migratedAutoBackup = migrateCopyCounts(migrateEquipmentIds(restoreSnapshot.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), duplicateEquipmentIdMigrations), restoreSnapshot.materials)
     setEquipment(migratedAutoBackup.equipment)
     setMaterials(migratedAutoBackup.materials)
-    if (Array.isArray(restoreSnapshot.sets)) setEquipmentSets(restoreSnapshot.sets)
+    if (Array.isArray(restoreSnapshot.sets)) setEquipmentSets(migrateEquipmentSetIds(restoreSnapshot.sets, duplicateEquipmentIdMigrations))
     if (restoreSnapshot.huntCounts && typeof restoreSnapshot.huntCounts === 'object' && !Array.isArray(restoreSnapshot.huntCounts)) setHuntCounts(restoreSnapshot.huntCounts)
-    if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds(restoreSnapshot.pinnedEquipmentIds)
+    if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds([...new Set(restoreSnapshot.pinnedEquipmentIds.map((id) => migrateEquipmentId(id, duplicateEquipmentIdMigrations)))])
     if (restoreSnapshot.party) setPartyCollection(migratePartyCollection(restoreSnapshot.party))
     if (restoreSnapshot.bestSetChecks && typeof restoreSnapshot.bestSetChecks === 'object' && !Array.isArray(restoreSnapshot.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(restoreSnapshot.bestSetChecks, bestSetCharacterById))
     setShowAutoBackupDialog(false)
@@ -5367,12 +5373,12 @@ function App() {
     try {
       const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
-      const migratedBackup = migrateCopyCounts(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), backup.materials)
+      const migratedBackup = migrateCopyCounts(migrateEquipmentIds(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), duplicateEquipmentIdMigrations), backup.materials)
       setEquipment(migratedBackup.equipment)
       setMaterials(migratedBackup.materials)
-      if (Array.isArray(backup.sets)) setEquipmentSets(backup.sets)
+      if (Array.isArray(backup.sets)) setEquipmentSets(migrateEquipmentSetIds(backup.sets, duplicateEquipmentIdMigrations))
       if (backup.huntCounts && typeof backup.huntCounts === 'object' && !Array.isArray(backup.huntCounts)) setHuntCounts(backup.huntCounts)
-      if (Array.isArray(backup.pinnedEquipmentIds)) setPinnedEquipmentIds(backup.pinnedEquipmentIds)
+      if (Array.isArray(backup.pinnedEquipmentIds)) setPinnedEquipmentIds([...new Set(backup.pinnedEquipmentIds.map((id) => migrateEquipmentId(id, duplicateEquipmentIdMigrations)))])
       if (backup.bestSetChecks && typeof backup.bestSetChecks === 'object' && !Array.isArray(backup.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(backup.bestSetChecks, bestSetCharacterById))
       if (backup.party) setPartyCollection(migratePartyCollection(backup.party))
       setBackupMessage('バックアップを復元しました。')

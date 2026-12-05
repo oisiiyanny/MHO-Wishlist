@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
-import type { Equipment, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import type { Equipment, EquipmentIdMigration, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
 
 const materials: Material[] = [
   { id: 'mat-scale', name: '竜の上鱗', owned: 12, required: 20 },
@@ -659,5 +659,77 @@ describe('migrateBestSetChecks（最強装備チェックの移行）', () => {
   })
   it('チェックが外れている（false）のエントリは残さない', () => {
     expect(migrateBestSetChecks({ 'best-set-midori:catalog-x': false }, setCharacterById)).toEqual({})
+  })
+})
+
+describe('migrateEquipmentIds（重複装備のID移行）', () => {
+  const migrations: Record<string, EquipmentIdMigration> = {
+    'catalog-legiana-vambrace': { toId: 'catalog-giena-arm', toName: 'ギエナアームⅢ' },
+    'catalog-pukei-helm': { toId: 'catalog-pukei-hood', toName: 'プケプケヘルムⅠ' },
+    'catalog-pukei-hood': { toId: 'catalog-pukei-hood', toName: 'プケプケヘルムⅠ' },
+  }
+  it('削除したIDのエントリを残す方のID・表示名に書き換える', () => {
+    const result = migrateEquipmentIds([makeEquipment({ id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ' })], migrations)
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('catalog-giena-arm')
+    expect(result[0].name).toBe('ギエナアームⅢ')
+  })
+  it('フード側の表示名もプケプケヘルムⅠに直る（IDはそのまま）', () => {
+    const result = migrateEquipmentIds([makeEquipment({ id: 'catalog-pukei-hood', name: 'プケフードⅠ' })], migrations)
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('catalog-pukei-hood')
+    expect(result[0].name).toBe('プケプケヘルムⅠ')
+  })
+  it('両方が保存済みの場合は作成状態を合算して1件になる', () => {
+    const result = migrateEquipmentIds([
+      makeEquipment({ id: 'catalog-giena-arm', name: 'ギエナアームⅢ', progress: 100, craftedCount: 1, craftedCharacters: ['ミドリ'], upgradedTo: 2 }),
+      makeEquipment({ id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', progress: 100, craftedCount: 1, craftedCharacters: ['リュウノスケ'], upgradedTo: 1 }),
+    ], migrations)
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('catalog-giena-arm')
+    expect(result[0].name).toBe('ギエナアームⅢ')
+    expect(result[0].craftedCharacters).toEqual(['ミドリ', 'リュウノスケ'])
+    expect(result[0].craftedCount).toBe(1)
+    expect(result[0].upgradedTo).toBe(2)
+  })
+  it('順番が逆でも残す方のエントリが土台になる', () => {
+    const result = migrateEquipmentIds([
+      makeEquipment({ id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', progress: 100, craftedCount: 1, craftedCharacters: ['リュウノスケ'] }),
+      makeEquipment({ id: 'catalog-giena-arm', name: 'ギエナアームⅢ', progress: 0, craftedCount: 0, craftedCharacters: [] }),
+    ], migrations)
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('catalog-giena-arm')
+    expect(result[0].name).toBe('ギエナアームⅢ')
+    expect(result[0].craftedCharacters).toEqual(['リュウノスケ'])
+    expect(result[0].craftedCount).toBe(1)
+  })
+  it('関係ないエントリは変わらない', () => {
+    const result = migrateEquipmentIds([makeEquipment({ id: 'catalog-other', name: 'ほかの装備' })], migrations)
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('catalog-other')
+    expect(result[0].name).toBe('ほかの装備')
+  })
+  it('2回呼んでも結果が変わらない（冪等）', () => {
+    const once = migrateEquipmentIds([
+      makeEquipment({ id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', progress: 100, craftedCount: 1, craftedCharacters: ['ミドリ'] }),
+      makeEquipment({ id: 'catalog-pukei-hood', name: 'プケフードⅠ' }),
+    ], migrations)
+    expect(migrateEquipmentIds(once, migrations)).toEqual(once)
+  })
+})
+
+describe('migrateEquipmentId / migrateEquipmentSetIds（セット・ピン留めのID移行）', () => {
+  const migrations: Record<string, EquipmentIdMigration> = {
+    'catalog-legiana-vambrace': { toId: 'catalog-giena-arm', toName: 'ギエナアームⅢ' },
+    'catalog-pukei-helm': { toId: 'catalog-pukei-hood', toName: 'プケプケヘルムⅠ' },
+  }
+  it('削除したIDは残す方のIDに書き換え、知らないIDはそのまま', () => {
+    expect(migrateEquipmentId('catalog-legiana-vambrace', migrations)).toBe('catalog-giena-arm')
+    expect(migrateEquipmentId('catalog-giena-arm', migrations)).toBe('catalog-giena-arm')
+    expect(migrateEquipmentId('catalog-other', migrations)).toBe('catalog-other')
+  })
+  it('セット内の削除したIDを残す方のIDに書き換える', () => {
+    const sets: EquipmentSet[] = [{ id: 'set-1', name: 'セット1', equipmentIds: ['catalog-legiana-vambrace', 'catalog-other'] }]
+    expect(migrateEquipmentSetIds(sets, migrations)).toEqual([{ id: 'set-1', name: 'セット1', equipmentIds: ['catalog-giena-arm', 'catalog-other'] }])
   })
 })

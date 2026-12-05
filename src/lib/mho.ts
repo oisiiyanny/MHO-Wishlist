@@ -103,6 +103,64 @@ export function migrateBestSetChecks(checks: Record<string, boolean>, setCharact
   return next
 }
 
+// 重複装備の整理（2026-12-05）：削除したカタログIDを残す方のIDへ移行する。
+// 'catalog-legiana-vambrace'（レイギエナヴァンブレイスⅢ）は 'catalog-giena-arm'
+// （ギエナアームⅢ）と、'catalog-pukei-helm'（プケプケヘルムⅠ・スキルも強化もない
+// 空データ）は 'catalog-pukei-hood'（プケフードⅠ→改名してプケプケヘルムⅠ）と
+// 同一装備のため、保存済みの装備エントリの id・表示名を書き換える。
+// 両方が保存済みの場合は作成状態（作成済みキャラ・作成済み個数・強化段階・
+// 進捗）を合算して1件にまとめる。もともと移行先 id だったエントリを土台にし、
+// 移行してきた分の作成状態だけを合算する。表示名の改名だけのエントリ
+// （移行先 id のまま名前だけ変わるもの）も同じ表で扱う。
+// 2回目以降の呼び出しでは何も変わらない（冪等）。
+export type EquipmentIdMigration = { toId: string; toName: string }
+export function migrateEquipmentIds(
+  equipment: Equipment[],
+  migrations: Record<string, EquipmentIdMigration>,
+): Equipment[] {
+  const mapped = equipment.map((item) => {
+    const migration = migrations[item.id]
+    return migration ? { original: item, next: { ...item, id: migration.toId, name: migration.toName } } : { original: item, next: item }
+  })
+  const byId = new Map<string, { original: Equipment; next: Equipment }[]>()
+  for (const pair of mapped) {
+    const list = byId.get(pair.next.id) ?? []
+    list.push(pair)
+    byId.set(pair.next.id, list)
+  }
+  const mergeState = (kept: Equipment, incoming: Equipment): Equipment => ({
+    ...kept,
+    craftedCharacters: [...new Set([...craftedCharactersOf(kept), ...craftedCharactersOf(incoming)])],
+    bestSetCharacters: [...new Set([...bestSetCharactersOf(kept), ...bestSetCharactersOf(incoming)])],
+    craftedCount: Math.max(craftedCountOf(kept), craftedCountOf(incoming)),
+    copiesRegistered: Math.max(copiesRegisteredOf(kept), copiesRegisteredOf(incoming)),
+    upgradedTo: Math.max(upgradedCountOf(kept), upgradedCountOf(incoming)),
+    progress: Math.max(kept.progress, incoming.progress),
+    preCraftProgress: kept.preCraftProgress ?? incoming.preCraftProgress,
+  })
+  const result: Equipment[] = []
+  for (const list of byId.values()) {
+    const base = list.find((pair) => pair.original.id === pair.next.id) ?? list[0]
+    let merged = base.next
+    for (const pair of list) {
+      if (pair === base) continue
+      merged = mergeState(merged, pair.next)
+    }
+    result.push(merged)
+  }
+  return result
+}
+
+// 装備セット・ピン留めの装備IDの移行。削除したIDは残す方のIDに書き換える。
+export function migrateEquipmentId(id: string, migrations: Record<string, EquipmentIdMigration>): string {
+  return migrations[id]?.toId ?? id
+}
+
+// 装備セットの装備IDの移行。セット内の削除したIDを残す方のIDに書き換える。
+export function migrateEquipmentSetIds(sets: EquipmentSet[], migrations: Record<string, EquipmentIdMigration>): EquipmentSet[] {
+  return sets.map((set) => ({ ...set, equipmentIds: set.equipmentIds.map((id) => migrateEquipmentId(id, migrations)) }))
+}
+
 export function canCraft(equip: Equipment, materials: Material[], neededCount = 1): boolean {
   if (craftedCountOf(equip) >= Math.max(neededCount, 1)) return false
   if (equip.requirements.length === 0) return false
