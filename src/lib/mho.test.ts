@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
 
 const materials: Material[] = [
@@ -621,5 +621,43 @@ describe('パーティ編成（重複チェック）', () => {
       expect(renamePartyInCollection(two, 1, '火パーティ').parties[1].name).toBe('火パーティ')
       expect(renamePartyInCollection(two, 1, '  火パーティ  ').parties[1].name).toBe('火パーティ')
     })
+  })
+})
+
+describe('bestSetCheckKey（最強装備チェックのキー）', () => {
+  it('キャラと装備カタログIDを「:」でつなげたキーを返す', () => {
+    expect(bestSetCheckKey('ミドリ', 'catalog-rad-riohart-helm')).toBe('ミドリ:catalog-rad-riohart-helm')
+  })
+  it('同じ装備でもキャラが違えばキーが違う', () => {
+    expect(bestSetCheckKey('ミドリ', 'catalog-rad-riohart-helm')).not.toBe(bestSetCheckKey('リュウノスケ', 'catalog-rad-riohart-helm'))
+  })
+  it('同じキャラの同じ装備はどのセットでも同じキーになる', () => {
+    expect(bestSetCheckKey('ミドリ', 'catalog-rad-riohart-helm')).toBe(bestSetCheckKey('ミドリ', 'catalog-rad-riohart-helm'))
+  })
+})
+
+describe('migrateBestSetChecks（最強装備チェックの移行）', () => {
+  const setCharacterById = (setId: string): string | undefined => ({ 'best-set-midori': 'ミドリ', 'best-set-midori-anti': 'ミドリ', 'best-set-ryuunosuke': 'リュウノスケ' } as Record<string, string>)[setId]
+  it('旧キー「セットID:装備」を新キー「キャラ:装備」に書き換える', () => {
+    expect(migrateBestSetChecks({ 'best-set-midori:catalog-rad-riohart-helm': true }, setCharacterById)).toEqual({ 'ミドリ:catalog-rad-riohart-helm': true })
+  })
+  it('同じキャラの別セットの同じ装備は1つの新キーにまとまる', () => {
+    expect(migrateBestSetChecks({ 'best-set-midori:catalog-x': true, 'best-set-midori-anti:catalog-x': true }, setCharacterById)).toEqual({ 'ミドリ:catalog-x': true })
+  })
+  it('ほかのキャラの同じ装備は別キーになる', () => {
+    expect(migrateBestSetChecks({ 'best-set-midori:catalog-x': true, 'best-set-ryuunosuke:catalog-x': true }, setCharacterById)).toEqual({ 'ミドリ:catalog-x': true, 'リュウノスケ:catalog-x': true })
+  })
+  it('解決できない旧エントリは捨てる', () => {
+    expect(migrateBestSetChecks({ 'best-set-deleted:catalog-x': true }, setCharacterById)).toEqual({})
+  })
+  it('新キー形式のものはそのまま残す', () => {
+    expect(migrateBestSetChecks({ 'ミドリ:catalog-x': true }, setCharacterById)).toEqual({ 'ミドリ:catalog-x': true })
+  })
+  it('2回呼んでも結果が変わらない（冪等）', () => {
+    const once = migrateBestSetChecks({ 'best-set-midori:catalog-x': true, 'ミドリ:catalog-y': true }, setCharacterById)
+    expect(migrateBestSetChecks(once, setCharacterById)).toEqual(once)
+  })
+  it('チェックが外れている（false）のエントリは残さない', () => {
+    expect(migrateBestSetChecks({ 'best-set-midori:catalog-x': false }, setCharacterById)).toEqual({})
   })
 })

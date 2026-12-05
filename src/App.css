@@ -638,11 +638,6 @@
 }
 
 /* モンスター図鑑のキーアート表示（アイコンとは別に、キーアートと分かるようラベル付きで出す） */
-.monster-keyart { display: block; margin-top: 8px; }
-.monster-keyart-label { display: block; color: #c9a227; font-size: 11px; margin-bottom: 4px; }
-.monster-keyart .monster-image-wrap { width: 100%; max-width: 320px; height: auto; }
-.monster-keyart .monster-image-wrap.monster-image-loading { min-height: 120px; }
-.monster-keyart-image { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #3a332a; }
 .monster-section-heading { margin: 20px 0 4px; font-size: 15px; color: #f2ebdc; }
 .monster-section-heading-radiant { color: #6FE3DC; }
 .monster-section-count { color: #8e8474; font-size: 12px; font-weight: 400; }

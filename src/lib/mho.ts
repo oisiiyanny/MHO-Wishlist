@@ -67,6 +67,42 @@ export function uncraftedCharactersOf(equip: Equipment): string[] {
   return bestSetCharactersOf(equip).filter((character) => !crafted.includes(character))
 }
 
+// 最強装備の構成表の手動チェックのキー。「（キャラ、装備）単位」で、
+// 同じキャラの別のセットに同じ装備が出てきても同じキーになるため、
+// 片方にチェックを入れると両方にチェックが入る。ほかのキャラの同じ装備は
+// キーが違うので連動しない。装備はカタログID（piece.key）で区別する。
+export function bestSetCheckKey(character: string, catalogId: string): string {
+  return `${character}:${catalogId}`
+}
+
+// 保存済みのチェックの移行：旧キー「セットID:装備カタログID」を
+// 新キー「キャラ:装備カタログID」へ書き換える。セットIDからキャラは
+// setCharacterById で解決する（最強装備データから探す）。
+// 解決できない旧エントリ（セットがもうないもの）は捨てる。
+// 新キー形式のものはそのまま残し、同じ新キーに旧・新の両方があったら
+// どちらかがチェック済みならチェック済みにする。
+// 2回目以降の呼び出しでは何も変わらない（冪等）。
+export function migrateBestSetChecks(checks: Record<string, boolean>, setCharacterById: (setId: string) => string | undefined): Record<string, boolean> {
+  const next: Record<string, boolean> = {}
+  for (const [key, value] of Object.entries(checks)) {
+    if (!value) continue
+    const colon = key.indexOf(':')
+    if (colon < 0) { next[key] = true; continue }
+    const head = key.slice(0, colon)
+    const catalogId = key.slice(colon + 1)
+    const character = setCharacterById(head)
+    if (character !== undefined) {
+      next[bestSetCheckKey(character, catalogId)] = true
+      continue
+    }
+    // セットIDのまま残っているのに解決できないものは旧エントリとして捨てる。
+    // セットIDはすべて 'best-set-' で始まる。キャラ名はそうならない。
+    if (head.startsWith('best-set-')) continue
+    next[key] = true
+  }
+  return next
+}
+
 export function canCraft(equip: Equipment, materials: Material[], neededCount = 1): boolean {
   if (craftedCountOf(equip) >= Math.max(neededCount, 1)) return false
   if (equip.requirements.length === 0) return false

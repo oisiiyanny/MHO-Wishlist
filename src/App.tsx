@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migrateBestSetChecks, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
 import type { Equipment, EquipmentSet, Material, PartyCollection, PartyMember, PartyState, Requirement } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
@@ -3435,7 +3435,9 @@ function App() {
   const [equipmentSets, setEquipmentSets] = useState<EquipmentSet[]>(() => readStorage<EquipmentSet[]>('mho-equipment-sets', []))
   const [huntCounts, setHuntCounts] = useState<Record<string, number>>(() => readStorage<Record<string, number>>('mho-hunt-counts', {}))
   const [pinnedEquipmentIds, setPinnedEquipmentIds] = useState<string[]>(() => readStorage<string[]>('mho-pinned-equipment', []))
-  const [bestSetChecks, setBestSetChecks] = useState<Record<string, boolean>>(() => readStorage<Record<string, boolean>>('mho-best-set-checks', {}))
+  // セットIDからそのセットのキャラを引く（最強装備チェックの移行用）。
+  const bestSetCharacterById = (setId: string): string | undefined => catalogBestSets.find((set) => set.id === setId)?.character
+  const [bestSetChecks, setBestSetChecks] = useState<Record<string, boolean>>(() => migrateBestSetChecks(readStorage<Record<string, boolean>>('mho-best-set-checks', {}), bestSetCharacterById))
   const [partyCollection, setPartyCollection] = useState<PartyCollection>(() => migratePartyCollection(readStorage('mho-party', null)))
   const activePartyIndex = partyCollection.activeIndex >= 0 && partyCollection.activeIndex < partyCollection.parties.length ? partyCollection.activeIndex : 0
   const party = partyCollection.parties[activePartyIndex]?.state ?? emptyPartyState()
@@ -3735,7 +3737,6 @@ function App() {
   const visibleMonsterCatalogCount = visibleNormalMonsters.length + visibleRadiantMonsters.length
   const renderMonsterCatalogRow = (item: CatalogMonster & { displayName: string }, isRadiant: boolean) => {
     const dropNames = monsterDropNames(item, isRadiant)
-    const keyArtUrl = isRadiant ? (item.radiantKeyArt ?? item.keyArt) : item.keyArt
     return (
     <article className="catalog-row" key={isRadiant ? `${item.id}-radiant` : item.id}>
       {item.image !== '' && (
@@ -3749,12 +3750,6 @@ function App() {
         {(() => { const craftable = monsterCraftableEquipment(item, dropNames); return craftable.length > 0 ? (<small>この素材で作れる装備（{craftable.length}件）: {craftable.map((name, index) => (<span key={name}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>))}</small>) : null })()}
         {item.note !== '' && <small>{item.note}</small>}
         {(() => { const summary = monsterMissingSummary(item, dropNames); const hunts = huntCounts[item.id] ?? 0; if (hunts === 0 && summary.missingKinds === 0) return null; return (<small>討伐回数: {hunts}回{summary.missingKinds > 0 ? ` ・ 不足素材 ${summary.missingKinds}種類（あと${summary.missingTotal}個）` : ' ・ 不足素材なし'}</small>) })()}
-        {keyArtUrl && (
-          <span className="monster-keyart">
-            <span className="monster-keyart-label">キーアート</span>
-            <MonsterCatalogImage key={keyArtUrl} className="monster-keyart-image" src={keyArtUrl} alt={`${item.displayName}のキーアート`} />
-          </span>
-        )}
       </div>
       {dropNames.length > 0 && (
         <button
@@ -4068,7 +4063,7 @@ function App() {
                   <td>{piece.part}</td>
                   <td><button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(piece.name)}>{piece.name}</button>{piece.added ? (piece.crafted >= piece.needed ? (<span className="piece-created">（作成済み ✓）</span>) : piece.needed > 1 ? (<span className="piece-created">（作成済み {piece.crafted}/{piece.needed}個）</span>) : '（追加済み）') : ''}</td>
                   <td>{piece.skill}</td>
-                  <td><button type="button" className={bestSetChecks[`${set.id}:${piece.key}`] ? 'best-set-check-button checked' : 'best-set-check-button'} aria-pressed={Boolean(bestSetChecks[`${set.id}:${piece.key}`])} aria-label={bestSetChecks[`${set.id}:${piece.key}`] ? `${piece.name}のチェックを外す` : `${piece.name}のチェックを付ける`} onClick={() => toggleBestSetCheck(set.id, piece.key)}>{bestSetChecks[`${set.id}:${piece.key}`] ? '✓' : '☐'}</button></td>
+                  <td><button type="button" className={bestSetChecks[bestSetCheckKey(set.character, piece.key)] ? 'best-set-check-button checked' : 'best-set-check-button'} aria-pressed={Boolean(bestSetChecks[bestSetCheckKey(set.character, piece.key)])} aria-label={bestSetChecks[bestSetCheckKey(set.character, piece.key)] ? `${piece.name}のチェックを外す` : `${piece.name}のチェックを付ける`} onClick={() => toggleBestSetCheck(set.character, piece.key)}>{bestSetChecks[bestSetCheckKey(set.character, piece.key)] ? '✓' : '☐'}</button></td>
                 </tr>
               ))}
             </tbody>
@@ -4187,10 +4182,12 @@ function App() {
     setPinnedEquipmentIds((ids) => ids.includes(id) ? ids.filter((pinnedId) => pinnedId !== id) : [...ids, id])
   }
 
-  // 最強装備の構成表の手動チェックの付け外し。キーは「セットID:装備カタログID」で、
-  // そのセット・その装備だけに効く。外すときは false を残さずキーを消す。
-  function toggleBestSetCheck(setId: string, catalogId: string) {
-    const key = `${setId}:${catalogId}`
+  // 最強装備の構成表の手動チェックの付け外し。キーは「キャラ:装備カタログID」で、
+  // 同じキャラの別のセットに同じ装備があっても同じキーになるため、片方に
+  // チェックを入れると両方にチェックが入る。ほかのキャラの同じ装備は
+  // キーが違うので連動しない。外すときは false を残さずキーを消す。
+  function toggleBestSetCheck(character: string, catalogId: string) {
+    const key = bestSetCheckKey(character, catalogId)
     setBestSetChecks((prev) => { const next = { ...prev }; if (next[key]) delete next[key]; else next[key] = true; return next })
   }
 
@@ -5292,7 +5289,7 @@ function App() {
       setEquipmentSets(data.sets)
       setHuntCounts(data.huntCounts)
       setPinnedEquipmentIds(data.pinnedEquipmentIds)
-      if (data.bestSetChecks && typeof data.bestSetChecks === 'object' && !Array.isArray(data.bestSetChecks)) setBestSetChecks(data.bestSetChecks)
+      if (data.bestSetChecks && typeof data.bestSetChecks === 'object' && !Array.isArray(data.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(data.bestSetChecks, bestSetCharacterById))
       if (data.party) setPartyCollection(migratePartyCollection(data.party))
       setSyncMessage('クラウドから読み込みました。')
     } catch {
@@ -5325,7 +5322,7 @@ function App() {
     if (restoreSnapshot.huntCounts && typeof restoreSnapshot.huntCounts === 'object' && !Array.isArray(restoreSnapshot.huntCounts)) setHuntCounts(restoreSnapshot.huntCounts)
     if (Array.isArray(restoreSnapshot.pinnedEquipmentIds)) setPinnedEquipmentIds(restoreSnapshot.pinnedEquipmentIds)
     if (restoreSnapshot.party) setPartyCollection(migratePartyCollection(restoreSnapshot.party))
-    if (restoreSnapshot.bestSetChecks && typeof restoreSnapshot.bestSetChecks === 'object' && !Array.isArray(restoreSnapshot.bestSetChecks)) setBestSetChecks(restoreSnapshot.bestSetChecks)
+    if (restoreSnapshot.bestSetChecks && typeof restoreSnapshot.bestSetChecks === 'object' && !Array.isArray(restoreSnapshot.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(restoreSnapshot.bestSetChecks, bestSetCharacterById))
     setShowAutoBackupDialog(false)
     setBackupMessage('自動保存されたバックアップから復元しました。')
   }
@@ -5376,7 +5373,7 @@ function App() {
       if (Array.isArray(backup.sets)) setEquipmentSets(backup.sets)
       if (backup.huntCounts && typeof backup.huntCounts === 'object' && !Array.isArray(backup.huntCounts)) setHuntCounts(backup.huntCounts)
       if (Array.isArray(backup.pinnedEquipmentIds)) setPinnedEquipmentIds(backup.pinnedEquipmentIds)
-      if (backup.bestSetChecks && typeof backup.bestSetChecks === 'object' && !Array.isArray(backup.bestSetChecks)) setBestSetChecks(backup.bestSetChecks)
+      if (backup.bestSetChecks && typeof backup.bestSetChecks === 'object' && !Array.isArray(backup.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(backup.bestSetChecks, bestSetCharacterById))
       if (backup.party) setPartyCollection(migratePartyCollection(backup.party))
       setBackupMessage('バックアップを復元しました。')
     } catch {
