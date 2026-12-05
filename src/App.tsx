@@ -63,7 +63,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'マカライト鉱石', required: 3 }, { name: '大地の結晶', required: 3 }] },
   ] },
   // --- アンジャナフ装備（出典: gamewith.ai の各防具ページ。生産時の素材のみ） ---
-  { id: 'catalog-anja-helm', name: 'アンジャヘルムⅠ', type: '防具・頭', skill: '—', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの逆鱗Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-anja-helm', name: 'ジャナフヘルムⅠ', type: '防具・頭', skill: '—', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの逆鱗Ⅰ', required: 1 }], upgrades: [
     { label: 'R4（強化）', defense: '49', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの逆鱗Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 2 }, { name: 'アンジャナフの牙Ⅰ', required: 2 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 2 }, { name: 'アンジャナフの逆鱗Ⅰ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅱ', required: 2 }, { name: 'アンジャナフの牙Ⅱ', required: 2 }, { name: 'アンジャナフの鼻骨Ⅱ', required: 2 }, { name: 'アンジャナフの逆鱗Ⅱ', required: 2 }] },
@@ -71,7 +71,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの牙Ⅲ', required: 3 }, { name: 'アンジャナフの鼻骨Ⅲ', required: 3 }, { name: 'アンジャナフの逆鱗Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの牙Ⅲ', required: 3 }, { name: 'アンジャナフの鼻骨Ⅲ', required: 3 }, { name: 'アンジャナフの逆鱗Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-anja-mail', name: 'アンジャメイルⅠ', type: '防具・胴', skill: '火耐性 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-anja-mail', name: 'ジャナフメイルⅠ', type: '防具・胴', skill: '火耐性 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }], upgrades: [
     { label: 'R4（強化）', defense: '49', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 2 }, { name: 'アンジャナフの牙Ⅰ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの毛皮Ⅱ', required: 2 }, { name: 'アンジャナフの牙Ⅱ', required: 2 }] },
@@ -79,7 +79,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの毛皮Ⅲ', required: 3 }, { name: 'アンジャナフの牙Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'アンジャナフの毛皮Ⅲ', required: 3 }, { name: 'アンジャナフの牙Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-anja-arm', name: 'アンジャアームⅠ', type: '防具・腕', skill: '—', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-anja-arm', name: 'ジャナフアームⅠ', type: '防具・腕', skill: '—', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }], upgrades: [
     { label: 'R4（強化）', defense: '49', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 2 }, { name: 'アンジャナフの毛皮Ⅰ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅱ', required: 2 }, { name: 'アンジャナフの毛皮Ⅱ', required: 2 }] },
@@ -87,7 +87,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの毛皮Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの毛皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-anja-coil', name: 'アンジャコイルⅠ', type: '防具・腰', skill: '火属性攻撃強化 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの尻尾Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-anja-coil', name: 'ジャナフコイルⅠ', type: '防具・腰', skill: '火属性攻撃強化 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの尻尾Ⅰ', required: 1 }], upgrades: [
     { label: 'R4（強化）', defense: '49', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの牙Ⅰ', required: 1 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 1 }, { name: 'アンジャナフの尻尾Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 2 }, { name: 'アンジャナフの牙Ⅰ', required: 2 }, { name: 'アンジャナフの鼻骨Ⅰ', required: 2 }, { name: 'アンジャナフの尻尾Ⅰ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅱ', required: 2 }, { name: 'アンジャナフの牙Ⅱ', required: 2 }, { name: 'アンジャナフの鼻骨Ⅱ', required: 2 }, { name: 'アンジャナフの尻尾Ⅱ', required: 2 }] },
@@ -95,7 +95,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの牙Ⅲ', required: 3 }, { name: 'アンジャナフの鼻骨Ⅲ', required: 3 }, { name: 'アンジャナフの尻尾Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの牙Ⅲ', required: 3 }, { name: 'アンジャナフの鼻骨Ⅲ', required: 3 }, { name: 'アンジャナフの尻尾Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-anja-greaves', name: 'アンジャグリーヴⅠ', type: '防具・脚', skill: '火属性攻撃強化 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-anja-greaves', name: 'ジャナフグリーヴⅠ', type: '防具・脚', skill: '火属性攻撃強化 Lv1', source: 'アンジャナフ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }], upgrades: [
     { label: 'R4（強化）', defense: '49', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 1 }, { name: 'アンジャナフの毛皮Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅰ', required: 2 }, { name: 'アンジャナフの毛皮Ⅰ', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'アンジャナフの鱗Ⅱ', required: 2 }, { name: 'アンジャナフの毛皮Ⅱ', required: 2 }] },
@@ -104,7 +104,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'アンジャナフの鱗Ⅲ', required: 3 }, { name: 'アンジャナフの毛皮Ⅲ', required: 3 }] },
   ] },
   // --- クルルヤック装備 ---
-  { id: 'catalog-kulu-head', name: 'クルルヘッドピースⅠ', type: '防具・頭', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの嘴Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-kulu-head', name: 'クルルヘルムⅠ', type: '防具・頭', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの嘴Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの嘴Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの嘴Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの嘴Ⅰ', required: 1 }] },
@@ -151,7 +151,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の皮Ⅳ', required: 3 }] },
   ] },
   // --- ボルボロス装備 ---
-  { id: 'catalog-barroth-helm', name: 'バロスヘルムⅠ', type: '防具・頭', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-barroth-helm', name: 'ボロスヘルムⅠ', type: '防具・頭', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
@@ -159,7 +159,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの甲殻Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }, { name: 'ボルボロスの爪Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }, { name: 'ボルボロスの爪Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-barroth-mail', name: 'バロスメイルⅠ', type: '防具・胴', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-barroth-mail', name: 'ボロスメイルⅠ', type: '防具・胴', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }] },
@@ -167,7 +167,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの背甲Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-barroth-greaves', name: 'バロスグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-barroth-greaves', name: 'ボロスグリーヴⅠ', type: '防具・脚', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }] },
@@ -194,7 +194,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ジュラトドスの鱗Ⅳ', required: 3 }, { name: 'ジュラトドスのヒレⅣ', required: 3 }] },
   ] },
   // --- チェーン装備 ---
-  { id: 'catalog-chainmail-gloves', name: 'チェーンメイルグローブⅠ', type: '防具・腕', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-chainmail-gloves', name: 'チェーングラブⅠ', type: '防具・腕', skill: '—', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
@@ -212,7 +212,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
   ] },
-  { id: 'catalog-chainmail-trousers', name: 'チェーントラウザーⅠ', type: '防具・脚', skill: '威嚇 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
+  { id: 'catalog-chainmail-trousers', name: 'チェーンパンツⅠ', type: '防具・脚', skill: '威嚇 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }] },
@@ -260,7 +260,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }] },
   ] },
-  { id: 'catalog-highmetal-bracer', name: 'ハイメタルブレイサーⅠ', type: '防具・腕', skill: '氷耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
+  { id: 'catalog-highmetal-bracer', name: 'ハイメタアームⅠ', type: '防具・腕', skill: '氷耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '鉄鉱石', required: 1 }], upgrades: [
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '鉄鉱石', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '鉄鉱石', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '鉄鉱石', required: 3 }] },
@@ -290,7 +290,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'マカライト鉱石', required: 3 }, { name: '大地の結晶', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'マカライト鉱石', required: 3 }, { name: '大地の結晶', required: 3 }] },
   ] },
-  { id: 'catalog-alloy-vambrace', name: 'アロイヴァンブレイスⅠ', type: '防具・腕', skill: '風圧耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大地の結晶', required: 1 }], upgrades: [
+  { id: 'catalog-alloy-vambrace', name: 'アロイアームⅠ', type: '防具・腕', skill: '風圧耐性 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大地の結晶', required: 1 }], upgrades: [
     { label: 'R4（強化）', defense: '49', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大地の結晶', required: 1 }] },
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }] },
@@ -320,7 +320,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '竜骨【小】', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '竜骨【小】', required: 3 }] },
   ] },
-  { id: 'catalog-bone-vambrace', name: 'ボーンヴァンブレイスⅠ', type: '防具・腕', skill: '破壊王 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
+  { id: 'catalog-bone-vambrace', name: 'ボーンアームⅠ', type: '防具・腕', skill: '破壊王 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '竜骨【小】', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '竜骨【小】', required: 2 }] },
@@ -415,7 +415,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オオスズメバチの羽', required: 3 }, { name: '鉄鉱石', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'オオスズメバチの羽', required: 3 }, { name: '鉄鉱石', required: 3 }] },
   ] },
-  { id: 'catalog-hornetaur-vambrace', name: 'ホーネットールヴァンブレイスⅠ', type: '防具・腕', skill: '会心撃【属性】 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }], upgrades: [
+  { id: 'catalog-hornetaur-vambrace', name: 'ホーネットールアームⅠ', type: '防具・腕', skill: '会心撃【属性】 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 1 }, { name: 'オオスズメバチの羽', required: 1 }], upgrades: [
     { label: 'R5（強化）', defense: '68', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 2 }, { name: 'オオスズメバチの羽', required: 2 }] },
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'オオスズメバチの甲殻', required: 2 }, { name: 'オオスズメバチの羽', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'オオスズメバチの甲殻', required: 3 }, { name: 'オオスズメバチの羽', required: 3 }] },
@@ -510,7 +510,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '大羽虫の羽', required: 3 }, { name: '鉄鉱石', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '大羽虫の羽', required: 3 }, { name: '鉄鉱石', required: 3 }] },
   ] },
-  { id: 'catalog-vespoid-vambrace', name: 'ヴェスパイドヴァンブレイスⅠ', type: '防具・腕', skill: '麻痺耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '大羽虫の羽', required: 1 }], upgrades: [
+  { id: 'catalog-vespoid-vambrace', name: 'ヴェスパイドアームⅠ', type: '防具・腕', skill: '麻痺耐性 Lv1', source: '小型モンスター', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '大羽虫の羽', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '大羽虫の羽', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '大羽虫の甲殻', required: 1 }, { name: '大羽虫の羽', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大羽虫の甲殻', required: 2 }, { name: '大羽虫の羽', required: 2 }] },
@@ -535,23 +535,23 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '大羽虫の甲殻', required: 3 }, { name: '鉄鉱石', required: 3 }, { name: 'モンスターの体液', required: 3 }] },
   ] },
   // --- トビカガチ装備（スキルは未確認のためすべて '—'） ---
-  { id: 'catalog-kadachi-helm', name: 'カダチヘルムⅡ', type: '防具・頭', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの電極Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-kadachi-helm', name: 'カガチヘルムⅡ', type: '防具・頭', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの電極Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの電極Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'トビカガチの鱗Ⅲ', required: 3 }, { name: 'トビカガチの膜Ⅲ', required: 3 }, { name: 'トビカガチの電極Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-kadachi-mail', name: 'カダチメイルⅡ', type: '防具・胴', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-kadachi-mail', name: 'カガチメイルⅡ', type: '防具・胴', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'トビカガチの毛皮Ⅲ', required: 3 }, { name: 'トビカガチの膜Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-kadachi-vambrace', name: 'カダチヴァンブレイスⅡ', type: '防具・腕', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの爪Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-kadachi-vambrace', name: 'カガチアームⅡ', type: '防具・腕', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの爪Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの膜Ⅱ', required: 2 }, { name: 'トビカガチの爪Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'トビカガチの鱗Ⅲ', required: 3 }, { name: 'トビカガチの膜Ⅲ', required: 3 }, { name: 'トビカガチの爪Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-kadachi-coil', name: 'カダチコイルⅡ', type: '防具・腰', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-kadachi-coil', name: 'カガチコイルⅡ', type: '防具・腰', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'トビカガチの鱗Ⅲ', required: 3 }, { name: 'トビカガチの毛皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-kadachi-greaves', name: 'カダチグリーヴⅡ', type: '防具・脚', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-kadachi-greaves', name: 'カガチグリーヴⅡ', type: '防具・脚', skill: '—', source: 'トビカガチ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'トビカガチの鱗Ⅱ', required: 2 }, { name: 'トビカガチの毛皮Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'トビカガチの鱗Ⅲ', required: 3 }, { name: 'トビカガチの毛皮Ⅲ', required: 3 }] },
   ] },
@@ -640,19 +640,19 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '雌火竜の甲殻Ⅲ', required: 3 }] },
   ] },
   // --- レイギエナ装備 ---
-  { id: 'catalog-legiana-helm', name: 'レイギエナヘルムⅢ', type: '防具・頭', skill: '氷耐性 Lv2 / 加護 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-legiana-helm', name: 'ギエナヘルムⅢ', type: '防具・頭', skill: '氷耐性 Lv2 / 加護 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-legiana-mail', name: 'レイギエナメイルⅢ', type: '防具・胴', skill: '弱点攻撃 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-legiana-mail', name: 'ギエナメイルⅢ', type: '防具・胴', skill: '弱点攻撃 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの皮Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }] },
   ] },
   { id: 'catalog-legiana-vambrace', name: 'レイギエナヴァンブレイスⅢ', type: '防具・腕', skill: '弱点攻撃 Lv1 / 加護 Lv1 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }, { name: 'レイギエナの翼膜Ⅲ', required: 3 }, { name: 'レイギエナの逆鱗Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-legiana-coil', name: 'レイギエナコイルⅢ', type: '防具・腰', skill: '加護 Lv2 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-legiana-coil', name: 'ギエナコイルⅢ', type: '防具・腰', skill: '加護 Lv2 / 氷属性攻撃強化 Lv1', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの皮Ⅲ', required: 3 }] },
   ] },
-  { id: 'catalog-legiana-greaves', name: 'レイギエナグリーヴⅢ', type: '防具・脚', skill: '—', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの尾膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
+  { id: 'catalog-legiana-greaves', name: 'ギエナグリーヴⅢ', type: '防具・脚', skill: '—', source: 'レイギエナ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'レイギエナの尾膜Ⅲ', required: 3 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }], upgrades: [
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'レイギエナの鱗Ⅲ', required: 3 }, { name: 'レイギエナの爪Ⅲ', required: 3 }, { name: 'レイギエナの尾膜Ⅲ', required: 3 }] },
   ] },
   // --- オドガロン装備（出典: game8.co のオドガロン防具ページ） ---
@@ -745,11 +745,11 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '雌火竜の甲殻Ⅵ', required: 4 }] },
   ] },
   // --- ルガ・エアルダ装備（素材名は gamewith.jp の正式名。防具名はアプリの表記） ---
-  { id: 'catalog-ruger-helm', name: 'ルガ・エアルダヘルムⅣ', type: '防具・頭', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の冠角', required: 3 }, { name: '光稜龍の冠棘', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
-  { id: 'catalog-ruger-mail', name: 'ルガ・エアルダメイルⅣ', type: '防具・胴', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '光稜龍の剛晶玉', required: 3 }, { name: '狩魂玉Ⅳ', required: 2 }, { name: '天光のたてがみ', required: 3 }, { name: '光稜龍の輝翼爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
-  { id: 'catalog-ruger-arm', name: 'ルガ・エアルダアームⅣ', type: '防具・腕', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の輝剛爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
-  { id: 'catalog-ruger-coil', name: 'ルガ・エアルダコイルⅣ', type: '防具・腰', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の輝翼爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
-  { id: 'catalog-ruger-greaves', name: 'ルガ・エアルダグリーヴⅣ', type: '防具・脚', skill: '変形強化 Lv2 / 逆境 Lv1 / 徹底追撃 Lv1', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の鋭尾棘', required: 3 }, { name: '光稜龍の輝剛爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }], upgrades: [
+  { id: 'catalog-ruger-helm', name: 'エアルダの誓約Ⅳ', type: '防具・頭', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の冠角', required: 3 }, { name: '光稜龍の冠棘', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
+  { id: 'catalog-ruger-mail', name: 'エアルダの守護Ⅳ', type: '防具・胴', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '光稜龍の剛晶玉', required: 3 }, { name: '狩魂玉Ⅳ', required: 2 }, { name: '天光のたてがみ', required: 3 }, { name: '光稜龍の輝翼爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
+  { id: 'catalog-ruger-arm', name: 'エアルダの裁きⅣ', type: '防具・腕', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の輝剛爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
+  { id: 'catalog-ruger-coil', name: 'エアルダの誠実Ⅳ', type: '防具・腰', skill: '—', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の輝翼爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }, { name: '天光蘊融石', required: 3 }], upgrades: [] },
+  { id: 'catalog-ruger-greaves', name: 'エアルダの信念Ⅳ', type: '防具・脚', skill: '変形強化 Lv2 / 逆境 Lv1 / 徹底追撃 Lv1', source: 'ルガ・エアルダ（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の鋭尾棘', required: 3 }, { name: '光稜龍の輝剛爪', required: 3 }, { name: '光稜龍の重光殻', required: 3 }, { name: '光稜龍の稜石鱗', required: 3 }], upgrades: [
     { label: 'R10（強化）', defense: '140', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '光稜龍の鋭尾棘', required: 2 }, { name: '光稜龍の輝剛爪', required: 2 }, { name: '光稜龍の重光殻', required: 2 }, { name: '光稜龍の稜石鱗', required: 2 }] },
     { label: 'R11（強化）', defense: '154', materials: [{ name: '狩魂玉Ⅳ', required: 4 }, { name: '光稜龍の鋭尾棘', required: 2 }, { name: '光稜龍の輝剛爪', required: 2 }, { name: '光稜龍の重光殻', required: 2 }, { name: '光稜龍の稜石鱗', required: 2 }] },
     { label: 'R12（強化）', defense: '168', materials: [{ name: '狩魂玉Ⅳ', required: 4 }, { name: '光稜龍の鋭尾棘', required: 2 }, { name: '光稜龍の輝剛爪', required: 2 }, { name: '光稜龍の重光殻', required: 2 }, { name: '光稜龍の稜石鱗', required: 2 }] },
@@ -757,7 +757,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R14（強化）', defense: '196', materials: [{ name: '狩魂玉Ⅳ', required: 4 }, { name: '光稜龍の鋭尾棘', required: 2 }, { name: '光稜龍の輝剛爪', required: 2 }, { name: '光稜龍の重光殻', required: 2 }, { name: '光稜龍の稜石鱗', required: 2 }] },
   ] },
   // --- チェーン装備の不足部位 ---
-  { id: 'catalog-chainmail-headgear', name: 'チェーンヘッドギアⅠ', type: '防具・頭', skill: '氷属性攻撃強化 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-chainmail-headgear', name: 'チェーンヘッドⅠ', type: '防具・頭', skill: '氷属性攻撃強化 Lv1', source: '採取', materials: [{ name: '狩魂玉Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }] },
@@ -781,7 +781,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '大地の結晶', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '大地の結晶', required: 3 }] },
   ] },
-  { id: 'catalog-ingot-vambrace', name: 'インゴットヴァンブレイスⅡ', type: '防具・腕', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }], upgrades: [
+  { id: 'catalog-ingot-vambrace', name: 'インゴットアームⅡ', type: '防具・腕', skill: '—', source: '鉱骸群生地・物資管理所', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '大地の結晶', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '大地の結晶', required: 3 }] },
     { label: 'R9（強化）', defense: '122', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '大地の結晶', required: 3 }] },
@@ -872,7 +872,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ジュラトドスの鱗Ⅲ', required: 3 }, { name: 'ジュラトドスの甲殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ジュラトドスの鱗Ⅳ', required: 3 }, { name: 'ジュラトドスの甲殻Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-jyura-vambrace', name: 'ジュラヴァンブレイスⅠ', type: '防具・腕', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-jyura-vambrace', name: 'ジュラアームⅠ', type: '防具・腕', skill: '—', source: 'ジュラトドス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ジュラトドスの甲殻Ⅱ', required: 2 }] },
@@ -889,7 +889,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ジュラトドスの甲殻Ⅳ', required: 3 }] },
   ] },
   // --- ボルボロス装備の不足部位 ---
-  { id: 'catalog-barroth-vambrace', name: 'バロスヴァンブレイスⅠ', type: '防具・腕', skill: '気絶耐性 Lv1', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-barroth-vambrace', name: 'ボロスアームⅠ', type: '防具・腕', skill: '気絶耐性 Lv1', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの頭殻Ⅰ', required: 1 }, { name: 'ボルボロスの爪Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの頭殻Ⅱ', required: 2 }, { name: 'ボルボロスの爪Ⅱ', required: 2 }] },
@@ -897,7 +897,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ボルボロスの甲殻Ⅲ', required: 3 }, { name: 'ボルボロスの頭殻Ⅲ', required: 3 }, { name: 'ボルボロスの爪Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの頭殻Ⅳ', required: 3 }, { name: 'ボルボロスの爪Ⅳ', required: 3 }] },
   ] },
-  { id: 'catalog-barroth-coil', name: 'バロスコイルⅠ', type: '防具・腰', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-barroth-coil', name: 'ボロスコイルⅠ', type: '防具・腰', skill: '—', source: 'ボルボロス（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'ボルボロスの甲殻Ⅰ', required: 1 }, { name: 'ボルボロスの背甲Ⅰ', required: 1 }, { name: 'ボルボロスの尻尾Ⅰ', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: 'ボルボロスの甲殻Ⅱ', required: 2 }, { name: 'ボルボロスの背甲Ⅱ', required: 2 }, { name: 'ボルボロスの尻尾Ⅱ', required: 2 }] },
@@ -906,7 +906,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ボルボロスの甲殻Ⅳ', required: 3 }, { name: 'ボルボロスの背甲Ⅳ', required: 3 }, { name: 'ボルボロスの尻尾Ⅳ', required: 3 }] },
   ] },
   // --- クルルヤック装備の不足部位 ---
-  { id: 'catalog-kulu-vambrace', name: 'クルルヴァンブレイスⅠ', type: '防具・腕', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの羽Ⅰ', required: 1 }], upgrades: [
+  { id: 'catalog-kulu-vambrace', name: 'クルルアームⅠ', type: '防具・腕', skill: '—', source: 'クルルヤック（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの羽Ⅰ', required: 1 }], upgrades: [
     { label: 'R2（強化）', defense: '27', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの羽Ⅰ', required: 1 }] },
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの羽Ⅰ', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: 'クルルヤックの鱗Ⅰ', required: 1 }, { name: 'クルルヤックの羽Ⅰ', required: 1 }] },
@@ -1081,7 +1081,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '178', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の鱗Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }, { name: '融光種飛雷竜の爪Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の鱗Ⅵ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅵ', required: 4 }, { name: '融光種飛雷竜の爪Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-anja-helm', name: '融光種アンジャヘルムⅡ', type: '防具・頭', skill: '抜刀一閃 Lv1 / 早食い術 Lv1 / 逆境 Lv1（R8〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 2 }, { name: '融光種蛮顎竜の逆鱗Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-anja-helm', name: '融光種ジャナフヘルムⅡ', type: '防具・頭', skill: '抜刀一閃 Lv1 / 早食い術 Lv1 / 逆境 Lv1（R8〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 2 }, { name: '融光種蛮顎竜の逆鱗Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 2 }, { name: '融光種蛮顎竜の逆鱗Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 3 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 3 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 3 }, { name: '融光種蛮顎竜の逆鱗Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅲ', required: 3 }, { name: '融光種蛮顎竜の牙Ⅲ', required: 3 }, { name: '融光種蛮顎竜の鼻骨Ⅲ', required: 3 }, { name: '融光種蛮顎竜の逆鱗Ⅲ', required: 3 }] },
@@ -1092,7 +1092,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鱗Ⅴ', required: 4 }, { name: '融光種蛮顎竜の牙Ⅴ', required: 4 }, { name: '融光種蛮顎竜の鼻骨Ⅴ', required: 4 }, { name: '融光種蛮顎竜の逆鱗Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鱗Ⅵ', required: 4 }, { name: '融光種蛮顎竜の牙Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鼻骨Ⅵ', required: 4 }, { name: '融光種蛮顎竜の逆鱗Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-anja-mail', name: '融光種アンジャメイルⅡ', type: '防具・胴', skill: '火耐性強化 Lv1 / 体力ループ Lv1（R8〜Lv2）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-anja-mail', name: '融光種ジャナフメイルⅡ', type: '防具・胴', skill: '火耐性強化 Lv1 / 体力ループ Lv1（R8〜Lv2）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 3 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅲ', required: 3 }, { name: '融光種蛮顎竜の牙Ⅲ', required: 3 }] },
@@ -1103,7 +1103,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の毛皮Ⅴ', required: 4 }, { name: '融光種蛮顎竜の牙Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の毛皮Ⅵ', required: 4 }, { name: '融光種蛮顎竜の牙Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-anja-arms', name: '融光種アンジャアームⅡ', type: '防具・腕', skill: '破砕 Lv1（R8〜Lv2） / 火耐性強化 Lv1 / 破壊王 Lv1（R10〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-anja-arms', name: '融光種ジャナフアームⅡ', type: '防具・腕', skill: '破砕 Lv1（R8〜Lv2） / 火耐性強化 Lv1 / 破壊王 Lv1（R10〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 3 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅲ', required: 3 }, { name: '融光種蛮顎竜の毛皮Ⅲ', required: 3 }] },
@@ -1114,7 +1114,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鱗Ⅴ', required: 4 }, { name: '融光種蛮顎竜の毛皮Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鱗Ⅵ', required: 4 }, { name: '融光種蛮顎竜の毛皮Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-anja-coil', name: '融光種アンジャコイルⅡ', type: '防具・腰', skill: '溜め強化 Lv1 / 破壊王 Lv1 / 早食い術 Lv1（R8〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 2 }, { name: '融光種蛮顎竜の尻尾Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-anja-coil', name: '融光種ジャナフコイルⅡ', type: '防具・腰', skill: '溜め強化 Lv1 / 破壊王 Lv1 / 早食い術 Lv1（R8〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 2 }, { name: '融光種蛮顎竜の尻尾Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 2 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 2 }, { name: '融光種蛮顎竜の尻尾Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 3 }, { name: '融光種蛮顎竜の牙Ⅱ', required: 3 }, { name: '融光種蛮顎竜の鼻骨Ⅱ', required: 3 }, { name: '融光種蛮顎竜の尻尾Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅲ', required: 3 }, { name: '融光種蛮顎竜の牙Ⅲ', required: 3 }, { name: '融光種蛮顎竜の鼻骨Ⅲ', required: 3 }, { name: '融光種蛮顎竜の尻尾Ⅲ', required: 3 }] },
@@ -1125,7 +1125,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '177', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鱗Ⅴ', required: 4 }, { name: '融光種蛮顎竜の牙Ⅴ', required: 4 }, { name: '融光種蛮顎竜の鼻骨Ⅴ', required: 4 }, { name: '融光種蛮顎竜の尻尾Ⅴ', required: 4 }] },
     { label: 'R14（強化）', defense: '190', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鱗Ⅵ', required: 4 }, { name: '融光種蛮顎竜の牙Ⅵ', required: 4 }, { name: '融光種蛮顎竜の鼻骨Ⅵ', required: 4 }, { name: '融光種蛮顎竜の尻尾Ⅵ', required: 4 }] },
   ] },
-  { id: 'catalog-rad-anja-greaves', name: '融光種アンジャグリーヴⅡ', type: '防具・脚', skill: '溜め強化 Lv1（R8〜Lv2） / 火耐性強化 Lv1 / 狩人の第六感 Lv1（R10〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-rad-anja-greaves', name: '融光種ジャナフグリーヴⅡ', type: '防具・脚', skill: '溜め強化 Lv1（R8〜Lv2） / 火耐性強化 Lv1 / 狩人の第六感 Lv1（R10〜）', source: '融光種アンジャナフ（調査の旅で解放）', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }], upgrades: [
     { label: 'R6（強化）', defense: '75', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 2 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 2 }] },
     { label: 'R7（強化）', defense: '95', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅱ', required: 3 }, { name: '融光種蛮顎竜の毛皮Ⅱ', required: 3 }] },
     { label: 'R8（強化）', defense: '109', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '融光種蛮顎竜の鱗Ⅲ', required: 3 }, { name: '融光種蛮顎竜の毛皮Ⅲ', required: 3 }] },
@@ -2530,7 +2530,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '884', element: '雷 442', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅴ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1019', element: '雷 510', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種飛雷竜の毛皮Ⅵ', required: 4 }, { name: '融光種飛雷竜の皮膜Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-hiryu-katana', name: '飛竜刀【紅葉】Ⅱ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備では融光種飛竜刀【朱】を使う。', attack: 201, element: '火 100', crit: '3.6%', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
+  { id: 'catalog-wpn-hiryu-katana', name: '飛竜刀【紅葉】Ⅱ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備では融光種飛竜刀を使う。', attack: 201, element: '火 100', crit: '3.6%', rarity: 6, materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '火竜の鱗Ⅱ', required: 2 }, { name: '火竜の甲殻Ⅱ', required: 2 }], upgrades: [
     { label: 'R7・Ⅱ（強化）', attack: '261', element: '火 131', crit: '3.9%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の鱗Ⅱ', required: 3 }, { name: '火竜の甲殻Ⅱ', required: 3 }] },
     { label: 'R8・Ⅲ（強化）', attack: '331', element: '火 165', crit: '4.2%', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
     { label: 'R9・Ⅲ（強化）', attack: '410', element: '火 205', crit: '4.5%', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '火竜の鱗Ⅲ', required: 3 }, { name: '火竜の甲殻Ⅲ', required: 3 }] },
@@ -2652,7 +2652,7 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '884', element: '龍 442', crit: '0%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種骨鎚竜の甲殻Ⅴ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1019', element: '龍 510', crit: '0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種骨鎚竜の甲殻Ⅵ', required: 4 }, { name: '融光種骨鎚竜の黒油殻Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-radiant-wyvern-blade-blood', name: '融光種飛竜刀【朱】Ⅴ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備に使う。', attack: 629, element: '火 315', crit: '2.5%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
+  { id: 'catalog-wpn-radiant-wyvern-blade-blood', name: '融光種飛竜刀Ⅴ', weaponType: '太刀', feature: '火属性の太刀。ミドリ・リュウノスケの最強装備に使う。', attack: 629, element: '火 315', crit: '2.5%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }], upgrades: [
     { label: 'R12・Ⅴ（強化）', attack: '742', element: '火 371', crit: '2.7%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R13・Ⅴ（強化）', attack: '865', element: '火 432', crit: '2.9%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅴ', required: 4 }, { name: '融光種火竜の甲殻Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '997', element: '火 498', crit: '3%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種火竜の鱗Ⅵ', required: 4 }, { name: '融光種火竜の甲殻Ⅵ', required: 4 }] },
@@ -2891,12 +2891,12 @@ const catalogWeapons: CatalogWeapon[] = [
     { label: 'R13・Ⅴ（強化）', attack: '935', element: '水 468', crit: '-8.4%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1078', element: '水 539', crit: '-8.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の甲殻Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-rad-bros-bow', name: '融光種ブロスボウⅤ', weaponType: '弓', feature: '無属性の弓。融光種ディアブロスの武器。R11は無属性で、R12から水属性がつく。', attack: 681, element: '—', crit: '-9.2%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }], upgrades: [
+  { id: 'catalog-wpn-rad-bros-bow', name: '融光種ブロスホーンボウⅤ', weaponType: '弓', feature: '無属性の弓。融光種ディアブロスの武器。R11は無属性で、R12から水属性がつく。', attack: 681, element: '—', crit: '-9.2%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }], upgrades: [
     { label: 'R12・Ⅴ（強化）', attack: '803', element: '水 401', crit: '-8.8%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }] },
     { label: 'R13・Ⅴ（強化）', attack: '935', element: '水 468', crit: '-8.4%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1078', element: '水 539', crit: '-8.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の甲殻Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }] },
   ], upgradeNote: '' },
-  { id: 'catalog-wpn-rad-diablos-shooter', name: '融光種ディアシューターⅤ', weaponType: 'ヘビィボウガン', feature: '水属性のヘビィボウガン。融光種ディアブロスの武器。', attack: 681, element: '水 340', crit: '-9.2%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }], upgrades: [
+  { id: 'catalog-wpn-rad-diablos-shooter', name: '融光種デュエルスタッブⅤ', weaponType: 'ヘビィボウガン', feature: '水属性のヘビィボウガン。融光種ディアブロスの武器。', attack: 681, element: '水 340', crit: '-9.2%', rarity: 11, materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }], upgrades: [
     { label: 'R12・Ⅴ（強化）', attack: '803', element: '水 401', crit: '-8.8%', materials: [{ name: '輝光の結晶', required: 12 }, { name: '狩魂玉Ⅴ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }] },
     { label: 'R13・Ⅴ（強化）', attack: '935', element: '水 468', crit: '-8.4%', materials: [{ name: '輝光の結晶', required: 15 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の甲殻Ⅴ', required: 4 }, { name: '融光種角竜の牙Ⅴ', required: 4 }] },
     { label: 'R14・Ⅵ（強化）', attack: '1078', element: '水 539', crit: '-8.0%', materials: [{ name: '輝光の結晶', required: 20 }, { name: '狩魂玉Ⅵ', required: 4 }, { name: '融光種角竜の甲殻Ⅵ', required: 4 }, { name: '融光種角竜の牙Ⅵ', required: 4 }] },
