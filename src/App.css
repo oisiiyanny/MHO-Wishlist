@@ -834,3 +834,17 @@
 .party-manager-button:disabled { opacity: 0.4; cursor: default; }
 .party-copy-button { color: #c9b998; background: transparent; border: 1px solid #4a4030; border-radius: 4px; padding: 7px 9px; cursor: pointer; font-size: 11px; margin-top: 8px; }
 .party-copy-button:hover { color: #F2C063; border-color: #87652f; }
+
+.event-deadline-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.event-deadline-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #12150f; border: 1px solid #3d4a3a; border-radius: 6px; padding: 10px 12px; }
+.event-deadline-list li strong { display: block; color: #e9e1d2; font-size: 14px; }
+.event-deadline-list li small { display: block; color: #8e8474; font-size: 11px; margin-top: 2px; }
+.event-days-left { color: #F6CE6B; font-weight: 700; white-space: nowrap; }
+.event-today { color: #F6CE6B; font-weight: 700; white-space: nowrap; }
+.event-ended { color: #8e8474; white-space: nowrap; }
+.equipment-memo { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.equipment-memo .memo-text { color: #d8cdb4; }
+.memo-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1 1 100%; }
+.memo-form input { flex: 1 1 180px; background: #171a16; color: #e9e1d2; border: 1px solid #3d4a3a; border-radius: 4px; padding: 6px 8px; font-size: 12px; }
+.memo-form button { color: #d8cdb4; background: #2a261d; border: 1px solid #3d4a3a; border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+.memo-form button:hover { border-color: #9b7132; }

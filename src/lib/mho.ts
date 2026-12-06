@@ -450,3 +450,29 @@ export function renamePartyInCollection(collection: PartyCollection, index: numb
   if (base.parties.some((entry, i) => i !== index && entry.name.trim() === trimmed)) return base
   return { ...base, parties: base.parties.map((entry, i) => i === index ? { ...entry, name: trimmed } : entry) }
 }
+
+// 2つの日付のカレンダー上の日数の差。同じ日なら0、明日なら1、昨日なら-1。
+// 時刻は無視して日付だけで比べる（イベントの「あとN日」用）。
+// 日付の変わり目（サマータイムのある地域の23時間・25時間の日）でも
+// Math.round で1日単位に丸めるため、端数でずれない。
+export function daysUntil(target: Date, now: Date): number {
+  const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
+  return Math.round((startOfDay(target) - startOfDay(now)) / 86400000)
+}
+
+export type EquipmentMemos = Record<string, string>
+
+// 装備のメモを正しい形に直す。装備IDをキー、メモ文を値とする。
+// 文字列以外の値や、空白だけのメモは捨てる。壊れた値は空にする。
+// 2回目以降の呼び出しでは何も変わらない（冪等）。
+export function normalizeEquipmentMemos(value: unknown): EquipmentMemos {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  const next: EquipmentMemos = {}
+  for (const [key, memo] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof memo !== 'string') continue
+    const trimmed = memo.trim()
+    if (trimmed === '') continue
+    next[key] = trimmed
+  }
+  return next
+}

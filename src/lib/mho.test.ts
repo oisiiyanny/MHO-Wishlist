@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
+import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, daysUntil, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, normalizeEquipmentMemos, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
 import type { Equipment, EquipmentIdMigration, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
 
 const materials: Material[] = [
@@ -731,5 +731,37 @@ describe('migrateEquipmentId / migrateEquipmentSetIds（セット・ピン留め
   it('セット内の削除したIDを残す方のIDに書き換える', () => {
     const sets: EquipmentSet[] = [{ id: 'set-1', name: 'セット1', equipmentIds: ['catalog-legiana-vambrace', 'catalog-other'] }]
     expect(migrateEquipmentSetIds(sets, migrations)).toEqual([{ id: 'set-1', name: 'セット1', equipmentIds: ['catalog-giena-arm', 'catalog-other'] }])
+  })
+})
+
+describe('daysUntil（イベントの残り日数）', () => {
+  it('同じ日は0日', () => {
+    expect(daysUntil(new Date(2026, 11, 6, 15, 30), new Date(2026, 11, 6, 9, 0))).toBe(0)
+  })
+  it('明日は1日、昨日は-1日', () => {
+    expect(daysUntil(new Date(2026, 11, 7), new Date(2026, 11, 6))).toBe(1)
+    expect(daysUntil(new Date(2026, 11, 5), new Date(2026, 11, 6))).toBe(-1)
+  })
+  it('時刻が違っても日付だけで比べる', () => {
+    expect(daysUntil(new Date(2026, 11, 17, 23, 59), new Date(2026, 11, 6, 0, 1))).toBe(11)
+  })
+  it('月をまたいでも数えられる', () => {
+    expect(daysUntil(new Date(2026, 11, 25), new Date(2026, 11, 6))).toBe(19)
+    expect(daysUntil(new Date(2027, 0, 1), new Date(2026, 11, 31))).toBe(1)
+  })
+})
+
+describe('normalizeEquipmentMemos（装備メモの正規化）', () => {
+  it('文字列のメモだけ残し、空白だけのものは捨てる', () => {
+    expect(normalizeEquipmentMemos({ 'id-1': 'あとで作る', 'id-2': '   ', 'id-3': 123, 'id-4': '  強い  ' })).toEqual({ 'id-1': 'あとで作る', 'id-4': '強い' })
+  })
+  it('壊れた値は空にする', () => {
+    expect(normalizeEquipmentMemos(null)).toEqual({})
+    expect(normalizeEquipmentMemos('メモ')).toEqual({})
+    expect(normalizeEquipmentMemos(['メモ'])).toEqual({})
+  })
+  it('2回呼んでも結果が変わらない（冪等）', () => {
+    const once = normalizeEquipmentMemos({ 'id-1': 'メモ' })
+    expect(normalizeEquipmentMemos(once)).toEqual(once)
   })
 })
