@@ -668,14 +668,14 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '175', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '賊竜の皮', required: 4 }] },
     { label: 'R14（強化）', defense: '188', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '賊竜の皮', required: 4 }] },
   ] },
-  { id: 'catalog-adventurer-mail', name: '冒険者メイルⅠ', type: '防具・胴', skill: '環境の活用 Lv1 / 弩弾強化 Lv2 / 弱点攻撃 Lv1', source: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨', required: 1 }], upgrades: [
-    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨', required: 1 }] },
-    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨', required: 1 }] },
-    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の皮', required: 2 }, { name: '竜骨', required: 2 }] },
-    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の皮', required: 2 }, { name: '竜骨', required: 2 }] },
-    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '賊竜の皮', required: 3 }, { name: '竜骨', required: 3 }] },
+  { id: 'catalog-adventurer-mail', name: '冒険者メイルⅠ', type: '防具・胴', skill: '環境の活用 Lv1 / 弩弾強化 Lv2 / 弱点攻撃 Lv1', source: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨【小】', required: 1 }], upgrades: [
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨【小】', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の皮', required: 1 }, { name: '竜骨【小】', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の皮', required: 2 }, { name: '竜骨【小】', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の皮', required: 2 }, { name: '竜骨【小】', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '賊竜の皮', required: 3 }, { name: '竜骨【小】', required: 3 }] },
     { label: 'R8（強化）', defense: '108', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '賊竜の皮', required: 3 }, { name: '竜骨【小】', required: 3 }] },
-    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の皮', required: 3 }, { name: '竜骨', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の皮', required: 3 }, { name: '竜骨【小】', required: 3 }] },
     { label: 'R10（強化）', defense: '134', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の皮', required: 3 }, { name: '竜骨【小】', required: 3 }] },
     { label: 'R11（強化）', defense: '148', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '賊竜の皮', required: 4 }, { name: '竜骨【小】', required: 4 }] },
     { label: 'R12（強化）', defense: '161', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '賊竜の皮', required: 4 }, { name: '竜骨【小】', required: 4 }] },
@@ -696,21 +696,21 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R13（強化）', defense: '175', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '賊竜の皮', required: 4 }] },
     { label: 'R14（強化）', defense: '188', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '賊竜の皮', required: 4 }] },
   ] },
-  { id: 'catalog-adventurer-coil', name: '冒険者コイルⅠ', type: '防具・腰', skill: '弩弾強化 Lv2 / 地質専門家 Lv1 / 弱点攻撃 Lv1', source: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨', required: 1 }, { name: '鋭い爪', required: 1 }], upgrades: [
-    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨', required: 1 }, { name: '鋭い爪', required: 1 }] },
-    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨', required: 1 }, { name: '鋭い爪', required: 1 }] },
-    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の鱗', required: 2 }, { name: '竜骨', required: 2 }, { name: '鋭い爪', required: 2 }] },
-    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の鱗', required: 2 }, { name: '竜骨', required: 2 }, { name: '鋭い爪', required: 2 }] },
-    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '賊竜の鱗', required: 3 }, { name: '竜骨', required: 3 }, { name: '鋭い爪', required: 3 }] },
+  { id: 'catalog-adventurer-coil', name: '冒険者コイルⅠ', type: '防具・腰', skill: '弩弾強化 Lv2 / 地質専門家 Lv1 / 弱点攻撃 Lv1', source: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '鋭い爪', required: 1 }], upgrades: [
+    { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '鋭い爪', required: 1 }] },
+    { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '鋭い爪', required: 1 }] },
+    { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の鱗', required: 2 }, { name: '竜骨【小】', required: 2 }, { name: '鋭い爪', required: 2 }] },
+    { label: 'R6（強化）', defense: '74', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の鱗', required: 2 }, { name: '竜骨【小】', required: 2 }, { name: '鋭い爪', required: 2 }] },
+    { label: 'R7（強化）', defense: '94', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '賊竜の鱗', required: 3 }, { name: '竜骨【小】', required: 3 }, { name: '鋭い爪', required: 3 }] },
     { label: 'R8（強化）', defense: '108', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: '賊竜の鱗', required: 3 }, { name: '竜骨【小】', required: 3 }, { name: '鋭い爪', required: 3 }] },
-    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の鱗', required: 3 }, { name: '竜骨', required: 3 }, { name: '鋭い爪', required: 3 }] },
+    { label: 'R9（強化）', defense: '121', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の鱗', required: 3 }, { name: '竜骨【小】', required: 3 }, { name: '鋭い爪', required: 3 }] },
     { label: 'R10（強化）', defense: '134', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: '賊竜の鱗', required: 3 }, { name: '竜骨【小】', required: 3 }, { name: '鋭い爪', required: 3 }] },
     { label: 'R11（強化）', defense: '148', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '鋭い爪', required: 4 }] },
     { label: 'R12（強化）', defense: '161', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '鋭い爪', required: 4 }] },
     { label: 'R13（強化）', defense: '175', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '鋭い爪', required: 4 }] },
     { label: 'R14（強化）', defense: '188', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: '賊竜の鱗', required: 4 }, { name: '竜骨【小】', required: 4 }, { name: '鋭い爪', required: 4 }] },
   ] },
-  { id: 'catalog-adventurer-greaves', name: '冒険者グリーヴⅠ', type: '防具・脚', skill: '洞察 Lv1 / 壁登りの達人 Lv1（R5〜）', source: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨', required: 1 }, { name: '鋭い爪', required: 1 }], upgrades: [
+  { id: 'catalog-adventurer-greaves', name: '冒険者グリーヴⅠ', type: '防具・脚', skill: '洞察 Lv1 / 壁登りの達人 Lv1（R5〜）', source: '—', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '鋭い爪', required: 1 }], upgrades: [
     { label: 'R3（強化）', defense: '40', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '鋭い爪', required: 1 }] },
     { label: 'R4（強化）', defense: '48', materials: [{ name: '狩魂玉Ⅰ', required: 1 }, { name: '賊竜の鱗', required: 1 }, { name: '竜骨【小】', required: 1 }, { name: '鋭い爪', required: 1 }] },
     { label: 'R5（強化）', defense: '67', materials: [{ name: '狩魂玉Ⅱ', required: 1 }, { name: '賊竜の鱗', required: 2 }, { name: '竜骨【小】', required: 2 }, { name: '鋭い爪', required: 2 }] },
@@ -1300,6 +1300,7 @@ const catalogEquipment: CatalogEquipment[] = [
   ] },
   // --- ラドバルキン装備 ---
   { id: 'catalog-radobaan-helm', name: 'バルキンヘルムⅢ', type: '防具・頭', skill: '裂傷耐性 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅳ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ラドバルキンの鱗Ⅳ', required: 4 }, { name: 'ラドバルキンの甲殻Ⅳ', required: 4 }] },
@@ -1308,6 +1309,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'ラドバルキンの鱗Ⅵ', required: 4 }, { name: 'ラドバルキンの甲殻Ⅵ', required: 4 }] },
   ] },
   { id: 'catalog-radobaan-mail', name: 'バルキンメイルⅢ', type: '防具・胴', skill: '裂傷耐性 Lv1 / 威嚇 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの甲殻Ⅳ', required: 3 }, { name: 'ラドバルキンの油殻Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ラドバルキンの甲殻Ⅳ', required: 4 }, { name: 'ラドバルキンの油殻Ⅳ', required: 4 }] },
@@ -1316,6 +1318,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'ラドバルキンの甲殻Ⅵ', required: 4 }, { name: 'ラドバルキンの油殻Ⅵ', required: 4 }] },
   ] },
   { id: 'catalog-radobaan-arm', name: 'バルキンアームⅢ', type: '防具・腕', skill: '—', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅲ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅳ', required: 3 }, { name: 'ラドバルキンの甲殻Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ラドバルキンの鱗Ⅳ', required: 4 }, { name: 'ラドバルキンの甲殻Ⅳ', required: 4 }] },
@@ -1324,6 +1327,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'ラドバルキンの鱗Ⅵ', required: 4 }, { name: 'ラドバルキンの甲殻Ⅵ', required: 4 }] },
   ] },
   { id: 'catalog-radobaan-coil', name: 'バルキンコイルⅢ', type: '防具・腰', skill: '睡眠耐性 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの骨髄Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }, { name: 'ラドバルキンの骨髄Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }, { name: 'ラドバルキンの骨髄Ⅲ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅳ', required: 3 }, { name: 'ラドバルキンの油殻Ⅳ', required: 3 }, { name: '竜骨塊Ⅳ', required: 3 }, { name: 'ラドバルキンの骨髄Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ラドバルキンの鱗Ⅳ', required: 4 }, { name: 'ラドバルキンの油殻Ⅳ', required: 4 }, { name: '竜骨塊Ⅳ', required: 4 }, { name: 'ラドバルキンの骨髄Ⅳ', required: 4 }] },
@@ -1332,6 +1336,7 @@ const catalogEquipment: CatalogEquipment[] = [
     { label: 'R14（強化）', defense: '192', materials: [{ name: '狩魂玉Ⅵ', required: 4 }, { name: 'ラドバルキンの鱗Ⅵ', required: 4 }, { name: 'ラドバルキンの油殻Ⅵ', required: 4 }, { name: '竜骨塊Ⅵ', required: 4 }, { name: 'ラドバルキンの骨髄Ⅵ', required: 4 }] },
   ] },
   { id: 'catalog-radobaan-greaves', name: 'バルキングリーヴⅢ', type: '防具・脚', skill: '裂傷耐性 Lv1', source: 'ラドバルキン（巣穴の狩猟）', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }], upgrades: [
+    { label: 'R8（強化）', defense: '110', materials: [{ name: '狩魂玉Ⅲ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }] },
     { label: 'R9（強化）', defense: '123', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅲ', required: 3 }, { name: 'ラドバルキンの油殻Ⅲ', required: 3 }, { name: '竜骨塊Ⅲ', required: 3 }] },
     { label: 'R10（強化）', defense: '137', materials: [{ name: '狩魂玉Ⅳ', required: 2 }, { name: 'ラドバルキンの鱗Ⅳ', required: 3 }, { name: 'ラドバルキンの油殻Ⅳ', required: 3 }, { name: '竜骨塊Ⅳ', required: 3 }] },
     { label: 'R11（強化）', defense: '151', materials: [{ name: '狩魂玉Ⅴ', required: 4 }, { name: 'ラドバルキンの鱗Ⅳ', required: 4 }, { name: 'ラドバルキンの油殻Ⅳ', required: 4 }, { name: '竜骨塊Ⅳ', required: 4 }] },
