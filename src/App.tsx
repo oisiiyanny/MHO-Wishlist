@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import './App.css'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, daysUntil, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, normalizeEquipmentMemos, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './lib/mho'
-import type { Equipment, EquipmentSet, Material, PartyCollection, PartyMember, PartyState, Requirement } from './lib/mho'
+import { addActivityLog, addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCharactersOf, bestSetCheckKey, canCancel, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, daysUntil, estimateHuntsNeeded, copiesRegisteredOf, craftedCharactersOf, craftedCountOf, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, normalizeActivityLog, normalizeEquipmentMemos, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMembers as libSetMembers, setMissingMaterials as libSetMissingMaterials, setProgress as libSetProgress, totalDefenseOf, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, weaponAttributeOf, withBestSetCharacter } from './lib/mho'
+import type { ActivityLogEntry, Equipment, EquipmentSet, Material, PartyCollection, PartyMember, PartyState, Requirement, WeaponAttribute } from './lib/mho'
 import { getCurrentUser, isSupabaseConfigured, onAuthStateChange, pullFromSupabase, pushToSupabase, sendPasswordResetEmail, signInWithEmail, signOut, signUpWithEmail, updatePassword } from './lib/supabase'
 
 // デフォルトのサンプル装備・素材はなし（2026-11-30に相棒の要望で削除）。
@@ -4025,7 +4025,7 @@ const catalogWeapons: CatalogWeapon[] = [
 ]
 
 type CatalogBestSet = { id: string; name: string; character: string; attribute: string; setSkill: string; note: string; build?: string; target: 'normal' | 'radiant' | 'general'; pieces: { kind: 'weapon' | 'armor'; catalogId: string }[] }
-type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks: Record<string, boolean>; party: PartyCollection; equipmentMemos?: Record<string, string> }
+type AutoBackupSnapshot = { version: 1; savedAt: string; equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks: Record<string, boolean>; party: PartyCollection; equipmentMemos?: Record<string, string>; activityLog?: ActivityLogEntry[] }
 type RecentView = { kind: 'equipment' | 'weapon'; id: string }
 
 // キャラクターのポートレート画像 (Monster Hunter Wiki の Profile Icon)。
@@ -4578,6 +4578,8 @@ function App() {
     for (const [id, memo] of Object.entries(stored)) migrated[migrateEquipmentId(id, duplicateEquipmentIdMigrations)] = memo
     return normalizeEquipmentMemos(migrated)
   })
+  // 作成・討伐の履歴（最新20件まで）。装備の作成とモンスターの討伐を記録する。
+  const [activityLog, setActivityLog] = useState<ActivityLogEntry[]>(() => normalizeActivityLog(readStorage<ActivityLogEntry[]>('mho-activity-log', [])))
   const [compareWishlistIds, setCompareWishlistIds] = useState<string[]>([])
   const [editingMemoId, setEditingMemoId] = useState<string | null>(null)
   const [memoDraft, setMemoDraft] = useState('')
@@ -4658,6 +4660,9 @@ function App() {
   const [monsterWeaknessFilter, setMonsterWeaknessFilter] = useState<'all' | '火' | '水' | '雷' | '氷' | '龍'>('all')
   const [weaponCatalogQuery, setWeaponCatalogQuery] = useState('')
   const [weaponCatalogFilter, setWeaponCatalogFilter] = useState<'all' | '大剣' | '太刀' | '双剣' | 'ハンマー' | 'ランス' | 'チャージアックス' | 'ヘビィボウガン' | '弓'>('all')
+  const [weaponCatalogAttribute, setWeaponCatalogAttribute] = useState<'all' | WeaponAttribute>('all')
+  // ブラウザ通知の許可状態。Notification が使えない環境（非対応・非セキュア）では 'unsupported'。
+  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | 'unsupported'>(() => (typeof window !== 'undefined' && 'Notification' in window && window.isSecureContext ? Notification.permission : 'unsupported'))
   const [weaponCatalogOnlyNotAdded, setWeaponCatalogOnlyNotAdded] = useState(false)
   const [weaponCatalogOnlyCraftable, setWeaponCatalogOnlyCraftable] = useState(false)
   const [weaponCatalogSort, setWeaponCatalogSort] = useState<'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit'>('none')
@@ -4676,11 +4681,12 @@ function App() {
   useEffect(() => { window.localStorage.setItem('mho-best-set-checks', JSON.stringify(bestSetChecks)) }, [bestSetChecks])
   useEffect(() => { window.localStorage.setItem('mho-party', JSON.stringify(partyCollection)) }, [partyCollection])
   useEffect(() => { window.localStorage.setItem('mho-equipment-memos', JSON.stringify(equipmentMemos)) }, [equipmentMemos])
+  useEffect(() => { window.localStorage.setItem('mho-activity-log', JSON.stringify(activityLog)) }, [activityLog])
   useEffect(() => { window.localStorage.setItem('mho-recently-viewed', JSON.stringify(recentlyViewed)) }, [recentlyViewed])
   useEffect(() => {
-    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos }
+    const snapshot: AutoBackupSnapshot = { version: 1, savedAt: new Date().toISOString(), equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos, activityLog }
     window.localStorage.setItem('mho-auto-backup', JSON.stringify(snapshot))
-  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, partyCollection, equipmentMemos])
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, partyCollection, equipmentMemos, activityLog])
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     getCurrentUser().then((user) => setAuthUserEmail(user?.email ?? null)).catch(() => setAuthUserEmail(null))
@@ -4706,10 +4712,10 @@ function App() {
     if (firstAutoSaveRunRef.current) { firstAutoSaveRunRef.current = false; return }
     if (!authUserEmailRef.current || !autoSaveReadyRef.current) return
     const timer = window.setTimeout(() => {
-      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
+      pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos, activityLog }).then(() => setSyncMessage('クラウドに自動保存しました。')).catch(() => setSyncMessage('自動保存に失敗しました。「☁ 保存」を押してください。'))
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, partyCollection, equipmentMemos])
+  }, [equipment, materials, equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, partyCollection, equipmentMemos, activityLog])
 
   // 人数分作成の表示・判定用ヘルパー。必要数は追加した最強装備セットのキャラの人数。
   const isEquipmentComplete = (item: Equipment): boolean => craftedCountOf(item) >= equipmentNeededCount(item)
@@ -4802,6 +4808,14 @@ function App() {
     })
     return [...totals.entries()].map(([skillName, level]) => ({ skillName, level })).sort((a, b) => a.skillName.localeCompare(b.skillName, 'ja'))
   })()
+  // スキルシミュレーター: 選んだ部位の最高防御力の合計。武器は含めない。
+  // 部位が5つ未満のときは、選んだ部位分だけの合計になる。
+  const simulatorDefenseValues = simulatorSelectedItems.map(({ item }) => {
+    if (!item || item.upgrades.length === 0) return null
+    const value = parseInt(item.upgrades[item.upgrades.length - 1].defense, 10)
+    return Number.isFinite(value) ? value : null
+  }).filter((value): value is number => value !== null)
+  const simulatorTotalDefense = totalDefenseOf(simulatorDefenseValues)
   // スキルシミュレーター: 合計スキルに近い最強装備（上位3件）。
   // セットのスキルは防具5部位の生産時スキル文字列から、シミュレーターと同じ集計で数える。
   // 共通するスキルの重なり（シミュレーターとセットの小さい方のレベル）の合計が多い順。
@@ -4866,6 +4880,7 @@ function App() {
   const catalogPartCounts = [{ part: 'all' as const, count: catalogEquipment.filter((item) => !catalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).length }, ...(['頭', '胴', '腕', '腰', '脚'] as const).map((part) => ({ part, count: catalogEquipment.filter((item) => item.type.endsWith(part)).filter((item) => !catalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).length }))]
   const catalogNotAddedCount = catalogEquipment.filter((item) => !equipment.some((equip) => equip.name === item.name)).length
   const weaponTypeCounts = (['大剣', '太刀', '双剣', 'ハンマー', 'ランス', 'チャージアックス', 'ヘビィボウガン', '弓'] as const).map((type) => ({ type, count: catalogWeapons.filter((item) => item.weaponType === type).length }))
+  const weaponAttributeCounts = (['火', '水', '雷', '氷', '龍', '無属性'] as const).map((attribute) => ({ attribute, count: catalogWeapons.filter((item) => weaponAttributeOf(item.element) === attribute).length }))
   const weaponCatalogNotAddedCount = catalogWeapons.filter((item) => !equipment.some((equip) => equip.name === item.name)).length
   const weaponCatalogCritChangesCount = catalogWeapons.filter((item) => item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit).length
   const materialCategoryCounts = (['狩魂玉', 'モンスター素材', '採取素材'] as const).map((category) => ({ category, count: catalogMaterials.filter((item) => item.category === category).length }))
@@ -4892,7 +4907,7 @@ function App() {
         {dropNames.length > 0 && <small>落とす素材（{dropNames.length}種）: {dropNames.map((dropName, index) => { const stock = dropStock(dropName); return (<span key={dropName}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToMaterial(dropName)}>{dropName}{stock.found ? `（所持 ${stock.owned} / 必要 ${stock.required}${stock.required > stock.owned ? `・不足 ${stock.required - stock.owned}個` : ''}）` : ''}</button></span>) })}</small>}
         {(() => { const craftable = monsterCraftableEquipment(item, dropNames); return craftable.length > 0 ? (<small>この素材で作れる装備（{craftable.length}件）: {craftable.map((name, index) => (<span key={name}>{index > 0 ? '、' : ''}<button type="button" className="link-button" onClick={() => jumpToCatalogEquipment(name)}>{name}</button></span>))}</small>) : null })()}
         {item.note !== '' && <small>{item.note}</small>}
-        {(() => { const summary = monsterMissingSummary(item, dropNames); const hunts = huntCounts[item.id] ?? 0; if (hunts === 0 && summary.missingKinds === 0) return null; return (<small>討伐回数: {hunts}回{summary.missingKinds > 0 ? ` ・ 不足素材 ${summary.missingKinds}種類（あと${summary.missingTotal}個）` : ' ・ 不足素材なし'}</small>) })()}
+        {(() => { const summary = monsterMissingSummary(item, dropNames); const hunts = huntCounts[item.id] ?? 0; if (hunts === 0 && summary.missingKinds === 0) return null; return (<small>討伐回数: {hunts}回{summary.missingKinds > 0 ? ` ・ 不足素材 ${summary.missingKinds}種類（あと${summary.missingTotal}個）・あと約${summary.maxMissing}回が目安` : ' ・ 不足素材なし'}</small>) })()}
       </div>
       {dropNames.length > 0 && (
         <button
@@ -4922,15 +4937,17 @@ function App() {
       let missingTotal = 0
       let missingKinds = 0
       const topMaterials: string[] = []
+      const missingCounts: number[] = []
       matched.forEach((material) => {
         const missing = Math.max(material.required - material.owned, 0)
         if (missing > 0) {
           missingTotal += missing
           missingKinds += 1
+          missingCounts.push(missing)
           if (topMaterials.length < 3) topMaterials.push(`${material.name} あと${missing}個`)
         }
       })
-      return { monster, isRadiant, missingTotal, missingKinds, topMaterials }
+      return { monster, isRadiant, missingTotal, missingKinds, topMaterials, huntsNeeded: estimateHuntsNeeded(missingCounts) }
     })
   }).filter((entry) => entry.missingTotal > 0).sort((a, b) => b.missingTotal - a.missingTotal).slice(0, 5)
   // モンスターの落とす素材のリスト。通常種の欄は materials、融光種の欄は
@@ -4950,14 +4967,16 @@ function App() {
     })
     let missingKinds = 0
     let missingTotal = 0
+    const missingCounts: number[] = []
     matched.forEach((material) => {
       const missing = Math.max(material.required - material.owned, 0)
       if (missing > 0) {
         missingKinds += 1
         missingTotal += missing
+        missingCounts.push(missing)
       }
     })
-    return { missingKinds, missingTotal }
+    return { missingKinds, missingTotal, maxMissing: estimateHuntsNeeded(missingCounts) }
   }
   const fullyAddedBestSets = catalogBestSets.filter((set) => {
     const pieceNames = set.pieces.map((piece) => piece.kind === 'weapon' ? catalogWeapons.find((entry) => entry.id === piece.catalogId)?.name : catalogEquipment.find((entry) => entry.id === piece.catalogId)?.name).filter((name): name is string => Boolean(name))
@@ -4978,10 +4997,25 @@ function App() {
   }).filter((entry) => entry.done > 0).sort((a, b) => b.done / b.total - a.done / a.total)
   const bestSetProgress = bestSetProgressAll.slice(0, 5)
   const nergiganteStatus = getNergiganteEventStatus(new Date())
+  // イベント・シーズンの期限。残り3日以内（当日含む）を「まもなく終了」とする。
+  const urgentEventDeadlines = [{ name: 'イベント「ネルギガンテ襲来」', end: nergiganteEventEnd }, { name: 'シーズン0', end: season0End }].map((entry) => ({ ...entry, daysLeft: daysUntil(entry.end, new Date()) })).filter((entry) => entry.daysLeft >= 0 && entry.daysLeft <= 3)
+  const hasUrgentEventDeadline = urgentEventDeadlines.length > 0
+  // 期限が近いとき、許可済みならブラウザ通知を1日1回だけ出す。
+  // ページを開いただけでは許可ダイアログは出さない（ボタンで許可したあとだけ）。
+  useEffect(() => {
+    if (notificationPermission !== 'granted' || !hasUrgentEventDeadline) return
+    try {
+      const today = new Date().toDateString()
+      if (window.sessionStorage.getItem('mho-event-deadline-notified') === today) return
+      const body = urgentEventDeadlines.map((entry) => (entry.daysLeft === 0 ? `${entry.name}は本日まで` : `${entry.name}まであと${entry.daysLeft}日`)).join('、')
+      new Notification('まもなく終了するイベントがあります', { body })
+      window.sessionStorage.setItem('mho-event-deadline-notified', today)
+    } catch { /* 通知が出せなくてもホームの表示は変わらない */ }
+  }, [notificationPermission, hasUrgentEventDeadline, urgentEventDeadlines])
   // 武器の生産素材がすべて所持数で足りているかどうか（強化素材は対象にしない）。
   const isWeaponCraftable = (weapon: CatalogWeapon) => weapon.materials.length > 0 && weapon.materials.every((material) => (materials.find((item) => item.name === material.name)?.owned ?? 0) >= material.required)
   const weaponCatalogCraftableCount = catalogWeapons.filter((item) => isWeaponCraftable(item)).length
-  const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter).filter((item) => !weaponCatalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).filter((item) => !weaponCatalogOnlyCraftable || isWeaponCraftable(item)).filter((item) => !weaponCatalogOnlyCritChanges || (item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit)).sort((a, b) => weaponCatalogSort === 'attack' ? b.attack - a.attack : weaponCatalogSort === 'attackAsc' ? a.attack - b.attack : weaponCatalogSort === 'maxAttack' ? maxWeaponAttack(b) - maxWeaponAttack(a) : weaponCatalogSort === 'maxAttackAsc' ? maxWeaponAttack(a) - maxWeaponAttack(b) : weaponCatalogSort === 'crit' ? Number(b.crit.replace('%', '')) - Number(a.crit.replace('%', '')) : 0)
+  const visibleWeaponCatalog = catalogWeapons.filter((item) => `${item.name} ${item.weaponType} ${item.feature}`.toLowerCase().includes(weaponCatalogQuery.toLowerCase().trim())).filter((item) => weaponCatalogFilter === 'all' || item.weaponType === weaponCatalogFilter).filter((item) => weaponCatalogAttribute === 'all' || weaponAttributeOf(item.element) === weaponCatalogAttribute).filter((item) => !weaponCatalogOnlyNotAdded || !equipment.some((equip) => equip.name === item.name)).filter((item) => !weaponCatalogOnlyCraftable || isWeaponCraftable(item)).filter((item) => !weaponCatalogOnlyCritChanges || (item.upgrades.length > 0 && item.crit !== item.upgrades[item.upgrades.length - 1].crit)).sort((a, b) => weaponCatalogSort === 'attack' ? b.attack - a.attack : weaponCatalogSort === 'attackAsc' ? a.attack - b.attack : weaponCatalogSort === 'maxAttack' ? maxWeaponAttack(b) - maxWeaponAttack(a) : weaponCatalogSort === 'maxAttackAsc' ? maxWeaponAttack(a) - maxWeaponAttack(b) : weaponCatalogSort === 'crit' ? Number(b.crit.replace('%', '')) - Number(a.crit.replace('%', '')) : 0)
   const bestSetBuildOrder = ['おすすめ', '対通常種', '連撃/不屈', '溜め強化/不屈', 'ジャスガ/破砕', '回避強化/不屈', '弁当好き/不屈', '溜め/不屈', '回避/不屈', '一撃貫通/不屈', 'サポ特化/連撃', '溜め強射/不屈', 'サポート', '火属性特化', '雷属性特化', '水属性特化', '氷属性特化', '龍属性特化', '雷属性特化/サポ', '火属性特化/サポ', '龍属性特化/サポ', '大剣・溜め強化/不屈', '太刀・抜刀/不屈', '双剣・連撃/不屈', 'ランス・溜め強化/不屈', 'ハンマー・溜め強化/不屈', '弓・溜め強射/不屈', 'ヘビィボウガン・リロード/不屈', 'チャージアックス・連撃強化/不屈', '大剣・火属性特化', '大剣・雷属性特化', '大剣・水属性特化', '大剣・氷属性特化', '大剣・龍属性特化', '太刀・火属性特化', '太刀・雷属性特化', '太刀・水属性特化', '太刀・氷属性特化', '太刀・龍属性特化', '双剣・火属性特化', '双剣・雷属性特化', '双剣・水属性特化', '双剣・氷属性特化', '双剣・龍属性特化', 'ランス・火属性特化', 'ランス・雷属性特化', 'ランス・水属性特化', 'ランス・氷属性特化', 'ランス・龍属性特化', 'ハンマー・火属性特化', 'ハンマー・雷属性特化', 'ハンマー・水属性特化', 'ハンマー・氷属性特化', 'ハンマー・龍属性特化', '弓・火属性特化', '弓・雷属性特化', '弓・水属性特化', '弓・氷属性特化', '弓・龍属性特化', 'ヘビィボウガン・火属性特化', 'ヘビィボウガン・雷属性特化', 'ヘビィボウガン・水属性特化', 'ヘビィボウガン・氷属性特化', 'ヘビィボウガン・龍属性特化', 'チャージアックス・火属性特化', 'チャージアックス・雷属性特化', 'チャージアックス・水属性特化', 'チャージアックス・氷属性特化', 'チャージアックス・龍属性特化']
   const bestSetWeaponType = (set: CatalogBestSet) => {
     const weaponPiece = set.pieces.find((piece) => piece.kind === 'weapon')
@@ -5717,6 +5751,7 @@ function App() {
   function confirmHuntCount() {
     if (!showHuntDialog) return
     setHuntCounts((counts) => ({ ...counts, [showHuntDialog.monsterId]: (counts[showHuntDialog.monsterId] ?? 0) + 1 }))
+    setActivityLog((log) => addActivityLog(log, { type: 'hunt', name: showHuntDialog.monsterName, at: new Date().toISOString() }))
     setShowHuntDialog(null)
     setActionMessage(`${showHuntDialog.monsterName}を討伐しました。（討伐回数: ${(huntCounts[showHuntDialog.monsterId] ?? 0) + 1}回）`)
   }
@@ -6031,6 +6066,7 @@ function App() {
     const weapon = catalogWeapons.find((item) => item.name === name)
     if (weapon) {
       setWeaponCatalogFilter('all')
+      setWeaponCatalogAttribute('all')
       setWeaponCatalogQuery(name)
       goToPage('weapon-catalog')
     }
@@ -6197,6 +6233,7 @@ function App() {
     }
     setMaterials(result.materials)
     setEquipment(result.equipment)
+    setActivityLog((log) => addActivityLog(log, { type: 'craft', name: equip.name, at: new Date().toISOString() }))
     if (equipmentFilter === 'all') {
       setEquipmentFilter('in-progress')
     }
@@ -6438,7 +6475,7 @@ function App() {
 
   async function pushToCloud() {
     try {
-      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos })
+      await pushToSupabase({ equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos, activityLog })
       autoSaveReadyRef.current = true
       setCloudConnected(true)
       setSyncMessage('クラウドに保存しました。')
@@ -6464,6 +6501,7 @@ function App() {
       setPinnedEquipmentIds([...new Set(data.pinnedEquipmentIds.map((id) => migrateEquipmentId(id, duplicateEquipmentIdMigrations)))])
       if (data.bestSetChecks && typeof data.bestSetChecks === 'object' && !Array.isArray(data.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(data.bestSetChecks, bestSetCharacterById))
       if (data.equipmentMemos && typeof data.equipmentMemos === 'object' && !Array.isArray(data.equipmentMemos)) setEquipmentMemos(normalizeEquipmentMemos(data.equipmentMemos))
+      if (data.activityLog && Array.isArray(data.activityLog)) setActivityLog(normalizeActivityLog(data.activityLog))
       if (data.party) setPartyCollection(migratePartyCollection(data.party))
       setSyncMessage('クラウドから読み込みました。')
     } catch {
@@ -6475,6 +6513,13 @@ function App() {
     const date = new Date(iso)
     if (Number.isNaN(date.getTime())) return ''
     return date.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  }
+
+  // 履歴の日時を「12/7 09:40」のように短く表示する（端末の時刻で表示）。
+  function formatActivityLogDate(iso: string): string {
+    const date = new Date(iso)
+    if (Number.isNaN(date.getTime())) return ''
+    return `${date.getMonth() + 1}/${date.getDate()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
   }
 
   function openAutoBackupDialog() {
@@ -6498,6 +6543,7 @@ function App() {
     if (restoreSnapshot.party) setPartyCollection(migratePartyCollection(restoreSnapshot.party))
     if (restoreSnapshot.bestSetChecks && typeof restoreSnapshot.bestSetChecks === 'object' && !Array.isArray(restoreSnapshot.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(restoreSnapshot.bestSetChecks, bestSetCharacterById))
     if (restoreSnapshot.equipmentMemos && typeof restoreSnapshot.equipmentMemos === 'object' && !Array.isArray(restoreSnapshot.equipmentMemos)) setEquipmentMemos(normalizeEquipmentMemos(Object.fromEntries(Object.entries(restoreSnapshot.equipmentMemos).map(([id, memo]) => [migrateEquipmentId(id, duplicateEquipmentIdMigrations), memo]))))
+    if (Array.isArray(restoreSnapshot.activityLog)) setActivityLog(normalizeActivityLog(restoreSnapshot.activityLog))
     setShowAutoBackupDialog(false)
     setBackupMessage('自動保存されたバックアップから復元しました。')
   }
@@ -6524,7 +6570,7 @@ function App() {
   }
 
   function downloadBackup() {
-    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos }, null, 2)
+    const backup = JSON.stringify({ version: 1, equipment, materials, sets: equipmentSets, huntCounts, pinnedEquipmentIds, bestSetChecks, party: partyCollection, equipmentMemos, activityLog }, null, 2)
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
@@ -6540,7 +6586,7 @@ function App() {
     const file = event.target.files?.[0]
     if (!file) return
     try {
-      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection; equipmentMemos?: Record<string, string> }
+      const backup = JSON.parse(await file.text()) as { equipment?: Equipment[]; materials?: Material[]; sets?: EquipmentSet[]; huntCounts?: Record<string, number>; pinnedEquipmentIds?: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection; equipmentMemos?: Record<string, string>; activityLog?: ActivityLogEntry[] }
       if (!Array.isArray(backup.equipment) || !Array.isArray(backup.materials)) throw new Error('invalid backup')
       const migratedBackup = migrateCopyCounts(migrateEquipmentIds(backup.equipment.map((item) => ({ ...item, requirements: item.requirements ?? [] })), duplicateEquipmentIdMigrations), backup.materials)
       setEquipment(migratedBackup.equipment)
@@ -6551,6 +6597,7 @@ function App() {
       if (backup.bestSetChecks && typeof backup.bestSetChecks === 'object' && !Array.isArray(backup.bestSetChecks)) setBestSetChecks(migrateBestSetChecks(backup.bestSetChecks, bestSetCharacterById))
       if (backup.party) setPartyCollection(migratePartyCollection(backup.party))
       if (backup.equipmentMemos && typeof backup.equipmentMemos === 'object' && !Array.isArray(backup.equipmentMemos)) setEquipmentMemos(normalizeEquipmentMemos(Object.fromEntries(Object.entries(backup.equipmentMemos).map(([id, memo]) => [migrateEquipmentId(id, duplicateEquipmentIdMigrations), memo]))))
+      if (Array.isArray(backup.activityLog)) setActivityLog(normalizeActivityLog(backup.activityLog))
       setBackupMessage('バックアップを復元しました。')
     } catch {
       setBackupMessage('復元できませんでした。MHO Wishlistのバックアップファイルを選択してください。')
@@ -6997,20 +7044,38 @@ function App() {
           <div className="nergigante-emblem">✦</div>
         </section>
       )}
-      <section className="panel event-deadline-panel">
-        <div className="panel-heading"><div><p className="eyebrow">LIMITED TIME</p><h3>イベント・シーズンの期限</h3></div></div>
+      <section className={hasUrgentEventDeadline ? 'panel event-deadline-panel event-deadline-urgent' : 'panel event-deadline-panel'}>
+        <div className="panel-heading"><div><p className="eyebrow">LIMITED TIME</p><h3>イベント・シーズンの期限</h3></div>{hasUrgentEventDeadline && <span className="event-urgent-badge">まもなく終了</span>}</div>
         <ul className="event-deadline-list">
           {[{ name: 'イベント「ネルギガンテ襲来」', endLabel: '12月17日', end: nergiganteEventEnd }, { name: 'シーズン0', endLabel: '12月25日', end: season0End }].map((entry) => {
             const daysLeft = daysUntil(entry.end, new Date())
             return (
-              <li key={entry.name}>
+              <li key={entry.name} className={daysLeft >= 0 && daysLeft <= 3 ? 'event-deadline-urgent-item' : ''}>
                 <span><strong>{entry.name}</strong><small>{entry.endLabel}まで</small></span>
-                {daysLeft < 0 ? <span className="event-ended">終了しました</span> : daysLeft === 0 ? <span className="event-today">本日まで</span> : <span className="event-days-left">あと{daysLeft}日</span>}
+                {daysLeft < 0 ? <span className="event-ended">終了しました</span> : daysLeft === 0 ? <span className="event-urgent">まもなく終了：本日まで</span> : daysLeft <= 3 ? <span className="event-urgent">まもなく終了：あと{daysLeft}日</span> : <span className="event-days-left">あと{daysLeft}日</span>}
               </li>
             )
           })}
         </ul>
+        {notificationPermission !== 'unsupported' && (
+          <div className="event-notification-row">
+            {notificationPermission === 'granted' ? <span className="event-notification-on">通知オン：期限が近づいたらお知らせします</span> : notificationPermission === 'default' ? <button type="button" className="event-notification-button" onClick={() => { void Notification.requestPermission().then((permission) => setNotificationPermission(permission)) }}>通知をオンにする</button> : null}
+          </div>
+        )}
       </section>
+      {activityLog.length > 0 && (
+        <section className="panel">
+          <div className="panel-heading"><div><p className="eyebrow">RECENT ACTIVITY</p><h3>最近の記録</h3></div></div>
+          <ul className="event-deadline-list">
+            {activityLog.slice(0, 5).map((entry) => (
+              <li key={`${entry.type}-${entry.at}-${entry.name}`}>
+                <span><strong>{entry.type === 'craft' ? `${entry.name}を作成` : `${entry.name}を討伐`}</strong></span>
+                <span className="event-days-left">{formatActivityLogDate(entry.at)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="panel global-search-panel">
         <div className="panel-heading"><div><p className="eyebrow">GLOBAL SEARCH</p><h3>全体検索</h3></div></div>
         <div className="list-tools"><label>⌕ <input aria-label="全体検索" value={globalSearchQuery} onChange={(event) => setGlobalSearchQuery(event.target.value)} placeholder="装備・武器・素材・モンスター・スキルを検索" /></label></div>
@@ -7030,9 +7095,9 @@ function App() {
               <div className="global-search-group">
                 <h4>武器（{globalSearchResults.weapons.length}件）</h4>
                 <div className="requirements">
-                  {globalSearchResults.weapons.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => { setWeaponCatalogFilter('all'); setWeaponCatalogQuery(item.name); goToPage('weapon-catalog') }}>{item.name}</button></span>))}
+                  {globalSearchResults.weapons.slice(0, 5).map((item) => (<span className="requirement" key={item.id}><button type="button" className="link-button" onClick={() => { setWeaponCatalogFilter('all'); setWeaponCatalogAttribute('all'); setWeaponCatalogQuery(item.name); goToPage('weapon-catalog') }}>{item.name}</button></span>))}
                 </div>
-                {globalSearchResults.weapons.length > 5 && <button type="button" className="link-button" onClick={() => { setWeaponCatalogFilter('all'); setWeaponCatalogQuery(globalSearchTerm); goToPage('weapon-catalog') }}>もっと見る →</button>}
+                {globalSearchResults.weapons.length > 5 && <button type="button" className="link-button" onClick={() => { setWeaponCatalogFilter('all'); setWeaponCatalogAttribute('all'); setWeaponCatalogQuery(globalSearchTerm); goToPage('weapon-catalog') }}>もっと見る →</button>}
               </div>
             )}
             {globalSearchResults.materials.length > 0 && (
@@ -7081,11 +7146,11 @@ function App() {
       {nextHuntMonsters.length > 0 && (
         <section className="panel hunt-panel">
           <div className="panel-heading"><div><p className="eyebrow">NEXT HUNT</p><h3>次に狩るべきモンスター（不足が多い順・上位5体）</h3></div></div>
-          <p className="catalog-note">不足している素材を多く落とすモンスターです。討伐して素材を集めましょう。</p>
+          <p className="catalog-note">不足している素材を多く落とすモンスターです。討伐して素材を集めましょう。回数は1回の討伐で各素材が1個ずつ取れると仮定した目安で、ドロップは毎回確定ではありません。</p>
           <div className="hunt-list">
-            {nextHuntMonsters.map(({ monster, isRadiant, missingTotal, missingKinds, topMaterials }) => (
+            {nextHuntMonsters.map(({ monster, isRadiant, missingTotal, missingKinds, topMaterials, huntsNeeded }) => (
               <article className="hunt-row" key={`${monster.id}-${isRadiant ? 'radiant' : 'normal'}`} onClick={() => jumpToMonster(isRadiant ? `融光種${monster.name}` : monster.name)} role="button" tabIndex={0}>
-                <div><strong>{isRadiant ? `融光種${monster.name}` : monster.name}</strong><small>{topMaterials.join('、')}</small>{(huntCounts[monster.id] ?? 0) > 0 && <small>討伐 {huntCounts[monster.id]}回</small>}</div>
+                <div><strong>{isRadiant ? `融光種${monster.name}` : monster.name}</strong><small>{topMaterials.join('、')}</small><small>あと約{huntsNeeded}回が目安</small>{(huntCounts[monster.id] ?? 0) > 0 && <small>討伐 {huntCounts[monster.id]}回</small>}</div>
                 <span className="hunt-total">不足 {missingTotal} 個（{missingKinds}種類）</span><button type="button" className="link-button" onClick={(event) => { event.stopPropagation(); requestHunt(monster.id, isRadiant) }}>討伐する</button>
               </article>
             ))}
@@ -7245,7 +7310,7 @@ function App() {
                 )}<button className="remove-button" aria-label={`${item.name}を削除`} onClick={() => removeMaterial(item.id)}>×</button></article>)}{visibleMaterials.length === 0 && <p className="empty-state">該当する素材はありません。</p>}</div></section>)}
       {page === 'equipment-sets' && (<section className="panel catalog-panel" id="equipment-sets">
         <div className="panel-heading"><div><p className="eyebrow">EQUIPMENT SETS</p><h3>装備セット</h3></div><button className="panel-action" onClick={() => setShowSetForm((value) => !value)}>+ セットを作る</button></div>
-        <p className="catalog-note">武器と防具を1セットにまとめると、セット全体の進捗と、足りない素材の合計がわかります。各セットの「コピーして共有」を押すと、セットの内容と不足素材をテキストでコピーできます。</p>
+        <p className="catalog-note">武器と防具を1セットにまとめると、セット全体の進捗と、足りない素材の合計がわかります。防具の最高防御力の合計も表示します。各セットの「コピーして共有」を押すと、セットの内容と不足素材をテキストでコピーできます。</p>
         {showSetForm && (
           <form className="add-form" onSubmit={createEquipmentSet}>
             <input aria-label="セット名" value={newSetName} onChange={(event) => setNewSetName(event.target.value)} placeholder="セット名（例: プケプケ一式）" required />
@@ -7270,13 +7335,21 @@ function App() {
             const members = setMembers(set)
             const missing = setMissingMaterials(set)
             const missingTotal = missing.reduce((sum, entry) => sum + entry.missing, 0)
+            // セットの防具メンバーの最高防御力の合計。武器・図鑑にない装備・強化段階がない装備は含めない。
+            const setDefenseValues = members.filter((item) => !isWeaponEquipment(item)).map((item) => {
+              const catalogArmor = catalogEquipment.find((entry) => entry.name === item.name)
+              if (!catalogArmor || catalogArmor.upgrades.length === 0) return null
+              const value = parseInt(catalogArmor.upgrades[catalogArmor.upgrades.length - 1].defense, 10)
+              return Number.isFinite(value) ? value : null
+            }).filter((value): value is number => value !== null)
+            const setTotalDefense = totalDefenseOf(setDefenseValues)
             const dropMonsters = bestSetMissingDropMonsters(missing)
             const availableToAdd = equipment.filter((item) => !set.equipmentIds.includes(item.id))
             return (
               <article className="catalog-row" key={set.id}>
                 <div className="catalog-info">
                   <strong>{set.name}</strong>
-                  <small>セット進捗: {setProgress(set)}%（作成済み {members.filter((item) => isEquipmentComplete(item)).length}/{members.length}件）{missingTotal > 0 ? `・不足 あと${missingTotal}個（${missing.length}種類）` : ''}</small>
+                  <small>セット進捗: {setProgress(set)}%（作成済み {members.filter((item) => isEquipmentComplete(item)).length}/{members.length}件）{missingTotal > 0 ? `・不足 あと${missingTotal}個（${missing.length}種類）` : ''}{setDefenseValues.length > 0 ? ` ・ 防御力合計: ${setTotalDefense}${setDefenseValues.length < 5 ? `（${setDefenseValues.length}部位分の合計）` : ''}` : ''}</small>
                   <div className="requirements">
                     {members.length === 0 ? (
                       <span className="requirement-empty">装備がありません</span>
@@ -7472,7 +7545,7 @@ function App() {
         <p className="catalog-note">8つの武器種と、最初に作るのにおすすめの武器がわかります。強化に必要な素材とレアリティも載せています。追加するとウィッシュリストに入り、生産素材と強化素材が素材管理に登録されます。強化素材の必要数は、全強化段階の合計です。素材が「未確認」の武器は、ウィッシュリスト追加後に必要素材を自分で登録してください。各武器の「比べる」を押すと、2つまで選んで並べて比べられます。会心率は生産時 → 最高レアの値で表示します（0%は「—」）。</p>
         {renderRecentlyViewed()}
         <div className="list-tools"><label>⌕ <input aria-label="武器図鑑を検索" value={weaponCatalogQuery} onChange={(event) => setWeaponCatalogQuery(event.target.value)} placeholder="武器名・武器種で検索" /></label><span>{visibleWeaponCatalog.length} 件表示</span></div>
-        <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて（{catalogWeapons.length}）</button>{weaponTypeCounts.map(({ type, count }) => (<button key={type} className={weaponCatalogFilter === type ? 'selected' : ''} onClick={() => setWeaponCatalogFilter(type)}>{type}（{count}）</button>))}<button className={weaponCatalogOnlyNotAdded ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{weaponCatalogNotAddedCount}件）</button><button className={weaponCatalogOnlyCraftable ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCraftable((value) => !value)}>作成可能だけ（{weaponCatalogCraftableCount}本）</button><button className={weaponCatalogOnlyCritChanges ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCritChanges((value) => !value)}>会心率が変わるだけ（{weaponCatalogCritChangesCount}本）</button><label>並び替え <select aria-label="武器図鑑の並び替え" value={weaponCatalogSort} onChange={(event) => setWeaponCatalogSort(event.target.value as 'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit')}><option value="none">並び替えなし</option><option value="attack">攻撃力が高い順</option><option value="attackAsc">攻撃力が低い順</option><option value="maxAttack">最高攻撃力が高い順</option><option value="maxAttackAsc">最高攻撃力が低い順</option><option value="crit">会心率が高い順</option></select></label></div>
+        <div className="filter-buttons"><button className={weaponCatalogFilter === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogFilter('all')}>すべて（{catalogWeapons.length}）</button>{weaponTypeCounts.map(({ type, count }) => (<button key={type} className={weaponCatalogFilter === type ? 'selected' : ''} onClick={() => setWeaponCatalogFilter(type)}>{type}（{count}）</button>))}<span className="filter-label">属性：</span><button className={weaponCatalogAttribute === 'all' ? 'selected' : ''} onClick={() => setWeaponCatalogAttribute('all')}>属性すべて</button>{weaponAttributeCounts.map(({ attribute, count }) => (<button key={attribute} className={weaponCatalogAttribute === attribute ? 'selected' : ''} onClick={() => setWeaponCatalogAttribute(attribute)}>{attribute}（{count}）</button>))}<button className={weaponCatalogOnlyNotAdded ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyNotAdded((value) => !value)}>未追加だけ（{weaponCatalogNotAddedCount}件）</button><button className={weaponCatalogOnlyCraftable ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCraftable((value) => !value)}>作成可能だけ（{weaponCatalogCraftableCount}本）</button><button className={weaponCatalogOnlyCritChanges ? 'selected' : ''} onClick={() => setWeaponCatalogOnlyCritChanges((value) => !value)}>会心率が変わるだけ（{weaponCatalogCritChangesCount}本）</button><label>並び替え <select aria-label="武器図鑑の並び替え" value={weaponCatalogSort} onChange={(event) => setWeaponCatalogSort(event.target.value as 'none' | 'attack' | 'attackAsc' | 'maxAttack' | 'maxAttackAsc' | 'crit')}><option value="none">並び替えなし</option><option value="attack">攻撃力が高い順</option><option value="attackAsc">攻撃力が低い順</option><option value="maxAttack">最高攻撃力が高い順</option><option value="maxAttackAsc">最高攻撃力が低い順</option><option value="crit">会心率が高い順</option></select></label></div>
         {compareWeaponIds.length > 0 && (
           <div className="compare-panel">
             <div className="compare-heading"><strong>武器を比べる（{compareWeaponIds.length}/2）</strong><button type="button" className="compare-button" onClick={() => setCompareWeaponIds([])}>クリア</button></div>
@@ -7623,6 +7696,9 @@ function App() {
           </div>
         ) : (
           <p className="empty-state">装備を選ぶと、ここに合計スキルが表示されます。</p>
+        )}
+        {simulatorDefenseValues.length > 0 && (
+          <p className="catalog-note">防御力合計: {simulatorTotalDefense}{simulatorDefenseValues.length < 5 ? `（${simulatorDefenseValues.length}部位分の合計）` : ''}（各部位の最高防御力の合計です）</p>
         )}
         {simulatorTotalSkills.length > 0 && (
           <div className="panel-heading"><div><h3>このスキル構成に近い最強装備</h3></div></div>

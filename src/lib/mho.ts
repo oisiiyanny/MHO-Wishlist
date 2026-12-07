@@ -317,6 +317,18 @@ export function characterMissingMaterials(equipment: Equipment[], materials: Mat
   }).filter((entry) => entry.missing > 0).sort((a, b) => b.missing - a.missing)
 }
 
+// 防具の最高防御力の合計。数値でないもの・負数・NaN は無視する。
+export function totalDefenseOf(defenses: unknown[]): number {
+  return defenses.reduce<number>((total, value) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? total + value : total), 0)
+}
+
+// 不足素材を集め終わるまでの討伐回数の目安。
+// 1回の討伐で各素材が1個ずつ取れると仮定し、不足個数が一番多い素材の個数を回数とする。
+// ドロップは毎回確定ではないため、あくまで目安。不足がなければ 0。
+export function estimateHuntsNeeded(missingCounts: unknown[]): number {
+  return missingCounts.reduce<number>((max, value) => (typeof value === 'number' && Number.isFinite(value) && value > max ? value : max), 0)
+}
+
 // パーティ編成。メイン1人＋サブ3人の枠。各枠はキャラ・最強装備ビルド・Buddy（オトモ）・絵装の選択。
 export type PartyMember = { character: string; buildSetId: string; buddy: string; esouChoice: string }
 export type PartyState = { main: PartyMember; subs: PartyMember[] }
@@ -460,6 +472,16 @@ export function daysUntil(target: Date, now: Date): number {
   return Math.round((startOfDay(target) - startOfDay(now)) / 86400000)
 }
 
+export type WeaponAttribute = '火' | '水' | '雷' | '氷' | '龍' | '無属性'
+
+// 武器の属性（element）から属性を取り出す。'火 17' のように先頭が
+// 火・水・雷・氷・龍ならその属性、それ以外（'—'・空・状態異常など）は無属性。
+export function weaponAttributeOf(element: string): WeaponAttribute {
+  const first = element.trim().charAt(0)
+  if (first === '火' || first === '水' || first === '雷' || first === '氷' || first === '龍') return first
+  return '無属性'
+}
+
 export type EquipmentMemos = Record<string, string>
 
 // 装備のメモを正しい形に直す。装備IDをキー、メモ文を値とする。
@@ -475,4 +497,30 @@ export function normalizeEquipmentMemos(value: unknown): EquipmentMemos {
     next[key] = trimmed
   }
   return next
+}
+
+export type ActivityLogEntryType = 'craft' | 'hunt'
+
+export type ActivityLogEntry = { type: ActivityLogEntryType; name: string; at: string }
+
+// 作成・討伐の履歴を正しい形に直す。type・name・at が揃った件だけ残し、
+// 日付として読めない at や空の name は捨てる。新しい順に並べ替え、
+// 最新20件までに絞る。壊れた値は空にする。2回目以降は変わらない（冪等）。
+export function normalizeActivityLog(value: unknown): ActivityLogEntry[] {
+  if (!Array.isArray(value)) return []
+  const next: ActivityLogEntry[] = []
+  for (const entry of value) {
+    if (!entry || typeof entry !== 'object') continue
+    const { type, name, at } = entry as Record<string, unknown>
+    if (type !== 'craft' && type !== 'hunt') continue
+    if (typeof name !== 'string' || name.trim() === '') continue
+    if (typeof at !== 'string' || Number.isNaN(new Date(at).getTime())) continue
+    next.push({ type, name: name.trim(), at })
+  }
+  return next.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime()).slice(0, 20)
+}
+
+// 作成・討伐の履歴に1件追加する。先頭（最新）に追加し、最新20件までに絞る。
+export function addActivityLog(log: ActivityLogEntry[], entry: ActivityLogEntry): ActivityLogEntry[] {
+  return normalizeActivityLog([entry, ...log])
 }

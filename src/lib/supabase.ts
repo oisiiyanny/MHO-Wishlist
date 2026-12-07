@@ -7,8 +7,8 @@
 
 import { createClient } from '@supabase/supabase-js'
 import type { AuthChangeEvent, User } from '@supabase/supabase-js'
-import type { Equipment, EquipmentSet, Material, PartyCollection } from './mho'
-import { migratePartyCollection } from './mho'
+import type { ActivityLogEntry, Equipment, EquipmentSet, Material, PartyCollection } from './mho'
+import { migratePartyCollection, normalizeActivityLog } from './mho'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
@@ -19,7 +19,7 @@ export function isSupabaseConfigured(): boolean {
 
 const supabase = url && anonKey ? createClient(url, anonKey) : null
 
-export type CloudData = { equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection; equipmentMemos?: Record<string, string> }
+export type CloudData = { equipment: Equipment[]; materials: Material[]; sets: EquipmentSet[]; huntCounts: Record<string, number>; pinnedEquipmentIds: string[]; bestSetChecks?: Record<string, boolean>; party?: PartyCollection; equipmentMemos?: Record<string, string>; activityLog?: ActivityLogEntry[] }
 
 // ログイン中のユーザーを返す。ログインしていない場合は null
 export async function getCurrentUser(): Promise<User | null> {
@@ -107,5 +107,6 @@ export async function pullFromSupabase(): Promise<CloudData | null> {
     bestSetChecks: parsed.bestSetChecks && typeof parsed.bestSetChecks === 'object' && !Array.isArray(parsed.bestSetChecks) ? (parsed.bestSetChecks as Record<string, boolean>) : {},
     party: parsed.party === undefined ? undefined : migratePartyCollection(parsed.party),
     equipmentMemos: parsed.equipmentMemos && typeof parsed.equipmentMemos === 'object' && !Array.isArray(parsed.equipmentMemos) ? (parsed.equipmentMemos as Record<string, string>) : {},
+    activityLog: normalizeActivityLog(parsed.activityLog),
   }
 }

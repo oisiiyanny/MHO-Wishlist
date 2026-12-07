@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, daysUntil, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, normalizeEquipmentMemos, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, withBestSetCharacter } from './mho'
-import type { Equipment, EquipmentIdMigration, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
+import { addActivityLog, addPartyToCollection, applyCancelCraft, applyCancelUpgrade, applyCraft, applyUpgrade, bestSetCheckKey, canCancel, daysUntil, canCancelUpgrade, canCraft, canUpgrade, characterMissingMaterials, craftedCharactersOf, craftedCountOf, emptyPartyCollection, emptyPartyMember, emptyPartyState, estimateHuntsNeeded, isCraftedFor, isPartyCharacterUsed, isValidPartyCollection, isValidPartyState, migrateBestSetChecks, migrateEquipmentId, migrateEquipmentIds, migrateEquipmentSetIds, migratePartyCollection, neededCountOf, normalizeActivityLog, normalizeEquipmentMemos, partyHasDuplicateCharacter, partyMembers, partyStateFromCharacters, removePartyFromCollection, renamePartyInCollection, setMissingMaterials, setProgress, totalDefenseOf, uncraftedCharactersOf, unrecordedCraftedCountOf, upgradedCountOf, weaponAttributeOf, withBestSetCharacter } from './mho'
+import type { ActivityLogEntry, Equipment, EquipmentIdMigration, EquipmentSet, Material, PartyCollection, PartyState } from './mho'
 
 const materials: Material[] = [
   { id: 'mat-scale', name: '竜の上鱗', owned: 12, required: 20 },
@@ -751,6 +751,51 @@ describe('daysUntil（イベントの残り日数）', () => {
   })
 })
 
+describe('totalDefenseOf（最高防御力の合計）', () => {
+  it('最高防御力を合計する', () => {
+    expect(totalDefenseOf([95, 190, 177])).toBe(462)
+    expect(totalDefenseOf([110])).toBe(110)
+  })
+  it('空なら0', () => {
+    expect(totalDefenseOf([])).toBe(0)
+  })
+  it('数値以外・負数・NaN は無視する', () => {
+    expect(totalDefenseOf([100, 'x', -5, NaN, null, undefined, 50])).toBe(150)
+  })
+  it('0だけなら0', () => {
+    expect(totalDefenseOf([0, 0])).toBe(0)
+  })
+})
+
+describe('estimateHuntsNeeded（あと何回狩れば足りるかの目安）', () => {
+  it('不足個数が一番多い素材の個数を返す', () => {
+    expect(estimateHuntsNeeded([3, 5, 2])).toBe(5)
+    expect(estimateHuntsNeeded([1])).toBe(1)
+  })
+  it('空・0のみなら0', () => {
+    expect(estimateHuntsNeeded([])).toBe(0)
+    expect(estimateHuntsNeeded([0, 0])).toBe(0)
+  })
+  it('数値以外・負数は無視する', () => {
+    expect(estimateHuntsNeeded([2, 'x', -1, NaN, null, undefined])).toBe(2)
+  })
+})
+
+describe('weaponAttributeOf（武器の属性）', () => {
+  it('先頭の文字が属性になる', () => {
+    expect(weaponAttributeOf('火 17')).toBe('火')
+    expect(weaponAttributeOf('水 539')).toBe('水')
+    expect(weaponAttributeOf('雷 322')).toBe('雷')
+    expect(weaponAttributeOf('氷 173')).toBe('氷')
+    expect(weaponAttributeOf('龍 484')).toBe('龍')
+  })
+  it('属性なし・空・状態異常は無属性になる', () => {
+    expect(weaponAttributeOf('—')).toBe('無属性')
+    expect(weaponAttributeOf('')).toBe('無属性')
+    expect(weaponAttributeOf('睡眠 72')).toBe('無属性')
+  })
+})
+
 describe('normalizeEquipmentMemos（装備メモの正規化）', () => {
   it('文字列のメモだけ残し、空白だけのものは捨てる', () => {
     expect(normalizeEquipmentMemos({ 'id-1': 'あとで作る', 'id-2': '   ', 'id-3': 123, 'id-4': '  強い  ' })).toEqual({ 'id-1': 'あとで作る', 'id-4': '強い' })
@@ -763,5 +808,69 @@ describe('normalizeEquipmentMemos（装備メモの正規化）', () => {
   it('2回呼んでも結果が変わらない（冪等）', () => {
     const once = normalizeEquipmentMemos({ 'id-1': 'メモ' })
     expect(normalizeEquipmentMemos(once)).toEqual(once)
+  })
+})
+
+describe('normalizeActivityLog（作成・討伐の履歴の正規化）', () => {
+  it('正しい形の件だけ残す', () => {
+    expect(normalizeActivityLog([
+      { type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:40:00.000Z' },
+      { type: 'hunt', name: '融光種ネルギガンテ', at: '2026-12-07T09:41:00.000Z' },
+    ])).toEqual([
+      { type: 'hunt', name: '融光種ネルギガンテ', at: '2026-12-07T09:41:00.000Z' },
+      { type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:40:00.000Z' },
+    ])
+  })
+  it('壊れた件は捨てる', () => {
+    expect(normalizeActivityLog([
+      { type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:40:00.000Z' },
+      { type: 'other', name: 'なにか', at: '2026-12-07T09:40:00.000Z' },
+      { type: 'hunt', name: '   ', at: '2026-12-07T09:40:00.000Z' },
+      { type: 'hunt', name: 'ネルギガンテ', at: 'いつか' },
+      { type: 'hunt', name: 'ネルギガンテ' },
+      null,
+      '討伐',
+    ])).toEqual([{ type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:40:00.000Z' }])
+  })
+  it('名前の前後の空白を取る', () => {
+    expect(normalizeActivityLog([{ type: 'hunt', name: '  ネルギガンテ  ', at: '2026-12-07T09:40:00.000Z' }])).toEqual([{ type: 'hunt', name: 'ネルギガンテ', at: '2026-12-07T09:40:00.000Z' }])
+  })
+  it('壊れた値は空にする', () => {
+    expect(normalizeActivityLog(null)).toEqual([])
+    expect(normalizeActivityLog('履歴')).toEqual([])
+    expect(normalizeActivityLog({})).toEqual([])
+  })
+  it('古い順に渡しても新しい順に並べ替え、最新20件までに絞る', () => {
+    const entries: ActivityLogEntry[] = Array.from({ length: 25 }, (_, i) => ({ type: 'hunt' as const, name: `モンスター${i}`, at: `2026-12-${String(i + 1).padStart(2, '0')}T09:00:00.000Z` }))
+    const result = normalizeActivityLog(entries)
+    expect(result).toHaveLength(20)
+    expect(result[0].name).toBe('モンスター24')
+    expect(result[19].name).toBe('モンスター5')
+  })
+  it('2回呼んでも結果が変わらない（冪等）', () => {
+    const once = normalizeActivityLog([{ type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:40:00.000Z' }])
+    expect(normalizeActivityLog(once)).toEqual(once)
+  })
+})
+
+describe('addActivityLog（作成・討伐の履歴への追加）', () => {
+  it('先頭（最新）に追加する', () => {
+    const log: ActivityLogEntry[] = [{ type: 'hunt', name: 'ネルギガンテ', at: '2026-12-07T09:40:00.000Z' }]
+    expect(addActivityLog(log, { type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:41:00.000Z' })).toEqual([
+      { type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:41:00.000Z' },
+      { type: 'hunt', name: 'ネルギガンテ', at: '2026-12-07T09:40:00.000Z' },
+    ])
+  })
+  it('20件を超えたら古いものから切り捨てる', () => {
+    const log: ActivityLogEntry[] = Array.from({ length: 20 }, (_, i) => ({ type: 'hunt' as const, name: `モンスター${i}`, at: `2026-12-01T09:${String(i).padStart(2, '0')}:00.000Z` }))
+    const result = addActivityLog(log, { type: 'craft', name: '新しい装備', at: '2026-12-07T09:41:00.000Z' })
+    expect(result).toHaveLength(20)
+    expect(result[0].name).toBe('新しい装備')
+    expect(result.some((entry) => entry.name === 'モンスター0')).toBe(false)
+  })
+  it('元の配列を変えない', () => {
+    const log: ActivityLogEntry[] = [{ type: 'hunt', name: 'ネルギガンテ', at: '2026-12-07T09:40:00.000Z' }]
+    addActivityLog(log, { type: 'craft', name: 'ギエナアームⅢ', at: '2026-12-07T09:41:00.000Z' })
+    expect(log).toHaveLength(1)
   })
 })

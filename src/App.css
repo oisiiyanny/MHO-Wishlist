@@ -842,6 +842,14 @@
 .event-days-left { color: #F6CE6B; font-weight: 700; white-space: nowrap; }
 .event-today { color: #F6CE6B; font-weight: 700; white-space: nowrap; }
 .event-ended { color: #8e8474; white-space: nowrap; }
+.event-deadline-urgent { border-color: #b3402e; background: #241312; }
+.event-deadline-urgent-item { border-color: #b3402e !important; background: #2a1512 !important; }
+.event-urgent { color: #ff8a75; font-weight: 700; white-space: nowrap; }
+.event-urgent-badge { color: #fff; background: #b3402e; border-radius: 4px; padding: 3px 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.event-notification-row { margin-top: 8px; }
+.event-notification-button { color: #F6CE6B; background: transparent; border: 1px solid #87652f; border-radius: 4px; padding: 7px 10px; cursor: pointer; font-size: 12px; }
+.event-notification-button:hover { border-color: #F6CE6B; }
+.event-notification-on { color: #8e8474; font-size: 12px; }
 .equipment-memo { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .equipment-memo .memo-text { color: #d8cdb4; }
 .memo-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1 1 100%; }
