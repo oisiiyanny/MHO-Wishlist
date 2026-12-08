@@ -5001,15 +5001,16 @@ function App() {
   const urgentEventDeadlines = [{ name: 'イベント「ネルギガンテ襲来」', end: nergiganteEventEnd }, { name: 'シーズン0', end: season0End }].map((entry) => ({ ...entry, daysLeft: daysUntil(entry.end, new Date()) })).filter((entry) => entry.daysLeft >= 0 && entry.daysLeft <= 3)
   const hasUrgentEventDeadline = urgentEventDeadlines.length > 0
   // 期限が近いとき、許可済みならブラウザ通知を1日1回だけ出す。
+  // 記録は localStorage（タブを開き直しても残る）に置く。sessionStorage だとタブを閉じるたびに消えて同日に何度も出てしまう。
   // ページを開いただけでは許可ダイアログは出さない（ボタンで許可したあとだけ）。
   useEffect(() => {
     if (notificationPermission !== 'granted' || !hasUrgentEventDeadline) return
     try {
       const today = new Date().toDateString()
-      if (window.sessionStorage.getItem('mho-event-deadline-notified') === today) return
+      if (window.localStorage.getItem('mho-event-deadline-notified') === today) return
       const body = urgentEventDeadlines.map((entry) => (entry.daysLeft === 0 ? `${entry.name}は本日まで` : `${entry.name}まであと${entry.daysLeft}日`)).join('、')
       new Notification('まもなく終了するイベントがあります', { body })
-      window.sessionStorage.setItem('mho-event-deadline-notified', today)
+      window.localStorage.setItem('mho-event-deadline-notified', today)
     } catch { /* 通知が出せなくてもホームの表示は変わらない */ }
   }, [notificationPermission, hasUrgentEventDeadline, urgentEventDeadlines])
   // 武器の生産素材がすべて所持数で足りているかどうか（強化素材は対象にしない）。
